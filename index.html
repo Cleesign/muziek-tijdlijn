@@ -3,74 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15122a">
+<meta name="theme-color" content="#070708">
 <title>Hitstah</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hgA%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a2f7d%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2315122a%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22hgB%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a2540%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2308070f%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22url%28%23hgA%29%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2233%22%20fill%3D%22url%28%23hgB%29%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2227%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff1a%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff14%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M38%2034a27%2027%200%200%201%2022-11%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff55%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2212.5%22%20fill%3D%22%23ffd23f%22/%3E%3Cpath%20d%3D%22M56.5%2044.5v11l9-5.5z%22%20fill%3D%22%2315122a%22/%3E%3Cline%20x1%3D%2216%22%20y1%3D%22100%22%20x2%3D%22104%22%20y2%3D%22100%22%20stroke%3D%22%23ffffff38%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2289%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%226%22%20fill%3D%22%23ff5d73%22/%3E%3Crect%20x%3D%2249%22%20y%3D%2289%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%226%22%20fill%3D%22%23ffd23f%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2289%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%226%22%20fill%3D%22%232ad4c0%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22hgG%22%20cx%3D%22.5%22%20cy%3D%22.42%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%22.22%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2230%22%20fill%3D%22%230b0b0c%22/%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%22118.5%22%20height%3D%22118.5%22%20rx%3D%2229.25%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff22%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2246%22%20fill%3D%22url%28%23hgG%29%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2231%22%20fill%3D%22%23050506%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2231%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff30%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff10%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M56.8%2044.8v10.4l8.6-5.2z%22%20fill%3D%22%230b0b0c%22/%3E%3Cline%20x1%3D%2218%22%20y1%3D%2299%22%20x2%3D%22102%22%20y2%3D%2299%22%20stroke%3D%22%23ffffff40%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2223%22%20y%3D%2289%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%226%22%20fill%3D%22%23ff6b7f%22/%3E%3Crect%20x%3D%2250%22%20y%3D%2289%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2289%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%226%22%20fill%3D%22%233fd9c7%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Hitstah">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <!-- Spotify-versie -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: feestelijk spelavond-gevoel, luid maar overzichtelijk
-   IDEA: een speeltafel met vierkante kaarten en een draaiende plaat
-   PICTURE: de dichte kaart met vinyl + twee tijdlijnen als kaartrijen
-   COLOUR and TYPE: nachtpaars, team koraal vs team turquoise, geel accent; Archivo Black + Rubik
-   LAYOUT: scorebalk, midden speler/kaart, onderaan beide tijdlijnen */
-:root{--bg:#15122a;--felt:#1f1a3d;--ink:#f4f1ff;--mute:#a9a3c9;--a:#ff5d73;--b:#2ad4c0;--y:#ffd23f;--line:#ffffff1f}
+/* VOICE: strak en minimaal, zwart met wit, zoals een moderne app bij nacht
+   IDEA: donkere afgeronde panelen met witte kaarten, een zachte witte gloed rond de plaat
+   PICTURE: de dichte kaart als gloeiende plaat; tijdlijnen als rijen witte kaartjes
+   COLOUR and TYPE: zwart, wit, grijs; teamkleuren alleen als kleine accenten; Outfit
+   LAYOUT: één kolom, ronde panelen, pill-knoppen, ronde afspeelknoppen */
+:root{color-scheme:dark;--bg:#070708;--s1:#121214;--s2:#1c1c1f;--ink:#f6f6f7;--mute:#8e8e95;--line:#ffffff14;--line2:#ffffff2e;--a:#ff6b7f;--b:#3fd9c7;--y:#ffffff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2c2560,var(--bg));color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-h1,h2,.big{font-family:"Archivo Black",Impact,sans-serif;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700;background:#ffffff14;color:var(--ink)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-button:disabled{opacity:.35;cursor:not-allowed}
-.pri{background:var(--y);color:#1b1630}.ga{background:var(--a);color:#200a10}.gb{background:var(--b);color:#05201c}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,sans-serif;min-height:100vh;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;left:50%;top:-30vh;width:120vw;height:70vh;transform:translateX(-50%);background:radial-gradient(closest-side,#ffffff10,transparent);pointer-events:none;z-index:-1}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line2);border-radius:999px;min-height:46px;padding:10px 20px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .2s,border-color .2s}
+button:active{transform:scale(.97)}
+button svg{width:18px;height:18px;flex:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button:disabled{opacity:.3;cursor:not-allowed}
+.pri{background:#fff;color:#000;border-color:#fff}
+.ga{background:var(--a);border-color:var(--a);color:#000}.gb{background:var(--b);border-color:var(--b);color:#000}
 .hide{display:none!important}
+.ic{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* startscherm */
+.setup{max-width:640px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 40px}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.setup p.lead{color:var(--mute);margin:16px 0 22px;font-size:17px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
+.panel h2{font-size:19px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:block;font-size:14px;color:var(--mute)}
+input[type=text],input[type=number],textarea,select{width:100%;font:16px Outfit,system-ui,sans-serif;padding:13px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:10px 16px;min-height:44px;border-radius:999px;color:var(--ink);cursor:pointer;font-weight:500}
+.chips label:has(input:checked){background:#fff;color:#000;border-color:#fff}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.small{font-size:13px;color:var(--mute)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--ink);font-weight:500}
+ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink)}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pchip{min-height:40px;padding:8px 16px 8px 12px;font-weight:500}
+.pchip i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mute)}
+.pchip.ta{border-color:var(--a)}.pchip.ta i{background:var(--a);border-color:var(--a)}
+.pchip.tb{border-color:var(--b)}.pchip.tb i{background:var(--b);border-color:var(--b)}
+.addrow{display:flex;gap:8px;margin-top:12px;align-items:center}.addrow input{margin:0}.addrow button{flex:none}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:clamp(52px,11vw,62px);height:auto;flex:none}
+.wm{font:800 clamp(40px,9vw,54px)/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.05em;display:inline-block}
+.wm .i{position:relative;display:inline-block}
+.wm .i b{position:absolute;left:50%;bottom:.72em;width:.22em;height:.22em;margin-left:-.11em;border-radius:50%;background:radial-gradient(circle,#000 0 22%,#fff 23%);box-shadow:0 0 12px #ffffffaa}
+.wm.tag{font:500 14px/1.2 Outfit,system-ui,sans-serif;letter-spacing:0;color:var(--mute);display:block;margin-top:4px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+
+/* leaderboard */
+.seg{display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:4px;margin:20px 0 14px}
+.seg button{flex:1;border:0;min-height:40px;padding:8px 6px;font-size:14px;color:var(--mute)}
+.seg button.on{background:#fff;color:#000}
+.lbh,.lbr{display:grid;grid-template-columns:24px minmax(0,1fr) 40px 52px 52px;gap:8px;align-items:center}
+.lbh{font-size:12px;color:var(--mute);padding:0 4px 10px}.lbh span:nth-child(n+3),.lbr .c{text-align:right}
+.lbr{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px;text-align:left;font-weight:500;min-height:52px}
+.lbr .n{color:var(--mute);font-size:13px}.lbr .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .c{font-variant-numeric:tabular-nums}
+.lbd{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:2px 4px 18px 36px;font-size:13px;color:var(--mute)}.lbd b{display:block;font-size:18px;font-weight:600;color:var(--ink)}
+.lbd .del{grid-column:1/-1;justify-self:start;color:var(--a);border-color:#ff6b7f55;min-height:40px}
+.empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
+
+/* spel */
+.game{max-width:760px;margin:0 auto;padding:12px 16px 32px}
+.gtop{display:flex;align-items:center;margin-bottom:12px}
+.gtop button{min-height:40px;padding:8px 16px 8px 12px;font-size:15px}
+.glogo{display:flex;align-items:center;gap:8px;margin-left:auto}.glogo svg{width:30px;height:30px}.glogo span{font:800 22px/1 Outfit,system-ui,sans-serif;letter-spacing:-.05em}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.team{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:22px;background:var(--s1);border:1px solid var(--line);transition:border-color .3s}
+.team::after{content:"";position:absolute;right:-40px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:var(--tc);opacity:0;filter:blur(46px);transition:opacity .3s;pointer-events:none}
+.team.on{border-color:var(--tc)}.team.on::after{opacity:.32}
+#tA{--tc:var(--a)}#tB{--tc:var(--b);align-items:flex-end;text-align:right}
+#tB::after{right:auto;left:-40px}
+.team .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.team .ct{font-weight:700;font-size:30px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+.coins{display:flex;gap:5px;margin-top:6px;min-height:14px}#tB .coins{justify-content:flex-end}
+.coin{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 10px #ffffff66}
+.vs{display:none}
+.msg{text-align:center;margin:24px auto 4px;font-size:clamp(20px,5.4vw,25px);font-weight:600;max-width:560px;text-wrap:balance;letter-spacing:-.015em;line-height:1.2}
+.msg small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:8px;letter-spacing:0}
+.msg a{color:var(--ink)}
+.stage{display:grid;justify-items:center;gap:20px;margin:18px auto 22px;max-width:520px}
+.card{width:min(62vw,240px);aspect-ratio:1;position:relative;perspective:1000px}
+.inner{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;text-align:center}
+.back{background:radial-gradient(circle at 50% 50%,#ffffff1f,transparent 64%),var(--s1);border:1px solid var(--line)}
+.vinyl{width:74%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0b 0 2px,#161618 2px 4px);display:grid;place-items:center;box-shadow:0 0 0 1px #ffffff1a,0 0 70px #ffffff26}
+.vinyl::after{content:"";width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 0 13%,#fff 14%);box-shadow:0 0 30px #ffffff80}
+.spin .vinyl{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.front{transform:rotateY(180deg);background:#fff;color:#000;padding:18px;align-content:center;gap:6px;box-shadow:0 0 80px #ffffff33}
+.front .yr{font:700 clamp(50px,14vw,66px)/1 Outfit,system-ui,sans-serif;letter-spacing:-.05em}
+.front .tt{font-weight:600;font-size:18px;line-height:1.2}
+.front .ar{font-size:15px;color:#6b6b70}
+.empty .back{background:transparent;border:1.5px dashed var(--line2)}.empty .vinyl{opacity:.12;box-shadow:none}.empty .vinyl::after{box-shadow:none}
+.ctrl{width:100%;display:grid;gap:16px;justify-items:center}
+.btns{display:flex;align-items:center;justify-content:center;gap:20px}
+.btns button{padding:0;border-radius:50%}
+#pp{width:70px;height:70px;background:#fff;color:#000;border-color:#fff;box-shadow:0 0 44px #ffffff40}#pp svg{width:26px;height:26px}
+#fwd,#rst{width:54px;height:54px;background:var(--s2);border-color:var(--line)}#fwd svg,#rst svg{width:22px;height:22px}
+.bar{width:100%;max-width:420px;height:4px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 12px #ffffffaa;transition:width .25s linear}
+.status{font-size:14px;color:var(--mute);text-align:center;min-height:21px;max-width:440px}
+.status a{color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.act button{flex:1 1 150px;max-width:260px;min-height:52px;font-size:16px}
+.lines{display:grid;gap:12px}
+.line{background:var(--s1);border-radius:24px;padding:16px;border:1px solid var(--line);transition:border-color .3s}
+.line.on{border-color:var(--lc)}
+.line h3{margin:0 0 12px;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--mute)}.line.on h3{color:var(--ink)}
+.line h3 span{width:8px;height:8px;border-radius:50%;background:var(--lc)}
+.track{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;align-items:stretch;scroll-snap-type:x proximity;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.mini{flex:none;width:104px;aspect-ratio:1;border-radius:18px;background:#fff;color:#000;padding:10px;display:flex;flex-direction:column;justify-content:center;text-align:center;scroll-snap-align:center}
+.mini b{font:700 25px/1 Outfit,system-ui,sans-serif;letter-spacing:-.04em}
+.mini .t{font-size:12px;font-weight:600;line-height:1.2;margin-top:5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini .a{font-size:11px;color:#77777c;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini.ghost{background:transparent;border:2px solid var(--lc);color:var(--lc);align-items:center}
+.mini.ghost svg{width:34px;height:34px}
+.mini.foe{border-color:#fff;color:#fff}
+.slot{flex:none;width:40px;min-height:104px;border-radius:14px;border:1.5px dashed var(--line2);background:transparent;color:var(--mute);padding:0}
+.slot svg{width:16px;height:16px}
+.slot:hover:not(:disabled){border-color:#fff;color:#fff}
+.slot.pick{border-style:solid;border-color:var(--lc);background:var(--lc);color:#000}
+.win{position:fixed;inset:0;background:#000000d6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;z-index:9}
+.win>div{background:var(--s1);border:1px solid var(--line);border-radius:30px;padding:32px 22px;text-align:center;max-width:460px;width:100%;box-shadow:0 0 90px #ffffff14}
+.win h2{font-size:clamp(32px,8vw,44px);margin-bottom:10px}
+.wstats{text-align:left;font-size:14px;color:var(--mute);margin:14px 0 20px;display:grid;gap:8px}.wstats b{color:var(--ink)}
+.btnrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hIcon" viewBox="0 0 120 120"><defs><linearGradient id="hgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2f7d"/><stop offset="1" stop-color="#15122a"/></linearGradient><radialGradient id="hgB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#2a2540"/><stop offset="1" stop-color="#08070f"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#hgA)"/><circle cx="60" cy="50" r="33" fill="url(#hgB)"/><circle cx="60" cy="50" r="27" fill="none" stroke="#ffffff1a" stroke-width="1.6"/><circle cx="60" cy="50" r="21" fill="none" stroke="#ffffff14" stroke-width="1.6"/><path d="M38 34a27 27 0 0 1 22-11" fill="none" stroke="#ffffff55" stroke-width="2.6" stroke-linecap="round"/><circle cx="60" cy="50" r="12.5" fill="#ffd23f"/><path d="M56.5 44.5v11l9-5.5z" fill="#15122a"/><line x1="16" y1="100" x2="104" y2="100" stroke="#ffffff38" stroke-width="3" stroke-linecap="round"/><rect x="21" y="89" width="22" height="22" rx="6" fill="#ff5d73"/><rect x="49" y="89" width="22" height="22" rx="6" fill="#ffd23f"/><rect x="77" y="89" width="22" height="22" rx="6" fill="#2ad4c0"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hIcon" viewBox="0 0 120 120"><defs><radialGradient id="hgG" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="30" fill="#0b0b0c"/><rect x=".75" y=".75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#ffffff22" stroke-width="1.5"/><circle cx="60" cy="50" r="46" fill="url(#hgG)"/><circle cx="60" cy="50" r="31" fill="#050506"/><circle cx="60" cy="50" r="31" fill="none" stroke="#ffffff30" stroke-width="1.2"/><circle cx="60" cy="50" r="25" fill="none" stroke="#ffffff14" stroke-width="1.2"/><circle cx="60" cy="50" r="19" fill="none" stroke="#ffffff10" stroke-width="1.2"/><circle cx="60" cy="50" r="12" fill="#ffffff"/><path d="M56.8 44.8v10.4l8.6-5.2z" fill="#0b0b0c"/><line x1="18" y1="99" x2="102" y2="99" stroke="#ffffff40" stroke-width="2.4" stroke-linecap="round"/><rect x="23" y="89" width="20" height="20" rx="6" fill="#ff6b7f"/><rect x="50" y="89" width="20" height="20" rx="6" fill="#ffffff"/><rect x="77" y="89" width="20" height="20" rx="6" fill="#3fd9c7"/></symbol></svg>
 
-<style>
-.setup{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) 18px}
-.setup h1{font-size:clamp(36px,6vw,52px)}
-.setup p.lead{color:var(--mute);margin:10px 0 26px}
-.panel{background:var(--felt);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
-.panel h2{font-size:20px;margin-bottom:12px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-label{display:block;font-size:14px;color:var(--mute)}
-input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e0c1f;color:var(--ink);margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;align-items:center;gap:8px;background:#ffffff10;padding:10px 14px;border-radius:999px;color:var(--ink);cursor:pointer}
-.chips input{width:18px;height:18px;accent-color:var(--y)}
-.small{font-size:13px;color:var(--mute)}
-.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
-.logo svg{width:clamp(48px,9vw,60px);height:auto;flex:none;filter:drop-shadow(0 6px 14px #0007)}
-.wm{font:clamp(40px,8vw,54px)/1.15 "Archivo Black",Impact,sans-serif;letter-spacing:-.035em;display:inline-flex;align-items:flex-end}
-.wm .i{position:relative;display:inline-block}
-.wm .i b{position:absolute;left:50%;bottom:.76em;width:.23em;height:.23em;margin-left:-.115em;border-radius:50%;background:radial-gradient(circle at 50% 50%,#15122a 0 18%,var(--y) 19% 46%,#0d0b17 47%);box-shadow:0 0 0 .02em #ffffff22}
-.wm.tag{font:500 13px/1.2 Rubik,sans-serif;letter-spacing:0;color:var(--mute);display:block;margin-top:6px}
-.glogo{display:flex;align-items:center;gap:8px;margin-left:auto}.glogo svg{width:30px;height:30px}.glogo span{font:22px/1 "Archivo Black",sans-serif;letter-spacing:-.03em}
-.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pchip{min-height:40px;padding:8px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;background:#ffffff10;border:2px solid transparent;font-weight:500}
-.pchip i{width:10px;height:10px;border-radius:50%;background:#ffffff40}
-.pchip.ta{border-color:var(--a)}.pchip.ta i{background:var(--a)}.pchip.tb{border-color:var(--b)}.pchip.tb i{background:var(--b)}
-.addrow{display:flex;gap:8px;margin-top:10px;align-items:center}.addrow input{margin:0}.addrow button{flex:none}
-.seg{display:flex;gap:4px;background:#ffffff10;border-radius:12px;padding:4px;margin:18px 0 14px}.seg button{flex:1;padding:8px 6px;min-height:40px;background:none;font-size:14px}.seg button.on{background:var(--y);color:#1b1630}
-.lbh,.lbr{display:grid;grid-template-columns:26px minmax(0,1fr) 40px 52px 52px;gap:8px;align-items:center}
-.lbh{font-size:12px;color:var(--mute);padding:0 4px 8px}.lbh span:nth-child(n+3),.lbr .c{text-align:right}
-.lbr{width:100%;background:none;border-radius:0;border-top:1px solid var(--line);padding:14px 4px;text-align:left;font-weight:500}
-.lbr .n{color:var(--mute);font-size:13px}.lbr .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .c{font-variant-numeric:tabular-nums}
-.lbd{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:0 4px 16px 38px;font-size:14px;color:var(--mute)}.lbd b{display:block;font-size:17px;color:var(--ink)}
-.lbd .del{grid-column:1/-1;justify-self:start;color:var(--a);background:#ff5d7314}
-.empty{border:1px dashed #ffffff30;border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
-</style>
 <section class="setup" id="setup">
-  <div class="topnav"><h1 style="margin:0"><div class="logo"><svg viewBox="0 0 120 120" role="img" aria-label="Hitstah logo"><use href="#hIcon"/></svg><div><span class="wm">h<span class="i">ı<b></b></span>tstah</span><span class="wm tag">Raad het jaar. Bouw je tijdlijn.</span></div></div></h1><button id="lbBtn">🏆 Leaderboard</button></div>
+  <div class="topnav"><h1 style="margin:0"><div class="logo"><svg viewBox="0 0 120 120" role="img" aria-label="Hitstah logo"><use href="#hIcon"/></svg><div><span class="wm">h<span class="i">ı<b></b></span>tstah</span><span class="wm tag">Raad het jaar. Bouw je tijdlijn.</span></div></div></h1><button id="lbBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>Leaderboard</button></div>
   <p class="lead">Luister, gok of het nummer ouder of nieuwer is, en leg het op de juiste plek. Eerste team met 10 kaarten op volgorde wint.</p>
   <div class="panel">
     <h2>Teams</h2>
@@ -79,8 +159,8 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
       <label>Team 2<input type="text" id="nB" value="Team Turquoise" maxlength="24"></label>
     </div>
     <div class="roster" id="roster"></div>
-    <div class="addrow"><input type="text" id="newP" placeholder="Nieuwe speler" maxlength="20" autocomplete="off"><button id="addP">+ Toevoegen</button></div>
-    <p class="small">Tik een speler om te wisselen: Team 1 → Team 2 → niet mee. Stats gaan naar het leaderboard.</p>
+    <div class="addrow"><input type="text" id="newP" placeholder="Nieuwe speler" maxlength="20" autocomplete="off"><button id="addP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>Toevoegen</button></div>
+    <p class="small">Tik een speler om te wisselen: Team 1, dan Team 2, dan niet mee. Stats gaan naar het leaderboard.</p>
   </div>
   <div class="panel">
     <h2>Muziek</h2>
@@ -112,11 +192,11 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
       <button class="pri" id="spLogin">Koppel Spotify</button>
     </div>
     <div id="spOnBox" class="hide">
-      <p style="margin:0 0 8px">✓ Gekoppeld met Spotify</p>
+      <p style="margin:0 0 8px;display:flex;align-items:center;gap:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gekoppeld met Spotify</p>
       <label>Speel af op<select id="spDev"></select></label>
       <div class="chips" style="margin-top:10px"><button id="spRefresh">Apparaten verversen</button><button id="spLogout">Ontkoppel</button></div>
     </div>
-    <div class="chips" style="margin-top:10px"><button id="testBtn">🔊 Test geluid</button></div>
+    <div class="chips" style="margin-top:10px"><button id="testBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Test geluid</button></div>
     <p class="small" id="testOut">Zonder koppeling speelt het spel previews van 30 sec.</p>
     <details class="small"><summary style="cursor:pointer;color:var(--ink)">Eenmalig instellen (5 min, kan op je iPhone)</summary>
       <ol>
@@ -132,32 +212,13 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
   <button class="pri" id="startBtn" style="width:100%;font-size:18px">Start het spel</button>
 </section>
 
-<style>
-.game{max-width:1240px;margin:0 auto;padding:14px max(2vw,12px) 30px}
-.gtop{display:flex;align-items:center;justify-content:flex-start;margin-bottom:10px}.gtop button{min-height:40px;padding:8px 14px;font-size:15px}
-.wstats{text-align:left;font-size:14px;color:var(--mute);margin:12px 0 18px;display:grid;gap:6px}.wstats b{color:var(--ink)}
-.win .btnrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.team{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--felt);border:2px solid transparent;transition:border-color .3s,transform .3s}
-.team.on{transform:translateY(-2px)}
-#tA.on{border-color:var(--a)}#tB.on{border-color:var(--b)}
-.team .nm{font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.team .ct{margin-left:auto;font-family:"Archivo Black";font-size:26px;white-space:nowrap}
-.coins{display:flex;gap:4px}
-.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a8,var(--y) 55%,#b8901a);box-shadow:0 2px 0 #7a5f0f}
-#tB{flex-direction:row-reverse}#tB .ct{margin-left:0;margin-right:auto}
-.vs{font-family:"Archivo Black";color:var(--mute)}
-@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.vs{display:none}.team,#tB{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}#tB{align-items:flex-end;text-align:right}#tB .coins{justify-content:flex-end}.team .ct,#tB .ct{margin:0;font-size:22px}.team .nm{font-size:15px;max-width:100%}.coin{width:16px;height:16px}}
-.msg{text-align:center;margin:16px auto 6px;font-size:clamp(18px,2.4vw,24px);font-weight:700;max-width:760px;text-wrap:balance}
-.msg small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:4px}
-</style>
 <section class="setup hide" id="lb">
-  <div class="topnav"><h1>Leaderboard</h1><button id="lbBack">← Terug</button></div>
+  <div class="topnav"><h1>Leaderboard</h1><button id="lbBack"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Terug</button></div>
   <div class="seg" id="lbSort"><button data-k="wins">Winst</button><button data-k="acc">Raak %</button><button data-k="ok">Kaarten</button><button data-k="steals">Steals</button></div>
   <div class="panel" id="lbList"></div>
 </section>
 <section class="game hide" id="game">
-  <div class="gtop"><button id="homeBtn">⌂ Menu</button><div class="glogo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#hIcon"/></svg><span>hitstah</span></div></div>
+  <div class="gtop"><button id="homeBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></svg>Menu</button><div class="glogo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#hIcon"/></svg><span>hitstah</span></div></div>
   <div class="score">
     <div class="team" id="tA"><div><div class="nm" id="lA"></div><div class="coins" id="cA"></div></div><div class="ct" id="kA"></div></div>
     <div class="vs">vs</div>
@@ -165,32 +226,6 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
   </div>
   <div class="msg" id="msg"></div>
 
-<style>
-.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;justify-content:center;max-width:900px;margin:10px auto 18px}
-.card{width:clamp(190px,24vw,250px);aspect-ratio:1;border-radius:20px;position:relative;perspective:1000px}
-.inner{position:absolute;inset:0;transition:transform .7s;transform-style:preserve-3d}
-.card.flip .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;display:grid;place-items:center;text-align:center;box-shadow:0 18px 40px #0008,inset 0 1px 0 #fff3}
-.back{background:linear-gradient(145deg,#3a2f7d,#221b4d)}
-.vinyl{width:72%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 4px);display:grid;place-items:center;box-shadow:0 0 0 3px #0006}
-.vinyl::after{content:"?";width:36%;aspect-ratio:1;border-radius:50%;background:var(--y);color:#1b1630;display:grid;place-items:center;font:28px "Archivo Black"}
-.spin .vinyl{animation:spin 2.4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.front{transform:rotateY(180deg);background:var(--ink);color:#1b1630;padding:16px;align-content:center;gap:6px}
-.front .yr{font:clamp(44px,6vw,62px)/1 "Archivo Black"}
-.front .tt{font-weight:700;font-size:18px;line-height:1.2}
-.front .ar{font-size:15px;color:#4b4570}
-.empty .back{background:repeating-linear-gradient(45deg,#ffffff08 0 12px,transparent 12px 24px);box-shadow:none;border:2px dashed var(--line)}
-.empty .vinyl{opacity:.25}
-.ctrl{display:grid;gap:12px}
-.bar{height:8px;border-radius:9px;background:#ffffff1a;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .25s linear}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.status{font-size:14px;color:var(--mute);min-height:21px}
-.status a{color:var(--y)}
-.act{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:600px){.stage{grid-template-columns:1fr;justify-items:center}.ctrl{width:100%}}
-</style>
   <div class="stage">
     <div class="card empty" id="card"><div class="inner">
       <div class="face back"><div class="vinyl"></div></div>
@@ -198,9 +233,9 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
     </div></div>
     <div class="ctrl">
       <div class="btns" id="player">
-        <button id="pp">⏸ Pauze</button>
-        <button id="fwd">+10 sec verder</button>
-        <button id="rst">↺ Opnieuw</button>
+        <button id="rst" aria-label="Opnieuw"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.2"/><path d="M3.5 3.5v4.7h4.7"/></svg></button>
+        <button id="pp" aria-label="Pauze"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></svg></button>
+        <button id="fwd" aria-label="10 seconden verder"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3l2.8 2.5"/><path d="M20.5 3.5v4.7h-4.7"/><text x="12" y="15.6" font-size="8.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Outfit,system-ui,sans-serif">10</text></svg></button>
       </div>
       <div class="bar"><i id="prog"></i></div>
       <div class="status" id="status">Previews van 30 seconden, verborgen afgespeeld.</div>
@@ -208,35 +243,13 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
     </div>
   </div>
 
-<style>
-.lines{display:grid;gap:14px}
-.line{background:var(--felt);border-radius:18px;padding:14px;border:2px solid transparent}
-.line.on{border-color:var(--lc)}
-.line h3{margin:0 0 10px;font-size:16px;display:flex;gap:8px;align-items:center}
-.line h3 span{width:12px;height:12px;border-radius:50%;background:var(--lc)}
-.track{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;align-items:stretch;scroll-snap-type:x proximity}
-.mini{flex:none;width:112px;aspect-ratio:1;border-radius:12px;background:var(--ink);color:#1b1630;padding:8px;display:flex;flex-direction:column;justify-content:center;text-align:center;scroll-snap-align:center}
-.mini b{font:24px/1 "Archivo Black"}
-.mini .t{font-size:12px;font-weight:700;line-height:1.2;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.mini .a{font-size:11px;color:#4b4570;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.mini.ghost{background:repeating-linear-gradient(45deg,var(--lc) 0 10px,#ffffffcc 10px 20px);color:#1b1630;font:28px "Archivo Black";align-items:center}
-.mini.foe{outline:4px solid var(--y);outline-offset:-4px}
-.slot{flex:none;width:44px;border-radius:10px;border:2px dashed #ffffff40;background:transparent;color:var(--mute);padding:0;font-size:22px;min-height:112px}
-.slot:hover:not(:disabled){border-color:var(--y);color:var(--y);background:#ffd23f14}
-.slot.pick{border-style:solid;border-color:var(--lc);color:var(--lc)}
-</style>
   <div class="lines">
     <div class="line" id="LA" style="--lc:var(--a)"><h3><span></span><b id="hA"></b></h3><div class="track" id="trA"></div></div>
     <div class="line" id="LB" style="--lc:var(--b)"><h3><span></span><b id="hB"></b></h3><div class="track" id="trB"></div></div>
   </div>
 </section>
 
-<style>
-.win{position:fixed;inset:0;background:#0b0918e6;display:grid;place-items:center;padding:20px;z-index:9}
-.win div{background:var(--felt);border-radius:24px;padding:36px;text-align:center;max-width:480px}
-.win h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
-</style>
-<div class="win hide" id="win"><div><h2 id="wT"></h2><p id="wS" style="color:var(--mute)"></p><div class="wstats" id="wStats"></div><div class="btnrow"><button class="pri" id="again">Nieuw spel</button><button id="winLb">🏆 Leaderboard</button></div></div></div>
+<div class="win hide" id="win"><div><h2 id="wT"></h2><p id="wS" style="color:var(--mute)"></p><div class="wstats" id="wStats"></div><div class="btnrow"><button class="pri" id="again">Nieuw spel</button><button id="winLb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>Leaderboard</button></div></div></div>
 
 <script>
 {
@@ -371,6 +384,20 @@ const RAW=`1990|Vogue|Madonna|p
 2025|JUMP|BLACKPINK|k`;
 const BASE=RAW.split('\n').map(l=>{const[y,t,a,g]=l.split('|');return{y:+y,t,a,g}});
 const $=id=>document.getElementById(id);
+const IC={'play': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z" fill="currentColor" stroke="none"/></svg>',
+ 'pause': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></svg>',
+ 'restart': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8.2"/><path d="M3.5 3.5v4.7h4.7"/></svg>',
+ 'fwd': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3l2.8 2.5"/><path d="M20.5 3.5v4.7h-4.7"/><text x="12" y="15.6" font-size="8.5" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Outfit,system-ui,sans-serif">10</text></svg>',
+ 'home': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></svg>',
+ 'chart': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>',
+ 'back': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ 'speaker': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
+ 'check': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ 'plus': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>',
+ 'disc': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ 'coin': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>',
+ 'shuffle': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M4 19 20 4M20 16v4h-4M14.5 14.5 20 20M4 5l5 5"/></svg>'};
+const setPP=pl=>{const b=$('pp');b.innerHTML=pl?IC.pause:IC.play;b.setAttribute('aria-label',pl?'Pauze':'Speel')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -406,7 +433,7 @@ const audio=new Audio();audio.preload='auto';audio.crossOrigin=null;
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let unlocked=false;function unlock(){if(unlocked)return;unlocked=true;try{audio.src=SILENT;const p=audio.play();if(p)p.catch(()=>{})}catch(e){}}
 document.addEventListener('pointerdown',unlock,{capture:true});
-audio.addEventListener('error',()=>{if(audio.src&&!audio.src.startsWith('data:'))$('status').textContent='Fout bij afspelen van de preview ('+(audio.error&&audio.error.code)+'). Probeer ▶ of trek een andere kaart.'});
+audio.addEventListener('error',()=>{if(audio.src&&!audio.src.startsWith('data:'))$('status').textContent='Fout bij afspelen van de preview ('+(audio.error&&audio.error.code)+'). Probeer Speel of trek een andere kaart.'});
 async function testSound(){
   const out=$('testOut');out.textContent='Testen…';
   if(spOn()){try{const s={t:'Wannabe',a:'Spice Girls'};const uri=await spFind(s);if(!uri){out.textContent='Testnummer niet gevonden op Spotify.';return}
@@ -416,8 +443,8 @@ async function testSound(){
   audio.src=url;audio.play().then(()=>{out.textContent='Werkt! Je hoort Wannabe.';setTimeout(()=>audio.pause(),5000)}).catch(e=>out.textContent='Preview gevonden, maar de browser blokkeert geluid ('+e.name+'). Klik nog eens op Test geluid.')}
 $('testBtn').onclick=testSound;
 audio.addEventListener('timeupdate',()=>{if(P.mode==='sp')return;$('prog').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'});
-audio.addEventListener('play',()=>{$('pp').textContent='⏸ Pauze';$('card').classList.add('spin')});
-audio.addEventListener('pause',()=>{$('pp').textContent='▶ Speel';$('card').classList.remove('spin')});
+audio.addEventListener('play',()=>{setPP(true);$('card').classList.add('spin')});
+audio.addEventListener('pause',()=>{setPP(false);$('card').classList.remove('spin')});
 // ---------- Spotify (eigen account, afspelen op je Spotify-apparaat) ----------
 store.del=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const SP={redirect:location.origin+location.pathname.replace(/index\.html$/,''),tok:null,dev:store.get('mt_spdev')||'',id:()=>store.get('mt_spid')||''};
@@ -429,7 +456,7 @@ async function spToken(p){
   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error('Koppelen mislukt: '+(d.error_description||d.error||r.status));
   SP.tok={access:d.access_token,refresh:d.refresh_token||(SP.tok&&SP.tok.refresh),exp:Date.now()+(d.expires_in-60)*1000};store.set('mt_sptok',JSON.stringify(SP.tok))}
 function spMsg(s,why){
-  if(why==='NO_ACTIVE_DEVICE'||s===404)return'Spotify is in slaap gevallen. Open de Spotify-app even, kom terug en druk op ▶ Speel.';
+  if(why==='NO_ACTIVE_DEVICE'||s===404)return'Spotify is in slaap gevallen. Open de Spotify-app even, kom terug en druk op Speel.';
   if(why==='PREMIUM_REQUIRED')return'Spotify Premium is nodig om af te spelen.';
   if(s===403)return'Spotify weigert: Premium nodig, of voeg je account toe onder User Management in je dashboard.';
   if(s===401)return'Spotify-sessie verlopen. Koppel opnieuw.';if(s===429)return'Even te veel verzoeken aan Spotify, probeer zo opnieuw.';
@@ -475,7 +502,7 @@ async function spFind(song){
 // ---------- één bediening voor Spotify en previews ----------
 const P={mode:'pre',playing:false,pos:0,t0:0,dur:1,
   now(){return this.playing?this.pos+Date.now()-this.t0:this.pos},
-  set(pos,pl){this.pos=pos;this.t0=Date.now();this.playing=pl;$('pp').textContent=pl?'⏸ Pauze':'▶ Speel';$('card').classList.toggle('spin',pl)}};
+  set(pos,pl){this.pos=pos;this.t0=Date.now();this.playing=pl;setPP(pl);$('card').classList.toggle('spin',pl)}};
 const devQ=()=>SP.dev?'?device_id='+encodeURIComponent(SP.dev):'';
 // iPhone zet Spotify in slaap zodra het pauzeert. Daarom: bij "pauze" een stil nummer
 // (John Cage, 4'33") op herhaling afspelen, zodat de verbinding blijft.
@@ -586,7 +613,7 @@ function refreshResume(){const sv=(()=>{try{return JSON.parse(store.get('mt_game
     P.mode=spOn()?'sp':'pre';P.dur=(G.cur&&G.cur.dur)||30000;P.set(0,false);
     if(P.mode==='sp')spHold().catch(()=>{});
     if(P.mode==='pre'&&G.cur&&G.cur.url)audio.src=G.cur.url;
-    $('status').textContent=G.cur&&G.phase!=='draw'&&G.phase!=='reveal'?'Spel hervat. Druk op ▶ Speel om het nummer opnieuw te starten.':'';
+    $('status').textContent=G.cur&&G.phase!=='draw'&&G.phase!=='reveal'?'Spel hervat. Druk op Speel om het nummer opnieuw te starten.':'';
     render()}}
 refreshResume();
 function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(spOn())spFind(n).catch(()=>{});else findPreview(n)}
@@ -603,11 +630,11 @@ async function draw(){
         if(!uri){$('status').textContent='Niet gevonden op Spotify. Trek een andere kaart.';render();return}
         P.dur=song.dur||30000;await spPlay(uri,0);P.set(0,true);$('status').textContent='Speelt op Spotify… Ouder of nieuwer?';err=null;break}
       catch(e){err=e;if(k===0){$('status').textContent='Spotify wakker maken…';await new Promise(z=>setTimeout(z,1500));if(G.cur!==song)return}}}
-    if(err)$('status').textContent=err.message+' Druk daarna op ▶ Speel.';
+    if(err)$('status').textContent=err.message+' Druk daarna op Speel.';
     render();prefetch();return}
   P.mode='pre';$('status').textContent='Nummer zoeken…';render();
   const url=await findPreview(song);if(G.cur!==song)return;
-  if(url){audio.src=url;audio.currentTime=0;audio.play().then(()=>$('status').textContent='Luister goed… Ouder of nieuwer?').catch(()=>$('status').textContent='Druk op ▶ Speel om te starten.')}
+  if(url){audio.src=url;audio.currentTime=0;audio.play().then(()=>$('status').textContent='Luister goed… Ouder of nieuwer?').catch(()=>$('status').textContent='Druk op Speel om te starten.')}
   else if(!song.reached){audio.removeAttribute('src');$('status').textContent='Kan de muziekdienst niet bereiken ('+lastErr+'). Check internet of open het bestand direct in Chrome/Safari.'}
   else{audio.removeAttribute('src');$('status').innerHTML='Geen preview gevonden. DJ: speel hem af via <a href="'+esc(spLink(song))+'" target="_blank" rel="noopener">Spotify</a> (scherm afdekken!) of trek een nieuwe kaart.'}
   render();prefetch();
@@ -647,10 +674,10 @@ function trackHTML(i){
   const placing=isA&&G.phase==='listen',foeing=isA&&G.phase==='foe';
   let h='';
   for(let k=0;k<=line.length;k++){
-    if(placing)h+=`<button class="slot${G.pick===k?' pick':''}" data-s="${k}" aria-label="Plaats hier">${G.pick===k?'●':'+'}</button>`;
-    else if(foeing)h+=G.pick===k?`<div class="mini ghost">?</div>`:`<button class="slot${G.foe===k?' pick':''}" data-f="${k}" style="--lc:var(--y)" aria-label="Coin-plek">${G.foe===k?'●':'+'}</button>`;
-    else if(isA&&G.phase==='challenge'&&G.pick===k)h+=`<div class="mini ghost">?</div>`;
-    else if(isA&&G.phase==='challenge'&&G.foe===k)h+=`<div class="mini ghost foe">¢</div>`;
+    if(placing)h+=`<button class="slot${G.pick===k?' pick':''}" data-s="${k}" aria-label="Plaats hier">${G.pick===k?IC.check:IC.plus}</button>`;
+    else if(foeing)h+=G.pick===k?`<div class="mini ghost">${IC.disc}</div>`:`<button class="slot${G.foe===k?' pick':''}" data-f="${k}" style="--lc:var(--y)" aria-label="Coin-plek">${G.foe===k?IC.check:IC.plus}</button>`;
+    else if(isA&&G.phase==='challenge'&&G.pick===k)h+=`<div class="mini ghost">${IC.disc}</div>`;
+    else if(isA&&G.phase==='challenge'&&G.foe===k)h+=`<div class="mini ghost foe">${IC.coin}</div>`;
     if(k<line.length){const s=line[k];h+=`<div class="mini"><b>${s.y}</b><div class="t">${esc(s.t)}</div><div class="a">${esc(s.a)}</div></div>`}
   }
   return h;
@@ -662,11 +689,12 @@ function render(){
     $('t'+L).classList.toggle('on',i===t);$('L'+L).classList.toggle('on',i===t);$('tr'+L).innerHTML=trackHTML(i)});
   const A=esc(N[t]),F=esc(N[f]);let m='',act='';
   $('player').classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
-  if(G.phase==='draw'){m=`${A} is aan de beurt<small>Trek een kaart. De muziek start meteen.</small>`;act=`<button class="pri" id="bDraw">Trek kaart</button>`}
+  $('prog').parentNode.classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
+  if(G.phase==='draw'){m=`${A} is aan de beurt<small>Trek een kaart. De muziek start meteen.</small>`;act=`<button class="pri" id="bDraw">${IC.disc}Trek kaart</button>`}
   else if(G.phase==='listen'){m=`${A}: ouder of nieuwer?<small>Kies een + in jullie tijdlijn. Roep titel + artiest voor een bonus-coin.</small>`;
-    act=`<button class="pri" id="bPlace" ${G.pick===null?'disabled':''}>Plaats kaart</button><button id="bSkip">Andere kaart</button>`}
+    act=`<button class="pri" id="bPlace" ${G.pick===null?'disabled':''}>Plaats kaart</button><button id="bSkip">${IC.shuffle}Andere kaart</button>`}
   else if(G.phase==='challenge'){m=`${F}: coin inzetten?<small>Denk je dat ${A} fout zit? Zeg waar de kaart wél hoort. Klopt het, dan is de kaart voor jullie.</small>`;
-    act=G.foe===null?`<button class="${f?'gb':'ga'}" id="bCoin" ${G.coins[f]?'':'disabled'}>Coin inzetten (${G.coins[f]})</button><button class="pri" id="bRev">Kaart omdraaien</button>`:`<button class="pri" id="bRev">Kaart omdraaien</button>`}
+    act=G.foe===null?`<button class="${f?'gb':'ga'}" id="bCoin" ${G.coins[f]?'':'disabled'}>${IC.coin}Coin inzetten (${G.coins[f]})</button><button class="pri" id="bRev">Kaart omdraaien</button>`:`<button class="pri" id="bRev">Kaart omdraaien</button>`}
   else if(G.phase==='foe'){m=`${F}: waar hoort de kaart?<small>Kies een gele + in de tijdlijn van ${A}.</small>`;act=`<button class="pri" id="bFoeOk" ${G.foe===null?'disabled':''}>Bevestig coin-plek</button><button id="bFoeX">Annuleer</button>`}
   else if(G.phase==='reveal'){
     if(G.okA){m=`Goed! De kaart is voor ${A}.<small>Hadden jullie titel én artiest goed tijdens de muziek?</small>`;act=`<button class="pri" id="bBonus">Ja, +1 coin</button><button id="bNext">Nee, volgende beurt</button>`}
