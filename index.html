@@ -169,6 +169,11 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
       <label><input type="checkbox" value="k" checked>K-pop</label>
       <label><input type="checkbox" value="h" checked>Hiphop</label>
       <label><input type="checkbox" value="n" checked>Nederlands</label>
+      <label><input type="checkbox" value="r" checked>R&amp;B</label>
+      <label><input type="checkbox" value="b" checked>Ballads</label>
+      <label><input type="checkbox" value="s" checked>Singer-songwriters</label>
+      <label><input type="checkbox" value="o" checked>One-hit wonders</label>
+      <label><input type="checkbox" value="c" checked>Billboard-hits 1960–2025</label>
       <label><input type="checkbox" value="x" checked>Eigen nummers</label>
     </div>
     <div class="row" style="margin-top:14px">
@@ -254,134 +259,271 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 <script>
 {
 // Jaar | Titel | Artiest | genre (p pop, k k-pop, h hiphop, n Nederlands)
-const RAW=`1990|Vogue|Madonna|p
-1991|Losing My Religion|R.E.M.|p
-1992|Rhythm Is a Dancer|Snap!|p
+const RAW=`1990|Vogue|Madonna|pc
+1991|Losing My Religion|R.E.M.|pc
+1992|Rhythm Is a Dancer|Snap!|pc
 1992|Jump Around|House of Pain|h
 1993|What Is Love|Haddaway|p
 1993|No Limit|2 Unlimited|n
 1994|Zombie|The Cranberries|p
 1994|Juicy|The Notorious B.I.G.|h
-1995|Gangsta's Paradise|Coolio|h
-1996|Wannabe|Spice Girls|p
-1997|Barbie Girl|Aqua|p
-1997|MMMBop|Hanson|p
+1995|Gangsta's Paradise|Coolio|hc
+1996|Wannabe|Spice Girls|pc
+1997|Barbie Girl|Aqua|pc
+1997|MMMBop|Hanson|pc
 1997|Mo Money Mo Problems|The Notorious B.I.G.|h
-1998|...Baby One More Time|Britney Spears|p
-1999|Livin' la Vida Loca|Ricky Martin|p
-1999|No Scrubs|TLC|p
+1998|...Baby One More Time|Britney Spears|pc
+1999|Livin' la Vida Loca|Ricky Martin|pc
+1999|No Scrubs|TLC|pc
 1999|Still D.R.E.|Dr. Dre|h
-2000|Oops!... I Did It Again|Britney Spears|p
-2000|The Real Slim Shady|Eminem|h
-2000|Ms. Jackson|OutKast|h
-2001|Can't Get You Out of My Head|Kylie Minogue|p
-2001|Lady Marmalade|Christina Aguilera|p
+2000|Oops!... I Did It Again|Britney Spears|pc
+2000|The Real Slim Shady|Eminem|hc
+2000|Ms. Jackson|OutKast|hc
+2001|Can't Get You Out of My Head|Kylie Minogue|pc
+2001|Lady Marmalade|Christina Aguilera|pc
 2001|Get Ur Freak On|Missy Elliott|h
-2002|Lose Yourself|Eminem|h
-2002|Without Me|Eminem|h
-2002|Dilemma|Nelly|h
-2003|Crazy in Love|Beyoncé|p
-2003|Hey Ya!|OutKast|p
-2003|In da Club|50 Cent|h
-2004|Yeah!|Usher|h
-2004|Drop It Like It's Hot|Snoop Dogg|h
-2005|Gold Digger|Kanye West|h
-2005|Candy Shop|50 Cent|h
-2006|Hips Don't Lie|Shakira|p
-2006|Crazy|Gnarls Barkley|p
-2007|Umbrella|Rihanna|p
-2007|Stronger|Kanye West|h
-2008|Viva la Vida|Coldplay|p
-2008|Just Dance|Lady Gaga|p
-2009|Bad Romance|Lady Gaga|p
-2009|Empire State of Mind|Jay-Z|h
+2002|Lose Yourself|Eminem|hc
+2002|Without Me|Eminem|hc
+2002|Dilemma|Nelly|hc
+2003|Crazy in Love|Beyoncé|pc
+2003|Hey Ya!|OutKast|pc
+2003|In da Club|50 Cent|hc
+2004|Yeah!|Usher|hc
+2004|Drop It Like It's Hot|Snoop Dogg|hc
+2005|Gold Digger|Kanye West|hc
+2005|Candy Shop|50 Cent|hc
+2006|Hips Don't Lie|Shakira|pc
+2006|Crazy|Gnarls Barkley|pc
+2007|Umbrella|Rihanna|pc
+2007|Stronger|Kanye West|hc
+2008|Viva la Vida|Coldplay|pc
+2008|Just Dance|Lady Gaga|pc
+2009|Bad Romance|Lady Gaga|pc
+2009|Empire State of Mind|Jay-Z|hc
 2009|Gee|Girls' Generation|k
 2010|Waka Waka|Shakira|p
-2010|Love the Way You Lie|Eminem|h
-2011|Someone Like You|Adele|p
-2011|Party Rock Anthem|LMFAO|p
-2011|Titanium|David Guetta|p
+2010|Love the Way You Lie|Eminem|hc
+2011|Someone Like You|Adele|pc
+2011|Party Rock Anthem|LMFAO|pc
+2011|Titanium|David Guetta|pc
 2011|I Am the Best|2NE1|k
 2011|Ik neem je mee|Gers Pardoel|n
-2012|Gangnam Style|PSY|k
+2012|Gangnam Style|PSY|kc
 2012|Fantastic Baby|BIGBANG|k
-2012|Thrift Shop|Macklemore & Ryan Lewis|h
-2013|Get Lucky|Daft Punk|p
-2013|Wake Me Up|Avicii|p
-2013|Happy|Pharrell Williams|p
+2012|Thrift Shop|Macklemore & Ryan Lewis|hc
+2013|Get Lucky|Daft Punk|pc
+2013|Wake Me Up|Avicii|pc
+2013|Happy|Pharrell Williams|pc
 2013|Animals|Martin Garrix|n
-2014|Uptown Funk|Mark Ronson|p
-2014|Shake It Off|Taylor Swift|p
-2015|Hello|Adele|p
-2015|Sorry|Justin Bieber|p
-2015|Hotline Bling|Drake|h
+2014|Uptown Funk|Mark Ronson|pc
+2014|Shake It Off|Taylor Swift|pc
+2015|Hello|Adele|pc
+2015|Sorry|Justin Bieber|pc
+2015|Hotline Bling|Drake|hc
 2015|Drank & Drugs|Lil Kleine|n
 2015|Parijs|Kenny B|n
-2016|Closer|The Chainsmokers|p
-2016|Cheap Thrills|Sia|p
+2016|Closer|The Chainsmokers|pc
+2016|Cheap Thrills|Sia|pc
 2016|Rockabye|Clean Bandit|p
 2016|Boombayah|BLACKPINK|k
 2016|TT|TWICE|k
-2017|Shape of You|Ed Sheeran|p
-2017|Despacito|Luis Fonsi|p
-2017|HUMBLE.|Kendrick Lamar|h
+2017|Shape of You|Ed Sheeran|pc
+2017|Despacito|Luis Fonsi|pc
+2017|HUMBLE.|Kendrick Lamar|hc
 2017|DNA|BTS|k
 2017|Likey|TWICE|k
 2017|Zoutelande|BLØF|n
-2018|Shallow|Lady Gaga|p
-2018|God's Plan|Drake|h
-2018|SICKO MODE|Travis Scott|h
-2018|Lucid Dreams|Juice WRLD|h
+2018|Shallow|Lady Gaga|pc
+2018|God's Plan|Drake|hc
+2018|SICKO MODE|Travis Scott|hc
+2018|Lucid Dreams|Juice WRLD|hc
 2018|DDU-DU DDU-DU|BLACKPINK|k
 2018|Fake Love|BTS|k
-2019|bad guy|Billie Eilish|p
-2019|Blinding Lights|The Weeknd|p
-2019|Dance Monkey|Tones and I|p
+2019|bad guy|Billie Eilish|pc
+2019|Blinding Lights|The Weeknd|pc
+2019|Dance Monkey|Tones and I|pc
 2019|Kill This Love|BLACKPINK|k
 2019|Boy With Luv|BTS|k
 2019|Fancy|TWICE|k
 2019|Arcade|Duncan Laurence|n
-2020|Levitating|Dua Lipa|p
-2020|WAP|Cardi B|h
-2020|ROCKSTAR|DaBaby|h
-2020|Dynamite|BTS|k
+2020|Levitating|Dua Lipa|pc
+2020|WAP|Cardi B|hc
+2020|ROCKSTAR|DaBaby|hc
+2020|Dynamite|BTS|kc
 2020|How You Like That|BLACKPINK|k
-2021|drivers license|Olivia Rodrigo|p
-2021|STAY|The Kid LAROI|p
-2021|INDUSTRY BABY|Lil Nas X|h
-2021|Butter|BTS|k
+2021|drivers license|Olivia Rodrigo|pc
+2021|STAY|The Kid LAROI|pc
+2021|INDUSTRY BABY|Lil Nas X|hc
+2021|Butter|BTS|kc
 2021|Next Level|aespa|k
 2021|LALISA|LISA|k
-2022|As It Was|Harry Styles|p
-2022|Anti-Hero|Taylor Swift|p
-2022|First Class|Jack Harlow|h
+2022|As It Was|Harry Styles|pc
+2022|Anti-Hero|Taylor Swift|pc
+2022|First Class|Jack Harlow|hc
 2022|Pink Venom|BLACKPINK|k
 2022|Hype Boy|NewJeans|k
 2022|LOVE DIVE|IVE|k
-2023|Flowers|Miley Cyrus|p
-2023|vampire|Olivia Rodrigo|p
-2023|Paint The Town Red|Doja Cat|h
+2023|Flowers|Miley Cyrus|pc
+2023|vampire|Olivia Rodrigo|pc
+2023|Paint The Town Red|Doja Cat|hc
 2023|Houdini|Dua Lipa|p
 2023|Super Shy|NewJeans|k
-2023|Seven|Jung Kook|k
+2023|Seven|Jung Kook|kc
 2023|Cupid|FIFTY FIFTY|k
 2023|Queencard|(G)I-DLE|k
 2023|FLOWER|JISOO|k
-2024|Espresso|Sabrina Carpenter|p
-2024|Birds of a Feather|Billie Eilish|p
-2024|Die With a Smile|Lady Gaga|p
-2024|Not Like Us|Kendrick Lamar|h
-2024|APT.|ROSÉ|k
+2024|Espresso|Sabrina Carpenter|pc
+2024|Birds of a Feather|Billie Eilish|pc
+2024|Die With a Smile|Lady Gaga|pc
+2024|Not Like Us|Kendrick Lamar|hc
+2024|APT.|ROSÉ|kc
 2024|Magnetic|ILLIT|k
 2024|Supernova|aespa|k
 2024|Whiplash|aespa|k
 2024|Europapa|Joost|n
 2025|Abracadabra|Lady Gaga|p
-2025|Ordinary|Alex Warren|p
-2025|The Fate of Ophelia|Taylor Swift|p
+2025|Ordinary|Alex Warren|pc
+2025|The Fate of Ophelia|Taylor Swift|pc
 2025|like JENNIE|JENNIE|k
-2025|Golden|HUNTR/X|k
-2025|JUMP|BLACKPINK|k`;
+2025|Golden|HUNTR/X|kc
+2025|JUMP|BLACKPINK|k
+1992|End of the Road|Boyz II Men|rc
+1993|Weak|SWV|r
+1994|Creep|TLC|rc
+1995|Waterfalls|TLC|rc
+1996|No Diggity|Blackstreet|rc
+1998|The Boy Is Mine|Brandy & Monica|rc
+1999|Bills, Bills, Bills|Destiny's Child|rc
+2001|Fallin'|Alicia Keys|rc
+2001|U Remind Me|Usher|rc
+2002|Foolish|Ashanti|rc
+2004|Burn|Usher|rc
+2004|Goodies|Ciara|rc
+2005|We Belong Together|Mariah Carey|rc
+2005|Run It!|Chris Brown|rc
+2006|Irreplaceable|Beyoncé|rc
+2007|No One|Alicia Keys|rc
+2008|Miss Independent|Ne-Yo|rc
+2009|Pretty Wings|Maxwell|r
+2011|Love On Top|Beyoncé|r
+2012|Adorn|Miguel|r
+2012|Thinkin Bout You|Frank Ocean|r
+2016|Redbone|Childish Gambino|rc
+2017|Best Part|Daniel Caesar|r
+2018|Boo'd Up|Ella Mai|rc
+2019|Talk|Khalid|r
+2021|Leave the Door Open|Silk Sonic|rc
+2024|Saturn|SZA|rc
+1990|Nothing Compares 2 U|Sinéad O'Connor|bc
+1991|(Everything I Do) I Do It for You|Bryan Adams|bc
+1992|I Will Always Love You|Whitney Houston|bc
+1994|I'll Make Love to You|Boyz II Men|bc
+1995|Back for Good|Take That|b
+1997|My Heart Will Go On|Céline Dion|bc
+1997|Truly Madly Deeply|Savage Garden|bc
+1998|I Don't Want to Miss a Thing|Aerosmith|bc
+1999|Back at One|Brian McKnight|bc
+2001|Hero|Enrique Iglesias|bc
+2002|A Thousand Miles|Vanessa Carlton|bc
+2004|Everytime|Britney Spears|b
+2005|You're Beautiful|James Blunt|bc
+2006|Chasing Cars|Snow Patrol|b
+2007|Bleeding Love|Leona Lewis|bc
+2010|Just the Way You Are|Bruno Mars|bc
+2011|A Thousand Years|Christina Perri|b
+2012|Skyfall|Adele|b
+2013|Say Something|A Great Big World|bc
+2013|All of Me|John Legend|bc
+2014|Thinking Out Loud|Ed Sheeran|bc
+2014|Stay With Me|Sam Smith|bc
+2015|See You Again|Wiz Khalifa|bc
+2017|Perfect|Ed Sheeran|bc
+2019|Before You Go|Lewis Capaldi|b
+2021|Easy On Me|Adele|bc
+2023|What Was I Made For?|Billie Eilish|b
+1994|Stay (I Missed You)|Lisa Loeb|sc
+1995|You Oughta Know|Alanis Morissette|s
+1996|Ironic|Alanis Morissette|sc
+1997|Torn|Natalie Imbruglia|sc
+2002|Don't Know Why|Norah Jones|s
+2002|Complicated|Avril Lavigne|sc
+2004|Sunrise|Norah Jones|s
+2005|Bad Day|Daniel Powter|sc
+2006|Put Your Records On|Corinne Bailey Rae|s
+2007|Love Song|Sara Bareilles|sc
+2008|I'm Yours|Jason Mraz|sc
+2008|Mercy|Duffy|s
+2011|The A Team|Ed Sheeran|s
+2011|Lego House|Ed Sheeran|s
+2012|Let Her Go|Passenger|sc
+2013|Royals|Lorde|sc
+2013|Riptide|Vance Joy|s
+2013|Take Me to Church|Hozier|sc
+2014|Budapest|George Ezra|s
+2020|cardigan|Taylor Swift|sc
+2022|Glimpse of Us|Joji|s
+2024|Too Sweet|Hozier|sc
+1990|Ice Ice Baby|Vanilla Ice|oc
+1990|Unbelievable|EMF|oc
+1991|I'm Too Sexy|Right Said Fred|oc
+1992|Achy Breaky Heart|Billy Ray Cyrus|oc
+1993|What's Up?|4 Non Blondes|o
+1994|Cotton Eye Joe|Rednex|o
+1997|Tubthumping|Chumbawamba|o
+1998|Kiss Me|Sixpence None the Richer|oc
+1999|Mambo No. 5|Lou Bega|oc
+1999|Sandstorm|Darude|o
+2000|Who Let the Dogs Out|Baha Men|o
+2001|Butterfly|Crazy Town|o
+2002|The Ketchup Song (Aserejé)|Las Ketchup|o
+2007|Hey There Delilah|Plain White T's|oc
+2011|Somebody That I Used to Know|Gotye|oc
+2013|What Does the Fox Say?|Ylvis|o
+1960|It's Now or Never|Elvis Presley|c
+1961|Stand by Me|Ben E. King|c
+1961|Can't Help Falling in Love|Elvis Presley|c
+1962|Twist and Shout|The Isley Brothers|c
+1963|Be My Baby|The Ronettes|c
+1964|Can't Buy Me Love|The Beatles|c
+1964|My Girl|The Temptations|c
+1965|(I Can't Get No) Satisfaction|The Rolling Stones|c
+1965|Yesterday|The Beatles|c
+1966|Good Vibrations|The Beach Boys|c
+1966|These Boots Are Made for Walkin'|Nancy Sinatra|c
+1967|Respect|Aretha Franklin|c
+1967|Light My Fire|The Doors|c
+1968|Hey Jude|The Beatles|c
+1968|(Sittin' On) The Dock of the Bay|Otis Redding|c
+1969|Sugar, Sugar|The Archies|c
+1970|Bridge over Troubled Water|Simon & Garfunkel|c
+1970|ABC|The Jackson 5|c
+1971|Imagine|John Lennon|c
+1971|It's Too Late|Carole King|c
+1971|American Pie|Don McLean|c
+1972|Lean on Me|Bill Withers|c
+1973|Killing Me Softly with His Song|Roberta Flack|c
+1974|Waterloo|ABBA|c
+1975|Bohemian Rhapsody|Queen|c
+1976|Dancing Queen|ABBA|c
+1977|Stayin' Alive|Bee Gees|c
+1977|Hotel California|Eagles|c
+1978|Le Freak|Chic|c
+1978|September|Earth, Wind & Fire|c
+1979|Don't Stop 'Til You Get Enough|Michael Jackson|c
+1980|Another One Bites the Dust|Queen|c
+1981|Bette Davis Eyes|Kim Carnes|c
+1982|Eye of the Tiger|Survivor|c
+1982|Africa|Toto|c
+1983|Every Breath You Take|The Police|c
+1983|Sweet Dreams (Are Made of This)|Eurythmics|c
+1984|When Doves Cry|Prince|c
+1984|Wake Me Up Before You Go-Go|Wham!|c
+1984|Careless Whisper|George Michael|c
+1985|We Are the World|USA for Africa|c
+1986|Livin' on a Prayer|Bon Jovi|c
+1987|Never Gonna Give You Up|Rick Astley|c
+1988|Sweet Child O' Mine|Guns N' Roses|c
+1989|Like a Prayer|Madonna|c`;
 const BASE=RAW.split('\n').map(l=>{const[y,t,a,g]=l.split('|');return{y:+y,t,a,g}});
 const $=id=>document.getElementById(id);
 const IC={'play': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z" fill="currentColor" stroke="none"/></svg>',
@@ -403,7 +545,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 function parseCustom(){return $('custom').value.split('\n').map(l=>l.split(';').map(s=>s.trim())).filter(p=>p.length>=3&&/^\d{4}$/.test(p[0])).map(p=>({y:+p[0],t:p[1],a:p[2],g:'x'}))}
 function genres(){return[...document.querySelectorAll('#genres input:checked')].map(i=>i.value)}
-function pool(){const g=genres();return BASE.concat(parseCustom()).filter(s=>g.includes(s.g))}
+function pool(){const g=genres();return BASE.concat(parseCustom()).filter(s=>s.g.split('').some(c=>g.includes(c)))}
 function info(){$('poolInfo').textContent=pool().length+' nummers in de stapel.'}
 $('custom').value=store.get('mt_custom')||'';
 ['nA','nB'].forEach(id=>{const v=store.get('mt_'+id);if(v)$(id).value=v});
