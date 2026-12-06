@@ -398,7 +398,11 @@ function spMsg(s,why){
 async function api(path,opt={}){
   if(!spOn())throw new Error('Niet gekoppeld met Spotify.');
   if(Date.now()>SP.tok.exp)await spToken({grant_type:'refresh_token',refresh_token:SP.tok.refresh});
-  const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+SP.tok.access,'Content-Type':'application/json'}});
+  // Safari stuurt bij een PUT zonder body geen lengte mee; Spotify weigert dat ("Load failed")
+  const o={...opt,headers:{Authorization:'Bearer '+SP.tok.access,'Content-Type':'application/json'}};
+  if(o.method&&o.method!=='GET'&&o.body==null)o.body='{}';
+  let r;try{r=await fetch('https://api.spotify.com/v1'+path,o)}
+  catch(e){await new Promise(z=>setTimeout(z,400));try{r=await fetch('https://api.spotify.com/v1'+path,o)}catch(e2){throw new Error('Geen verbinding met Spotify. Check je internet en probeer opnieuw.')}}
   const txt=await r.text();let d=null;try{d=txt?JSON.parse(txt):null}catch(e){}
   if(!r.ok)throw new Error(spMsg(r.status,d&&d.error&&(d.error.reason||d.error.message)||r.status));return d}
 async function spLogin(){
@@ -436,7 +440,7 @@ const P={mode:'pre',playing:false,pos:0,t0:0,dur:1,
 const devQ=()=>SP.dev?'?device_id='+encodeURIComponent(SP.dev):'';
 async function spPlay(uri,pos){const body=JSON.stringify({uris:[uri],position_ms:pos});try{await api('/me/player/play'+devQ(),{method:'PUT',body})}catch(e){if(!SP.dev)throw e;await api('/me/player/play',{method:'PUT',body})}}
 async function ctl(fn){try{await fn()}catch(e){$('status').textContent=e.message}}
-async function stopAll(){audio.pause();if(P.mode==='sp'&&P.playing){P.set(P.now(),false);ctl(()=>api('/me/player/pause'+devQ(),{method:'PUT'}))}}
+async function stopAll(){audio.pause();if(P.mode==='sp'&&P.playing){P.set(P.now(),false);api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{})}}
 $('pp').onclick=()=>{
   if(P.mode==='sp'){if(!G||!G.cur||!G.cur.uri)return;
     if(P.playing){const n=P.now();P.set(n,false);ctl(()=>api('/me/player/pause'+devQ(),{method:'PUT'}))}
