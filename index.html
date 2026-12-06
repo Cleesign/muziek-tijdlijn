@@ -105,6 +105,8 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 .pe .nm{font-weight:600}.pe .nm span{color:var(--mute);font-weight:400}.pe .v{font-variant-numeric:tabular-nums;font-size:14px}
 .pe .nick,.pe .stat{grid-column:2/4;font-size:14px}.pe .stat{color:var(--mute);font-size:13px}
 .who{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;border:1px solid var(--tc,var(--line2));font-size:14px;font-weight:500;color:var(--ink)}
+.crow{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.crow input{margin:0;padding:8px 10px;text-align:center}.crow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow small{color:var(--mute)}.crow button{width:40px;min-height:40px;padding:0}
+.tog{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink);cursor:pointer}.tog input{width:20px;height:20px;accent-color:#fff;margin:0}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -236,10 +238,15 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
     <p class="small" id="poolInfo"></p>
   </div>
   <div class="panel">
-    <h2>Eigen nummers toevoegen</h2>
-    <label>Eén per regel: Jaar ; Titel ; Artiest
-      <textarea id="custom" rows="4" placeholder="2019 ; Arcade ; Duncan Laurence"></textarea></label>
-    <p class="small">Wordt in deze browser onthouden.</p>
+    <h2>Eigen nummers</h2>
+    <p class="small" style="margin-top:-6px">Vul titel en artiest in. Het spel zoekt zelf de juiste titel, het jaar van uitkomen en de preview op.</p>
+    <div class="row">
+      <label>Titel<input type="text" id="cT" placeholder="Bijv. Arcade" autocomplete="off"></label>
+      <label>Artiest<input type="text" id="cA" placeholder="Bijv. Duncan Laurence" autocomplete="off"></label>
+    </div>
+    <button class="pri" id="cGo" style="margin-top:12px;width:100%"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Zoek en voeg toe</button>
+    <p class="small" id="cMsg" style="text-align:center"></p>
+    <div id="cList"></div>
   </div>
   <div class="panel">
     <h2>Spotify koppelen</h2>
@@ -251,7 +258,8 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
     </div>
     <div id="spOnBox" class="hide">
       <p style="margin:0 0 8px;display:flex;align-items:center;gap:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gekoppeld met Spotify</p>
-      <label>Speel af op<select id="spDev"></select></label>
+      <label class="tog"><input type="checkbox" id="spPlay"> Hele nummers via Spotify afspelen (anders previews)</label>
+      <label style="margin-top:10px">Speel af op<select id="spDev"></select></label>
       <div class="chips" style="margin-top:10px"><button id="spRefresh">Apparaten verversen</button><button id="spLogout">Ontkoppel</button></div>
     </div>
     <div class="chips" style="margin-top:10px"><button id="testBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Test geluid</button></div>
@@ -612,11 +620,13 @@ const setPP=pl=>{const b=$('pp');b.innerHTML=pl?IC.pause:IC.play;b.setAttribute(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-function parseCustom(){return $('custom').value.split('\n').map(l=>l.split(';').map(s=>s.trim())).filter(p=>p.length>=3&&/^\d{4}$/.test(p[0])).map(p=>({y:+p[0],t:p[1],a:p[2],g:'x'}))}
+let CUST=(()=>{try{return JSON.parse(store.get('mt_customs')||'null')}catch(e){return null}})();
+if(!CUST){CUST=(store.get('mt_custom')||'').split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(p=>p.length>=3&&/^\d{4}$/.test(p[0])).map(p=>({y:+p[0],t:p[1],a:p[2],g:'x'}));store.set('mt_customs',JSON.stringify(CUST))}
+const saveCust=()=>store.set('mt_customs',JSON.stringify(CUST));
+function parseCustom(){return CUST.map(c=>({...c,g:'x'}))}
 function genres(){return[...document.querySelectorAll('#genres input:checked')].map(i=>i.value)}
 function pool(){const g=genres();return BASE.concat(parseCustom()).filter(s=>s.g.split('').some(c=>g.includes(c)))}
 function info(){if(window.__src==='spotify')return;$('poolInfo').textContent=pool().length+' nummers in de stapel.'}
-$('custom').value=store.get('mt_custom')||'';
 ['nA','nB'].forEach(id=>{const v=store.get('mt_'+id);if(v)$(id).value=v});
 $('setup').addEventListener('input',info);info();
 
@@ -647,12 +657,41 @@ document.addEventListener('pointerdown',unlock,{capture:true});
 audio.addEventListener('error',()=>{if(audio.src&&!audio.src.startsWith('data:'))$('status').textContent='Fout bij afspelen van de preview ('+(audio.error&&audio.error.code)+'). Probeer Speel of trek een andere kaart.'});
 async function testSound(){
   const out=$('testOut');out.textContent='Testen…';
-  if(spOn()){try{const s={t:'Wannabe',a:'Spice Girls'};const uri=await spFind(s);if(!uri){out.textContent='Testnummer niet gevonden op Spotify.';return}
+  if(useSp()){try{const s={t:'Wannabe',a:'Spice Girls'};const uri=await spFind(s);if(!uri){out.textContent='Testnummer niet gevonden op Spotify.';return}
     await spPlay(uri,0);out.textContent='Werkt! Wannabe speelt 5 sec op je Spotify-apparaat.';setTimeout(()=>api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{}),5000)}catch(e){out.textContent=e.message}return}
   const s={t:'Wannabe',a:'Spice Girls'};const url=await findPreview(s);
   if(!url){out.textContent=s.reached?'Muziekdienst bereikt, maar geen preview gevonden.':'Kan Apple Music en Deezer niet bereiken ('+lastErr+'). Open het bestand in Chrome of Safari zelf, niet in een voorbeeldscherm, en check je internet.';return}
   audio.src=url;audio.play().then(()=>{out.textContent='Werkt! Je hoort Wannabe.';setTimeout(()=>audio.pause(),5000)}).catch(e=>out.textContent='Preview gevonden, maar de browser blokkeert geluid ('+e.name+'). Klik nog eens op Test geluid.')}
 $('testBtn').onclick=testSound;
+// eigen nummer opzoeken: juiste titel, jaar en preview
+async function lookupSong(t,a){
+  const song={t,a},q=encodeURIComponent(a+' '+t);
+  const d=await getJSON('https://itunes.apple.com/search?media=music&entity=song&limit=25&country=NL&term='+q,'callback');
+  const c=(d.results||[]).map(r=>({r,s:score(song,r.trackName||'',r.artistName||'')})).filter(x=>x.s>=5);
+  if(!c.length)return null;
+  const top=Math.max(...c.map(x=>x.s)),best=c.filter(x=>x.s>=top-1);
+  const main=best.slice().sort((x,y)=>y.s-x.s||(!!y.r.previewUrl-!!x.r.previewUrl))[0].r;
+  let y=Math.min(...best.map(x=>+String(x.r.releaseDate||'').slice(0,4)).filter(v=>v>1900));
+  try{const mb=await fetch('https://musicbrainz.org/ws/2/recording?fmt=json&limit=15&query='+encodeURIComponent(`recording:"${main.trackName.replace(/\s*[\(\[].*$/,'')}" AND artist:"${main.artistName}"`)).then(r=>r.json());
+    const ys=(mb.recordings||[]).filter(x=>x.score>=90&&x['first-release-date']).map(x=>+x['first-release-date'].slice(0,4)).filter(v=>v>1900);
+    if(ys.length){const m=Math.min(...ys);if(!isFinite(y)||(m<y&&y-m<=45))y=m}}catch(e){}
+  if(!isFinite(y))return null;
+  return{t:main.trackName.replace(/\s*[-–]\s*(\d{4}\s*)?remaster(ed)?.*$/i,'').replace(/\s*\((\d{4}\s*)?remaster(ed)?[^)]*\)/i,'').trim(),a:main.artistName,y,url:main.previewUrl||undefined,g:'x'}}
+function renderCust(){
+  $('cList').innerHTML=CUST.map((c,i)=>`<div class="crow"><input type="number" inputmode="numeric" min="1900" max="2026" value="${esc(c.y)}" data-cy="${i}" aria-label="Jaar"><span><b>${esc(c.t)}</b> <small>· ${esc(c.a)}</small></span><button data-cx="${i}" aria-label="Verwijder">${IC.x}</button></div>`).join('');info()}
+async function custAdd(){
+  const t=$('cT').value.trim(),a=$('cA').value.trim();if(!t){$('cMsg').textContent='Vul minstens een titel in.';return}
+  $('cGo').disabled=true;$('cMsg').textContent='Zoeken…';
+  let r=null;try{r=await lookupSong(t,a)}catch(e){}
+  $('cGo').disabled=false;
+  if(!r){$('cMsg').textContent='Niet gevonden. Check de spelling of vul de artiest in.';return}
+  if(CUST.some(c=>norm(c.t)===norm(r.t)&&norm(c.a)===norm(r.a))){$('cMsg').textContent='Staat al in je lijst.';return}
+  CUST.unshift(r);saveCust();$('cT').value='';$('cA').value='';
+  $('cMsg').textContent=`Toegevoegd: ${r.t} – ${r.a} (${r.y}). Klopt het jaar niet? Pas het hieronder aan.`;renderCust()}
+$('cGo').onclick=custAdd;['cT','cA'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();custAdd()}}));
+$('cList').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){CUST.splice(+b.dataset.cx,1);saveCust();renderCust()}});
+$('cList').addEventListener('change',e=>{const i=e.target.dataset.cy;if(i==null)return;const v=+e.target.value;if(v>1900&&v<2100){CUST[+i].y=v;saveCust()}});
+renderCust();
 audio.addEventListener('timeupdate',()=>{if(P.mode==='sp')return;$('prog').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'});
 audio.addEventListener('play',()=>{setPP(true);$('card').classList.add('spin')});
 audio.addEventListener('pause',()=>{setPP(false);$('card').classList.remove('spin')});
@@ -661,6 +700,7 @@ store.del=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const SP={redirect:location.origin+location.pathname.replace(/index\.html$/,''),tok:null,dev:store.get('mt_spdev')||'',id:()=>store.get('mt_spid')||''};
 try{SP.tok=JSON.parse(store.get('mt_sptok')||'null')}catch(e){}
 const spOn=()=>!!(SP.tok&&SP.tok.refresh);
+const useSp=()=>spOn()&&store.get('mt_play')==='sp';
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function spToken(p){
   const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:SP.id(),...p})});
@@ -694,9 +734,10 @@ async function loadDevices(){
     if(!L.some(x=>x.id===SP.dev)){SP.dev=((L.find(x=>x.is_active)||L[0])||{}).id||'';store.set('mt_spdev',SP.dev)}$('spDev').value=SP.dev;
   }catch(e){$('testOut').textContent=e.message}}
 function spUI(){setTimeout(()=>{try{renderSrc()}catch(e){}},0);$('spOffBox').classList.toggle('hide',spOn());$('spOnBox').classList.toggle('hide',!spOn());
-  $('testOut').textContent=spOn()?'Muziek speelt af op het gekozen Spotify-apparaat.':'Zonder koppeling speelt het spel previews van 30 sec.';if(spOn())loadDevices()}
+  $('spPlay').checked=store.get('mt_play')==='sp';$('testOut').textContent=useSp()?'Hele nummers spelen af op het gekozen Spotify-apparaat.':'Het spel speelt previews van 30 seconden.';if(spOn())loadDevices()}
 $('spRedir').textContent=SP.redirect;$('spId').value=SP.id();$('spFile').classList.toggle('hide',location.protocol!=='file:');
-$('spLogin').onclick=spLogin;$('spRefresh').onclick=loadDevices;
+$('spLogin').onclick=spLogin;
+$('spPlay').addEventListener('change',e=>{store.set('mt_play',e.target.checked?'sp':'pre');spUI()});$('spRefresh').onclick=loadDevices;
 $('spLogout').onclick=()=>{SP.tok=null;store.del('mt_sptok');spUI()};
 $('spDev').onchange=e=>{SP.dev=e.target.value;store.set('mt_spdev',SP.dev)};
 (async()=>{const q=new URLSearchParams(location.search);
@@ -890,6 +931,7 @@ async function genreBatch(n,seen,cfg){
 async function buildSpDeck(){
   const[y1,y2]=yRange(),cfg={genres:SPSEL.filter(g=>SPG[g]),y1,y2,pls:PLS.slice()},seen=new Set();let deck=[];
   for(const p of cfg.pls){try{for(const c of await playlistCards(p.id)){const k=nk(c);if(seen.has(k))continue;seen.add(k);deck.push(c)}}catch(e){}}
+  if(document.querySelector('#genres input[value="x"]').checked)for(const c of parseCustom()){const k=nk(c);if(!seen.has(k)){seen.add(k);deck.push(c)}}
   if(cfg.genres.length)deck=deck.concat(await genreBatch(Math.max(0,24-deck.length),seen,cfg));
   return{deck:shuffle(deck),cfg,seen}}
 async function fillDeck(game,cfg,seen){
@@ -913,14 +955,14 @@ $('startBtn').onclick=async()=>{
   startGame(shuffle(pool().map(s=>({...s}))));
 };
 function startGame(deck){
-  store.set('mt_custom',$('custom').value);store.set('mt_nA',$('nA').value);store.set('mt_nB',$('nB').value);
+  store.set('mt_nA',$('nA').value);store.set('mt_nB',$('nB').value);
   if(deck.length<6){$('poolInfo').textContent='Kies meer genres: minstens 6 nummers nodig.';return}
   const c0=Math.max(0,+$('coins0').value||0);
   G={deck,names:[$('nA').value.trim()||'Team 1',$('nB').value.trim()||'Team 2'],lines:[[deck.pop()],[deck.pop()]],coins:[c0,c0],
      target:Math.max(3,+$('target').value||10),turn:Math.random()<.5?0:1,phase:'draw',cur:null,pick:null,foe:null,
      st:[blankSt(),blankSt()],rot:[0,0],ps:{},teamP:[0,1].map(t=>players().filter(p=>SEL[p.id]===t).map(p=>p.id))};
   show('game');$('card').className='card empty';$('prog').style.width='0';$('status').textContent='';
-  if(spOn()){P.mode='sp';spHold().catch(()=>{})}   // Spotify alvast wakker maken voor de eerste kaart
+  if(useSp()){P.mode='sp';spHold().catch(()=>{})}else P.mode='pre';   // Spotify alvast wakker maken voor de eerste kaart
   prefetch();render();
 };
 function refreshResume(){const sv=(()=>{try{return JSON.parse(store.get('mt_game')||'null')}catch(e){return null}})();
@@ -929,20 +971,20 @@ function refreshResume(){const sv=(()=>{try{return JSON.parse(store.get('mt_game
   b.onclick=()=>{G=sv;G.st=G.st||[blankSt(),blankSt()];show('game');
     const c=$('card');c.className='card'+(G.cur&&G.phase!=='draw'?'':' empty');
     if(G.cur&&G.phase==='reveal'){$('fY').textContent=G.cur.y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;c.classList.add('flip')}
-    P.mode=spOn()?'sp':'pre';P.dur=(G.cur&&G.cur.dur)||30000;P.set(0,false);
+    P.mode=useSp()?'sp':'pre';P.dur=(G.cur&&G.cur.dur)||30000;P.set(0,false);
     if(P.mode==='sp')spHold().catch(()=>{});
     if(G.cfg&&spOn()){const seen=new Set(G.deck.concat(G.lines.flat()).map(nk));fillDeck(G,G.cfg,seen)}
     if(P.mode==='pre'&&G.cur&&G.cur.url)audio.src=G.cur.url;
     $('status').textContent=G.cur&&G.phase!=='draw'&&G.phase!=='reveal'?'Spel hervat. Druk op Speel om het nummer opnieuw te starten.':'';
     render()}}
 refreshResume();
-function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(spOn())spFind(n).catch(()=>{});else findPreview(n)}
+function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(useSp())spFind(n).catch(()=>{});else findPreview(n)}
 
 async function draw(){
   G.cur=G.deck.pop();G.pick=null;G.foe=null;G.phase='listen';
   const c=$('card');c.classList.remove('empty','flip');$('prog').style.width='0';
   const song=G.cur;
-  if(spOn()){
+  if(useSp()){
     P.mode='sp';P.set(0,false);$('status').textContent='Zoeken op Spotify…';render();
     let err=null;
     for(let k=0;k<2;k++){
@@ -982,7 +1024,7 @@ function next(bonus){
 }
 function finish(w){
   store.del('mt_game');
-  if(spOn()){api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{});api('/me/player/repeat?state=off'+devP(),{method:'PUT'}).catch(()=>{})}
+  if(useSp()){api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{});api('/me/player/repeat?state=off'+devP(),{method:'PUT'}).catch(()=>{})}
   if(w===undefined){const a=G.lines[0].length,b=G.lines[1].length;w=a===b?-1:(a>b?0:1)}
   commitStats(w);
   const col=i=>i?'var(--b)':'var(--a)';
