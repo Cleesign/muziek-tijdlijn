@@ -99,6 +99,7 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
       Spotify Premium is nodig. Speelt Spotify op dezelfde iPhone, dan zie je de titel niet zolang dit spel open staat. Een speaker, tv of tweede telefoon werkt het best. Lang op pauze? Dan kan iOS Spotify in slaap zetten: open Spotify even en ga terug.
     </details>
   </div>
+  <button class="gb hide" id="resumeBtn" style="width:100%;font-size:18px;margin-bottom:10px"></button>
   <button class="pri" id="startBtn" style="width:100%;font-size:18px">Start het spel</button>
 </section>
 
@@ -472,6 +473,16 @@ $('startBtn').onclick=()=>{
   $('setup').classList.add('hide');$('game').classList.remove('hide');
   prefetch();render();
 };
+{const sv=(()=>{try{return JSON.parse(store.get('mt_game')||'null')}catch(e){return null}})();
+  if(sv&&sv.lines&&sv.names){const b=$('resumeBtn');b.classList.remove('hide');
+    b.textContent='Verder met vorig spel ('+sv.names[0]+' '+sv.lines[0].length+' – '+sv.lines[1].length+' '+sv.names[1]+')';
+    b.onclick=()=>{G=sv;$('setup').classList.add('hide');$('game').classList.remove('hide');
+      const c=$('card');c.className='card'+(G.cur&&G.phase!=='draw'?'':' empty');
+      if(G.cur&&G.phase==='reveal'){$('fY').textContent=G.cur.y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;c.classList.add('flip')}
+      P.mode=spOn()?'sp':'pre';P.dur=(G.cur&&G.cur.dur)||30000;P.set(0,false);
+      if(P.mode==='pre'&&G.cur&&G.cur.url)audio.src=G.cur.url;
+      $('status').textContent=G.cur&&G.phase!=='draw'&&G.phase!=='reveal'?'Spel hervat. Druk op ▶ Speel om het nummer opnieuw te starten.':'';
+      render()}}}
 function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(spOn())spFind(n).catch(()=>{});else findPreview(n)}
 
 async function draw(){
@@ -507,6 +518,7 @@ function next(bonus){
   $('prog').style.width='0';$('status').textContent='';render();
 }
 function finish(w){
+  store.del('mt_game');
   if(w===undefined){const a=G.lines[0].length,b=G.lines[1].length;w=a===b?-1:(a>b?0:1)}
   $('wT').textContent=w<0?'Gelijkspel!':G.names[w]+' wint!';
   $('wS').textContent=G.names[0]+': '+G.lines[0].length+' kaarten · '+G.names[1]+': '+G.lines[1].length+' kaarten';
@@ -545,6 +557,7 @@ function render(){
     else{m=G.okF?`Fout… maar ${F} had gelijk en pakt de kaart!`:`Helaas, fout${G.foe!==null?' (de coin-plek ook)':''}. De kaart gaat weg.`;
       m+=`<small><a href="${esc(spLink(G.cur))}" target="_blank" rel="noopener" style="color:var(--y)">Hele nummer op Spotify</a></small>`;act=`<button class="pri" id="bNext">Volgende beurt</button>`}}
   $('msg').innerHTML=m;$('act').innerHTML=act;
+  store.set('mt_game',JSON.stringify(G));
 }
 document.addEventListener('click',e=>{
   if(!G)return;const b=e.target.closest('button');if(!b)return;
