@@ -76,6 +76,35 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 .lbd .del{grid-column:1/-1;justify-self:start;color:var(--a);border-color:#ff6b7f55;min-height:40px}
 .plr{width:100%;justify-content:space-between;border-radius:16px;margin-top:8px;text-align:left;font-weight:500;padding:10px 14px}.plr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plr small{color:var(--mute);flex:none;font-weight:400}
 .pchip.on{background:#fff;color:#000;border-color:#fff}
+.tcard{border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px;background:var(--bg)}
+.thead{display:flex;align-items:center;gap:10px}.thead i{width:10px;height:10px;border-radius:50%;background:var(--tc);flex:none}
+.tname{flex:1;border:0!important;border-bottom:1px solid var(--line2)!important;border-radius:0!important;background:none!important;padding:6px 0!important;margin:0!important;font-weight:600!important;font-size:17px!important}
+.tname:focus{outline:none;border-bottom-color:var(--tc)!important}
+.tcard .roster{margin-top:12px}
+.pchip.pl{padding:6px 6px 6px 14px;border-color:var(--line2);cursor:default}
+.pchip.pl .x{min-height:28px;width:28px;padding:0;border:0;color:var(--mute)}.pchip.pl .x svg{width:14px;height:14px}
+.addp{min-height:40px;padding:8px 14px;border-style:dashed;color:var(--mute);font-weight:500}
+.icbtn{width:42px;min-height:42px;padding:0}
+.sheetw{position:fixed;inset:0;z-index:20;background:#000000b3;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease}
+.sheet{width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;gap:12px;background:var(--s1);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:rise .22s ease}
+.shlist{overflow-y:auto;border-top:1px solid var(--line)}
+.shrow{width:100%;justify-content:space-between;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;font-weight:500;min-height:52px}.shrow small{color:var(--mute);font-weight:400}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.winbox{background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:22px;position:relative;overflow:hidden;box-shadow:0 0 90px #ffffff12}
+.winbox h2{font-size:clamp(34px,9vw,48px);margin-top:6px}
+.winbox::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--wc,#fff);opacity:.28;filter:blur(50px)}
+.ranks{margin-top:14px;border-top:1px solid var(--line)}
+.rk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
+.rk .n,.pe .n{color:var(--mute);font-size:13px}.rk .nm{display:flex;gap:8px;align-items:center;font-weight:600}.rk .nm i{width:9px;height:9px;border-radius:50%;background:var(--tc)}.rk .v{font-variant-numeric:tabular-nums}
+.mvp{margin-top:18px;border:1px solid #fff;border-radius:24px;padding:18px;display:grid;gap:4px;box-shadow:0 0 60px #ffffff1c}
+.mvp .big{font-size:clamp(34px,9vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.mvp .nick{font-weight:600}.mvp .muted{color:var(--mute);font-size:14px}
+.pend{border-top:1px solid var(--line)}
+.pe{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:3px 10px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.pe .nm{font-weight:600}.pe .nm span{color:var(--mute);font-weight:400}.pe .v{font-variant-numeric:tabular-nums;font-size:14px}
+.pe .nick,.pe .stat{grid-column:2/4;font-size:14px}.pe .stat{color:var(--mute);font-size:13px}
+.who{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;border:1px solid var(--tc,var(--line2));font-size:14px;font-weight:500;color:var(--ink)}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -156,10 +185,16 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
   <p class="lead">Luister, gok of het nummer ouder of nieuwer is, en leg het op de juiste plek. Eerste team met 10 kaarten op volgorde wint.</p>
   <div class="panel">
     <h2>Teams</h2>
-    <div class="row">
-      <label>Team 1<input type="text" id="nA" value="Team Koraal" maxlength="24"></label>
-      <label>Team 2<input type="text" id="nB" value="Team Turquoise" maxlength="24"></label>
-    </div>
+    <section class="tcard" style="--tc:var(--a)">
+      <div class="thead"><i></i><input type="text" id="nA" class="tname" value="Team Koraal" maxlength="24" aria-label="Naam team 1"><span class="small" id="cntA"></span></div>
+      <div class="roster" id="rosA"></div>
+    </section>
+    <section class="tcard" style="--tc:var(--b)">
+      <div class="thead"><i></i><input type="text" id="nB" class="tname" value="Team Turquoise" maxlength="24" aria-label="Naam team 2"><span class="small" id="cntB"></span></div>
+      <div class="roster" id="rosB"></div>
+    </section>
+    <p class="small" style="margin:10px 0 0">De spelers in een team zijn om de beurt aan zet. Hun stats komen in het leaderboard.</p>
+  </div>
     <div class="roster" id="roster"></div>
     <div class="addrow"><input type="text" id="newP" placeholder="Nieuwe speler" maxlength="20" autocomplete="off"><button id="addP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>Toevoegen</button></div>
     <p class="small">Tik een speler om te wisselen: Team 1, dan Team 2, dan niet mee. Stats gaan naar het leaderboard.</p>
@@ -232,11 +267,13 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
     </details>
   </div>
   <button class="gb hide" id="resumeBtn" style="width:100%;font-size:18px;margin-bottom:10px"></button>
+  <p class="small" id="startHint" style="text-align:center"></p>
   <button class="pri" id="startBtn" style="width:100%;font-size:18px">Start het spel</button>
 </section>
 
 <section class="setup hide" id="lb">
   <div class="topnav"><h1>Leaderboard</h1><button id="lbBack"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Terug</button></div>
+  <div class="addrow" style="margin-top:18px"><input type="text" id="lbNew" placeholder="Naam nieuwe speler" maxlength="20" autocomplete="off"><button class="pri" id="lbAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>Toevoegen</button></div>
   <div class="seg" id="lbSort"><button data-k="wins">Winst</button><button data-k="acc">Raak %</button><button data-k="ok">Kaarten</button><button data-k="steals">Steals</button></div>
   <div class="panel" id="lbList"></div>
 </section>
@@ -272,6 +309,19 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
   </div>
 </section>
 
+<div class="sheetw hide" id="sheet"><div class="sheet" role="dialog" aria-labelledby="shT">
+  <div class="topnav"><h2 id="shT" style="font-size:20px"></h2><button id="shX" class="icbtn" aria-label="Sluiten"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="addrow"><input type="text" id="shQ" placeholder="Zoek of typ een nieuwe naam" maxlength="20" autocomplete="off"><button class="pri" id="shAdd" disabled>Aanmaken</button></div>
+  <div class="shlist" id="shList"></div>
+</div></div>
+<section class="setup hide" id="end">
+  <div class="winbox"><span class="lab" id="eLab"></span><h2 id="eW"></h2><p class="small" id="eSub" style="margin:6px 0 0"></p></div>
+  <div class="ranks" id="eRanks"></div>
+  <div class="mvp hide" id="eMvp"></div>
+  <span class="lab" style="display:block;margin:22px 0 6px">Iedereen</span>
+  <div class="pend" id="ePlayers"></div>
+  <div class="btnrow" style="margin-top:22px"><button id="eHome">Home</button><button id="eLb">Leaderboard</button><button class="pri" id="eRematch">Nog een potje</button></div>
+</section>
 <div class="win hide" id="win"><div><h2 id="wT"></h2><p id="wS" style="color:var(--mute)"></p><div class="wstats" id="wStats"></div><div class="btnrow"><button class="pri" id="again">Nieuw spel</button><button id="winLb"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>Leaderboard</button></div></div></div>
 
 <script>
@@ -557,6 +607,7 @@ const IC={'play': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curre
  'disc': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
  'coin': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>',
  'shuffle': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M4 19 20 4M20 16v4h-4M14.5 14.5 20 20M4 5l5 5"/></svg>'};
+IC.x='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const setPP=pl=>{const b=$('pp');b.innerHTML=pl?IC.pause:IC.play;b.setAttribute('aria-label',pl?'Pauze':'Speel')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -711,22 +762,41 @@ const other=t=>t===0?1:0;
 
 // ---------- spelers & leaderboard ----------
 const blankSt=()=>({ok:0,bad:0,bonus:0,steal:0,stealTry:0,streak:0,best:0});
+const blankPs=()=>({turns:0,ok:0,bad:0,bonus:0,steal:0,stealTry:0,streak:0,best:0});
+const curPid=t=>{const ids=((G.teamP||[])[t])||[];return ids.length?ids[((G.rot||[0,0])[t])%ids.length]:null};
+const pName=id=>(players().find(p=>p.id===id)||{}).name||'';
+const ps=id=>{G.ps=G.ps||{};return G.ps[id]||(G.ps[id]=blankPs())};
 const players=()=>{try{return JSON.parse(store.get('mt_players')||'[]')}catch(e){return[]}};
 const savePlayers=P=>store.set('mt_players',JSON.stringify(P));
 let SEL=(()=>{try{return JSON.parse(store.get('mt_sel')||'{}')}catch(e){return{}}})();
 const saveSel=()=>store.set('mt_sel',JSON.stringify(SEL));
-function show(id){['setup','game','lb'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function show(id){['setup','game','lb','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+const newPlayer=n=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,games:0,wins:0,losses:0,draws:0,turns:0,ok:0,bad:0,bonus:0,steals:0,stealTry:0,best:0});
 function renderRoster(){const P=players();
-  $('roster').innerHTML=P.length?P.map(p=>{const t=SEL[p.id];return `<button class="pchip ${t===0?'ta':t===1?'tb':''}" data-p="${esc(p.id)}"><i></i>${esc(p.name)}</button>`}).join(''):'<span class="small">Nog geen spelers. Voeg ze hieronder toe.</span>'}
-function addPlayer(){const n=$('newP').value.trim().slice(0,20);if(!n)return;const P=players();
-  if(P.some(p=>p.name.toLowerCase()===n.toLowerCase())){$('newP').value='';return}
-  const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,games:0,wins:0,losses:0,draws:0,ok:0,bad:0,bonus:0,steals:0,stealTry:0,best:0};
-  P.push(p);savePlayers(P);const a=Object.values(SEL).filter(v=>v===0).length,b=Object.values(SEL).filter(v=>v===1).length;
-  SEL[p.id]=a<=b?0:1;saveSel();$('newP').value='';renderRoster()}
-$('addP').onclick=addPlayer;$('newP').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}});
-$('roster').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p,t=SEL[id];
-  if(t===0)SEL[id]=1;else if(t===1)delete SEL[id];else SEL[id]=0;saveSel();renderRoster()});
+  [0,1].forEach(t=>{const L=t?'B':'A',ids=P.filter(p=>SEL[p.id]===t);
+    $('ros'+L).innerHTML=ids.map(p=>`<span class="pchip pl">${esc(p.name)}<button class="x" data-un="${esc(p.id)}" aria-label="${esc(p.name)} verwijderen">${IC.x}</button></span>`).join('')+`<button class="addp" data-addto="${t}">${IC.plus}Speler toevoegen</button>`;
+    $('cnt'+L).textContent=ids.length+(ids.length===1?' speler':' spelers')});
+  const ok=[0,1].every(t=>P.some(p=>SEL[p.id]===t));$('startHint').textContent=ok?'':'Elk team heeft minstens één speler nodig.'}
+let SH=null;
+function openSheet(t){SH=t;$('shT').textContent='Toevoegen aan '+($(t?'nB':'nA').value.trim()||'Team '+(t+1));$('shQ').value='';renderSheet();$('sheet').classList.remove('hide');setTimeout(()=>$('shQ').focus(),50)}
+function closeSheet(){SH=null;$('sheet').classList.add('hide')}
+function renderSheet(){const q=$('shQ').value.trim().toLowerCase(),P=players();
+  const av=P.filter(p=>SEL[p.id]===undefined&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+  $('shAdd').disabled=!q||P.some(p=>p.name.toLowerCase()===q);
+  $('shList').innerHTML=av.length?av.map(p=>`<button class="shrow" data-pick="${esc(p.id)}"><span>${esc(p.name)}</span><small>${p.ok} goed · ${p.games} ${p.games===1?'spel':'spellen'}</small></button>`).join('')
+    :`<p class="small" style="padding:14px 2px">${P.length?(q?'Geen opgeslagen speler gevonden. Tik op Aanmaken.':'Alle opgeslagen spelers zitten al in een team.'):'Nog geen spelers. Typ een naam en tik op Aanmaken.'}</p>`}
+function sheetCreate(){const n=$('shQ').value.trim().slice(0,20);if(!n||SH===null)return;const P=players();if(P.some(p=>p.name.toLowerCase()===n.toLowerCase()))return;
+  const p=newPlayer(n);P.push(p);savePlayers(P);SEL[p.id]=SH;saveSel();renderRoster();closeSheet()}
+$('shQ').addEventListener('input',renderSheet);$('shQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sheetCreate()}});
+$('shAdd').onclick=sheetCreate;$('shX').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){closeSheet();return}const b=e.target.closest('[data-pick]');if(b&&SH!==null){SEL[b.dataset.pick]=SH;saveSel();renderRoster();closeSheet()}});
+$('setup').addEventListener('click',e=>{const a=e.target.closest('[data-addto]');if(a){openSheet(+a.dataset.addto);return}
+  const u=e.target.closest('[data-un]');if(u){delete SEL[u.dataset.un];saveSel();renderRoster()}});
+['nA','nB'].forEach(id=>$(id).addEventListener('input',()=>store.set('mt_'+id,$(id).value)));
 renderRoster();
+function lbAdd(){const n=$('lbNew').value.trim().slice(0,20);if(!n)return;const P=players();if(P.some(p=>p.name.toLowerCase()===n.toLowerCase())){$('lbNew').value='';return}
+  P.push(newPlayer(n));savePlayers(P);$('lbNew').value='';renderLB();renderRoster()}
+$('lbAdd').onclick=lbAdd;$('lbNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lbAdd()}});
 const acc=p=>p.ok+p.bad?Math.round(p.ok/(p.ok+p.bad)*100):0;
 let lbSort='wins',lbOpen=null,delArm=null;
 function renderLB(){
@@ -737,7 +807,7 @@ function renderLB(){
   $('lbList').innerHTML='<div class="lbh"><span>#</span><span>Speler</span><span>W</span><span>Raak</span><span>Kaart</span></div>'+P.map((p,i)=>{
     const open=lbOpen===p.id;
     return `<button class="lbr" data-o="${esc(p.id)}" aria-expanded="${open}"><span class="n">${i+1}</span><span class="nm">${esc(p.name)}</span><span class="c">${p.wins}</span><span class="c">${acc(p)}%</span><span class="c">${p.ok}</span></button>`+
-    (open?`<div class="lbd"><div>Gespeeld<b>${p.games}</b></div><div>Gewonnen · verloren<b>${p.wins} · ${p.losses}</b></div><div>Goed geplaatst<b>${p.ok}</b></div><div>Fout geplaatst<b>${p.bad}</b></div><div>Raak<b>${acc(p)}%</b></div><div>Beste reeks<b>${p.best} op rij</b></div><div>Bonus-coins<b>${p.bonus}</b></div><div>Steals<b>${p.steals} van ${p.stealTry}</b></div><button class="del" data-d="${esc(p.id)}">${delArm===p.id?'Zeker? Tik nogmaals':'Verwijder speler'}</button></div>`:'')}).join('')}
+    (open?`<div class="lbd"><div>Gespeeld<b>${p.games}</b></div><div>Beurten<b>${p.turns||0}</b></div><div>Gewonnen · verloren<b>${p.wins} · ${p.losses}</b></div><div>Goed geplaatst<b>${p.ok}</b></div><div>Fout geplaatst<b>${p.bad}</b></div><div>Raak<b>${acc(p)}%</b></div><div>Beste reeks<b>${p.best} op rij</b></div><div>Bonus-coins<b>${p.bonus}</b></div><div>Steals<b>${p.steals} van ${p.stealTry}</b></div><button class="del" data-d="${esc(p.id)}">${delArm===p.id?'Zeker? Tik nogmaals':'Verwijder speler'}</button></div>`:'')}).join('')}
 $('lbSort').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){lbSort=b.dataset.k;renderLB()}});
 $('lbList').addEventListener('click',e=>{const d=e.target.closest('[data-d]');
   if(d){const id=d.dataset.d;if(delArm!==id){delArm=id;renderLB();return}savePlayers(players().filter(p=>p.id!==id));delete SEL[id];saveSel();delArm=null;lbOpen=null;renderLB();renderRoster();return}
@@ -747,9 +817,9 @@ $('lbBtn').onclick=openLB;$('winLb').onclick=()=>{$('win').classList.add('hide')
 $('lbBack').onclick=()=>{show('setup');refreshResume&&refreshResume();renderRoster()};
 function commitStats(w){
   if(!G||G.saved)return;G.saved=true;const P=players();
-  [0,1].forEach(i=>((G.teamP||[])[i]||[]).forEach(id=>{const p=P.find(x=>x.id===id);if(!p)return;const s=G.st[i];
+  [0,1].forEach(i=>((G.teamP||[])[i]||[]).forEach(id=>{const p=P.find(x=>x.id===id);if(!p)return;const s=(G.ps||{})[id]||blankPs();
     p.games++;if(w===i)p.wins++;else if(w===other(i))p.losses++;else p.draws=(p.draws||0)+1;
-    p.ok+=s.ok;p.bad+=s.bad;p.bonus+=s.bonus;p.steals+=s.steal;p.stealTry+=s.stealTry;p.best=Math.max(p.best,s.best)}));
+    p.turns=(p.turns||0)+s.turns;p.ok+=s.ok;p.bad+=s.bad;p.bonus+=s.bonus;p.steals+=s.steal;p.stealTry+=s.stealTry;p.best=Math.max(p.best,s.best)}));
   savePlayers(P)}
 $('homeBtn').onclick=()=>{stopAll();show('setup');refreshResume();renderRoster()};
 
@@ -831,6 +901,7 @@ async function fillDeck(game,cfg,seen){
 renderSrc();
 
 $('startBtn').onclick=async()=>{
+  if(![0,1].every(t=>players().some(p=>SEL[p.id]===t))){renderRoster();$('startHint').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(SRC==='spotify'){
     if(!spOn()){$('poolInfo').textContent='Koppel eerst Spotify (zie hieronder).';return}
     if(!SPSEL.length&&!PLS.length){$('poolInfo').textContent='Kies minstens één genre of playlist.';return}
@@ -847,7 +918,7 @@ function startGame(deck){
   const c0=Math.max(0,+$('coins0').value||0);
   G={deck,names:[$('nA').value.trim()||'Team 1',$('nB').value.trim()||'Team 2'],lines:[[deck.pop()],[deck.pop()]],coins:[c0,c0],
      target:Math.max(3,+$('target').value||10),turn:Math.random()<.5?0:1,phase:'draw',cur:null,pick:null,foe:null,
-     st:[blankSt(),blankSt()],teamP:[0,1].map(t=>players().filter(p=>SEL[p.id]===t).map(p=>p.id))};
+     st:[blankSt(),blankSt()],rot:[0,0],ps:{},teamP:[0,1].map(t=>players().filter(p=>SEL[p.id]===t).map(p=>p.id))};
   show('game');$('card').className='card empty';$('prog').style.width='0';$('status').textContent='';
   if(spOn()){P.mode='sp';spHold().catch(()=>{})}   // Spotify alvast wakker maken voor de eerste kaart
   prefetch();render();
@@ -895,10 +966,14 @@ function reveal(){
   const st=G.st||(G.st=[blankSt(),blankSt()]);
   if(G.okA){st[t].ok++;st[t].streak++;st[t].best=Math.max(st[t].best,st[t].streak)}else{st[t].bad++;st[t].streak=0}
   if(G.foe!==null){st[f].stealTry++;if(G.okF)st[f].steal++}
+  const pa=curPid(t),pf=curPid(f);G.lastPid=pa;
+  if(pa){const q=ps(pa);q.turns++;if(G.okA){q.ok++;q.streak++;q.best=Math.max(q.best,q.streak)}else{q.bad++;q.streak=0}}
+  if(pf&&G.foe!==null){const q=ps(pf);q.stealTry++;if(G.okF)q.steal++}
   G.phase='reveal';$('status').textContent='';$('fY').textContent=y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;$('card').classList.add('flip');render();
 }
 function next(bonus){
-  if(bonus){G.coins[G.turn]++;if(G.st)G.st[G.turn].bonus++}
+  if(bonus){G.coins[G.turn]++;if(G.st)G.st[G.turn].bonus++;if(G.lastPid)ps(G.lastPid).bonus++}
+  G.rot=G.rot||[0,0];G.rot[G.turn]++;
   stopAll();
   const w=[0,1].find(i=>G.lines[i].length>=G.target);
   if(w!==undefined||!G.deck.length)return finish(w);
@@ -909,13 +984,37 @@ function finish(w){
   store.del('mt_game');
   if(spOn()){api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{});api('/me/player/repeat?state=off'+devP(),{method:'PUT'}).catch(()=>{})}
   if(w===undefined){const a=G.lines[0].length,b=G.lines[1].length;w=a===b?-1:(a>b?0:1)}
-  $('wT').textContent=w<0?'Gelijkspel!':G.names[w]+' wint!';
-  $('wS').textContent=G.names[0]+': '+G.lines[0].length+' kaarten · '+G.names[1]+': '+G.lines[1].length+' kaarten';
   commitStats(w);
-  $('wStats').innerHTML=[0,1].map(i=>{const s=G.st[i],nm=((G.teamP||[])[i]||[]).map(id=>(players().find(p=>p.id===id)||{}).name).filter(Boolean);
-    return `<div><b>${esc(G.names[i])}</b>${nm.length?' ('+esc(nm.join(', '))+')':''}: ${s.ok} goed, ${s.bad} fout, ${s.steal} steals, ${s.bonus} bonus-coins, beste reeks ${s.best}</div>`}).join('');
-  $('win').classList.remove('hide');
+  const col=i=>i?'var(--b)':'var(--a)';
+  $('eLab').textContent=w<0?'Gelijkspel':'Winnaar';$('eW').textContent=w<0?G.names[0]+' & '+G.names[1]:G.names[w];
+  document.querySelector('#end .winbox').style.setProperty('--wc',w<0?'#fff':col(w));
+  $('eSub').textContent=(G.round||0)?'':'Eerste team met '+G.target+' kaarten op volgorde';
+  const order=[0,1].sort((a,b)=>G.lines[b].length-G.lines[a].length);
+  $('eRanks').innerHTML=order.map((i,k)=>`<div class="rk" style="--tc:${col(i)}"><span class="n">${k+1}</span><span class="nm"><i></i>${esc(G.names[i])}</span><span class="v">${G.lines[i].length} kaarten</span></div>`).join('');
+  const list=[0,1].flatMap(t=>((G.teamP||[])[t]||[]).map(id=>({id,name:pName(id),team:G.names[t],...((G.ps||{})[id]||blankPs())})));
+  list.forEach(p=>p.score=p.ok*2+p.bonus+p.steal*2-p.bad*.5);list.sort((a,b)=>b.score-a.score||b.ok-a.ok);
+  const mv=(n,one,many)=>n+' '+(n===1?one:many);
+  const RULES=[
+    ['De Tijdmachine',p=>p.ok,p=>mv(p.ok,'kaart','kaarten')+' goed geplaatst'],
+    ['Shazam',p=>p.bonus,p=>p.bonus+'× titel én artiest geraden'],
+    ['De Dief',p=>p.steal,p=>mv(p.steal,'kaart','kaarten')+' gestolen met een coin'],
+    ['Op Dreef',p=>p.best>=2?p.best:0,p=>p.best+' keer op rij goed'],
+    ['Scherpschutter',p=>p.turns>=2&&!p.bad?p.turns:0,p=>'Geen enkele fout in '+p.turns+' beurten'],
+    ['Gokker',p=>p.stealTry-p.steal,p=>mv(p.stealTry,'coin','coins')+' ingezet, '+p.steal+' raak'],
+    ['Verdwaald in de Tijd',p=>p.bad,p=>mv(p.bad,'keer','keer')+' net ernaast'],
+    ['De Stille Kracht',p=>p.turns===0?1:0,()=>'Kwam niet aan zet, dacht mee met het team']];
+  const used=new Set();
+  for(const[nick,val,stat]of RULES){let best=null,bv=0;for(const p of list){if(p.nick)continue;const v=val(p);if(v>bv){bv=v;best=p}}if(best){best.nick=nick;best.stat=stat(best)}}
+  list.forEach(p=>{if(!p.nick){p.nick='De Opwarmer';p.stat=mv(p.turns,'beurt','beurten')+', nog aan het opwarmen'}});
+  const m=list[0];
+  if(m&&m.score>0){$('eMvp').classList.remove('hide');$('eMvp').innerHTML=`<span class="lab">MVP</span><div class="big">${esc(m.name)}</div><span class="nick">${esc(m.nick)}</span><span class="muted">${m.ok} goed · ${m.bad} fout · ${m.steal} ${m.steal===1?"steal":"steals"} · ${m.bonus} bonus-${m.bonus===1?"coin":"coins"} · ${esc(m.team)}</span>`}
+  else $('eMvp').classList.add('hide');
+  $('ePlayers').innerHTML=list.map((p,i)=>`<div class="pe"><span class="n">${i+1}</span><span class="nm">${esc(p.name)} <span>· ${esc(p.team)}</span></span><span class="v">${p.ok} goed</span><span class="nick"><b>${esc(p.nick)}</b></span><span class="stat">${esc(p.stat)}</span></div>`).join('')||'<p class="small" style="padding:12px 2px">Geen spelers in dit potje.</p>';
+  show('end');
 }
+$('eHome').onclick=()=>{show('setup');refreshResume();renderRoster();$('card').className='card empty'};
+$('eLb').onclick=()=>openLB();
+$('eRematch').onclick=()=>{$('card').className='card empty';show('setup');$('startBtn').click()};
 $('again').onclick=()=>{stopAll();$('win').classList.add('hide');show('setup');refreshResume();renderRoster();$('card').className='card empty'};
 
 function trackHTML(i){
@@ -937,10 +1036,11 @@ function render(){
     $('c'+L).innerHTML='<span class="coin"></span>'.repeat(G.coins[i])||'<span class="small">geen coins</span>';
     $('t'+L).classList.toggle('on',i===t);$('L'+L).classList.toggle('on',i===t);$('tr'+L).innerHTML=trackHTML(i)});
   const A=esc(N[t]),F=esc(N[f]);let m='',act='';
+  const who=curPid(t)?`<span class="who" style="--tc:var(--${t?'b':'a'})">Aan zet: ${esc(pName(curPid(t)))}</span>`:'';
   $('player').classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
   $('prog').parentNode.classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
-  if(G.phase==='draw'){m=`${A} is aan de beurt<small>Trek een kaart. De muziek start meteen.</small>`;act=`<button class="pri" id="bDraw">${IC.disc}Trek kaart</button>`}
-  else if(G.phase==='listen'){m=`${A}: ouder of nieuwer?<small>Kies een + in jullie tijdlijn. Roep titel + artiest voor een bonus-coin.</small>`;
+  if(G.phase==='draw'){m=`${A} is aan de beurt<small>Trek een kaart. De muziek start meteen.</small>${who}`;act=`<button class="pri" id="bDraw">${IC.disc}Trek kaart</button>`}
+  else if(G.phase==='listen'){m=`${A}: ouder of nieuwer?<small>Kies een + in jullie tijdlijn. Roep titel + artiest voor een bonus-coin.</small>${who}`;
     act=`<button class="pri" id="bPlace" ${G.pick===null?'disabled':''}>Plaats kaart</button><button id="bSkip">${IC.shuffle}Andere kaart</button>`}
   else if(G.phase==='challenge'){m=`${F}: coin inzetten?<small>Denk je dat ${A} fout zit? Zeg waar de kaart wél hoort. Klopt het, dan is de kaart voor jullie.</small>`;
     act=G.foe===null?`<button class="${f?'gb':'ga'}" id="bCoin" ${G.coins[f]?'':'disabled'}>${IC.coin}Coin inzetten (${G.coins[f]})</button><button class="pri" id="bRev">Kaart omdraaien</button>`:`<button class="pri" id="bRev">Kaart omdraaien</button>`}
