@@ -391,7 +391,7 @@ async function spToken(p){
   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error('Koppelen mislukt: '+(d.error_description||d.error||r.status));
   SP.tok={access:d.access_token,refresh:d.refresh_token||(SP.tok&&SP.tok.refresh),exp:Date.now()+(d.expires_in-60)*1000};store.set('mt_sptok',JSON.stringify(SP.tok))}
 function spMsg(s,why){
-  if(why==='NO_ACTIVE_DEVICE'||s===404)return'Geen actief Spotify-apparaat. Open Spotify, speel kort iets af en ververs de apparaten.';
+  if(why==='NO_ACTIVE_DEVICE'||s===404)return'Spotify is in slaap gevallen. Open de Spotify-app even, kom terug en druk op ▶ Speel.';
   if(why==='PREMIUM_REQUIRED')return'Spotify Premium is nodig om af te spelen.';
   if(s===403)return'Spotify weigert: Premium nodig, of voeg je account toe onder User Management in je dashboard.';
   if(s===401)return'Spotify-sessie verlopen. Koppel opnieuw.';if(s===429)return'Even te veel verzoeken aan Spotify, probeer zo opnieuw.';
@@ -439,12 +439,32 @@ const P={mode:'pre',playing:false,pos:0,t0:0,dur:1,
   now(){return this.playing?this.pos+Date.now()-this.t0:this.pos},
   set(pos,pl){this.pos=pos;this.t0=Date.now();this.playing=pl;$('pp').textContent=pl?'⏸ Pauze':'▶ Speel';$('card').classList.toggle('spin',pl)}};
 const devQ=()=>SP.dev?'?device_id='+encodeURIComponent(SP.dev):'';
-async function spPlay(uri,pos){const body=JSON.stringify({uris:[uri],position_ms:pos});try{await api('/me/player/play'+devQ(),{method:'PUT',body})}catch(e){if(!SP.dev)throw e;await api('/me/player/play',{method:'PUT',body})}}
+// iPhone zet Spotify in slaap zodra het pauzeert. Daarom: bij "pauze" een stil nummer
+// (John Cage, 4'33") op herhaling afspelen, zodat de verbinding blijft.
+let SIL=store.get('mt_sil')||'';
+async function silenceUri(){
+  if(SIL)return SIL;
+  const d=await api('/search?type=track&limit=20&market=NL&q='+encodeURIComponent("4'33 John Cage"));
+  let best=null;for(const it of (d.tracks&&d.tracks.items)||[]){
+    if(!/4.?33/.test(it.name)||!it.artists.some(a=>/cage/i.test(a.name)))continue;
+    if(it.duration_ms<200000||it.duration_ms>400000)continue;if(!best)best=it}
+  if(best){SIL=best.uri;store.set('mt_sil',SIL)}return SIL}
+const devP=()=>SP.dev?'&device_id='+encodeURIComponent(SP.dev):'';
+async function spHold(){
+  try{const u=await silenceUri();if(u){await spPlay(u,0);api('/me/player/repeat?state=track'+devP(),{method:'PUT'}).catch(()=>{});return}}catch(e){}
+  await api('/me/player/pause'+devQ(),{method:'PUT'})}
+async function spPlay(uri,pos){const body=JSON.stringify({uris:[uri],position_ms:pos});
+  try{await api('/me/player/play'+devQ(),{method:'PUT',body})}
+  catch(e){
+    // apparaat weer wakker maken via overdracht, dan nog één keer proberen
+    if(SP.dev){try{await api('/me/player',{method:'PUT',body:JSON.stringify({device_ids:[SP.dev],play:false})});await new Promise(z=>setTimeout(z,700));await api('/me/player/play'+devQ(),{method:'PUT',body});return}catch(e2){}}
+    try{await api('/me/player/play',{method:'PUT',body});return}catch(e3){}
+    throw e}}
 async function ctl(fn){try{await fn()}catch(e){$('status').textContent=e.message}}
-async function stopAll(){audio.pause();if(P.mode==='sp'&&P.playing){P.set(P.now(),false);api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{})}}
+async function stopAll(){audio.pause();if(P.mode==='sp'&&P.playing){P.set(P.now(),false);spHold().catch(()=>{})}}
 $('pp').onclick=()=>{
   if(P.mode==='sp'){if(!G||!G.cur||!G.cur.uri)return;
-    if(P.playing){const n=P.now();P.set(n,false);ctl(()=>api('/me/player/pause'+devQ(),{method:'PUT'}))}
+    if(P.playing){const n=P.now();P.set(n,false);ctl(spHold)}
     else{const n=Math.min(P.pos,P.dur-1000);P.set(n,true);ctl(()=>spPlay(G.cur.uri,n))}}
   else{if(!audio.src||audio.src.startsWith('data:'))return;audio.paused?audio.play().catch(()=>{}):audio.pause()}};
 $('fwd').onclick=()=>{
@@ -454,7 +474,7 @@ $('rst').onclick=()=>{
   if(P.mode==='sp'){if(!G||!G.cur||!G.cur.uri)return;P.set(0,true);ctl(()=>spPlay(G.cur.uri,0))}
   else if(audio.src){audio.currentTime=0;audio.play().catch(()=>{})}};
 setInterval(()=>{if(P.mode!=='sp')return;const n=P.now();$('prog').style.width=Math.min(100,n/P.dur*100)+'%';
-  if(P.playing&&n>=P.dur-300){P.set(P.dur,false);ctl(()=>api('/me/player/pause'+devQ(),{method:'PUT'}))}},250);
+  if(P.playing&&n>=P.dur-300){P.set(P.dur,false);ctl(spHold)}},250);
 const spLink=s=>'https://open.spotify.com/search/'+encodeURIComponent(s.t+' '+s.a);
 
 // ---------- spel ----------
@@ -519,6 +539,7 @@ function next(bonus){
 }
 function finish(w){
   store.del('mt_game');
+  if(spOn()){api('/me/player/pause'+devQ(),{method:'PUT'}).catch(()=>{});api('/me/player/repeat?state=off'+devP(),{method:'PUT'}).catch(()=>{})}
   if(w===undefined){const a=G.lines[0].length,b=G.lines[1].length;w=a===b?-1:(a>b?0:1)}
   $('wT').textContent=w<0?'Gelijkspel!':G.names[w]+' wint!';
   $('wS').textContent=G.names[0]+': '+G.lines[0].length+' kaarten · '+G.names[1]+': '+G.lines[1].length+' kaarten';
