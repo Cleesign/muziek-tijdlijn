@@ -1,4 +1,4 @@
-# Muziek Tijdlijn
+# Hitstah
 
 Muziekspel voor twee teams: luister en leg het nummer op de juiste plek in je tijdlijn. Speelt af via je eigen Spotify (Premium).
 
