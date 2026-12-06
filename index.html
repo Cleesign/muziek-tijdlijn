@@ -41,10 +41,24 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
 .chips label{display:flex;align-items:center;gap:8px;background:#ffffff10;padding:10px 14px;border-radius:999px;color:var(--ink);cursor:pointer}
 .chips input{width:18px;height:18px;accent-color:var(--y)}
 .small{font-size:13px;color:var(--mute)}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pchip{min-height:40px;padding:8px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;background:#ffffff10;border:2px solid transparent;font-weight:500}
+.pchip i{width:10px;height:10px;border-radius:50%;background:#ffffff40}
+.pchip.ta{border-color:var(--a)}.pchip.ta i{background:var(--a)}.pchip.tb{border-color:var(--b)}.pchip.tb i{background:var(--b)}
+.addrow{display:flex;gap:8px;margin-top:10px;align-items:center}.addrow input{margin:0}.addrow button{flex:none}
+.seg{display:flex;gap:4px;background:#ffffff10;border-radius:12px;padding:4px;margin:18px 0 14px}.seg button{flex:1;padding:8px 6px;min-height:40px;background:none;font-size:14px}.seg button.on{background:var(--y);color:#1b1630}
+.lbh,.lbr{display:grid;grid-template-columns:26px minmax(0,1fr) 40px 52px 52px;gap:8px;align-items:center}
+.lbh{font-size:12px;color:var(--mute);padding:0 4px 8px}.lbh span:nth-child(n+3),.lbr .c{text-align:right}
+.lbr{width:100%;background:none;border-radius:0;border-top:1px solid var(--line);padding:14px 4px;text-align:left;font-weight:500}
+.lbr .n{color:var(--mute);font-size:13px}.lbr .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .c{font-variant-numeric:tabular-nums}
+.lbd{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:0 4px 16px 38px;font-size:14px;color:var(--mute)}.lbd b{display:block;font-size:17px;color:var(--ink)}
+.lbd .del{grid-column:1/-1;justify-self:start;color:var(--a);background:#ff5d7314}
+.empty{border:1px dashed #ffffff30;border-radius:14px;padding:22px;text-align:center;color:var(--mute)}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 <section class="setup" id="setup">
-  <h1>Muziek Tijdlijn</h1>
+  <div class="topnav"><h1>Muziek Tijdlijn</h1><button id="lbBtn">🏆 Leaderboard</button></div>
   <p class="lead">Luister, gok of het nummer ouder of nieuwer is, en leg het op de juiste plek. Eerste team met 10 kaarten op volgorde wint.</p>
   <div class="panel">
     <h2>Teams</h2>
@@ -52,6 +66,9 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
       <label>Team 1<input type="text" id="nA" value="Team Koraal" maxlength="24"></label>
       <label>Team 2<input type="text" id="nB" value="Team Turquoise" maxlength="24"></label>
     </div>
+    <div class="roster" id="roster"></div>
+    <div class="addrow"><input type="text" id="newP" placeholder="Nieuwe speler" maxlength="20" autocomplete="off"><button id="addP">+ Toevoegen</button></div>
+    <p class="small">Tik een speler om te wisselen: Team 1 → Team 2 → niet mee. Stats gaan naar het leaderboard.</p>
   </div>
   <div class="panel">
     <h2>Muziek</h2>
@@ -105,6 +122,9 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
 
 <style>
 .game{max-width:1240px;margin:0 auto;padding:14px max(2vw,12px) 30px}
+.gtop{display:flex;justify-content:flex-start;margin-bottom:10px}.gtop button{min-height:40px;padding:8px 14px;font-size:15px}
+.wstats{text-align:left;font-size:14px;color:var(--mute);margin:12px 0 18px;display:grid;gap:6px}.wstats b{color:var(--ink)}
+.win .btnrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
 .team{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--felt);border:2px solid transparent;transition:border-color .3s,transform .3s}
 .team.on{transform:translateY(-2px)}
@@ -119,7 +139,13 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
 .msg{text-align:center;margin:16px auto 6px;font-size:clamp(18px,2.4vw,24px);font-weight:700;max-width:760px;text-wrap:balance}
 .msg small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:4px}
 </style>
+<section class="setup hide" id="lb">
+  <div class="topnav"><h1>Leaderboard</h1><button id="lbBack">← Terug</button></div>
+  <div class="seg" id="lbSort"><button data-k="wins">Winst</button><button data-k="acc">Raak %</button><button data-k="ok">Kaarten</button><button data-k="steals">Steals</button></div>
+  <div class="panel" id="lbList"></div>
+</section>
 <section class="game hide" id="game">
+  <div class="gtop"><button id="homeBtn">⌂ Menu</button></div>
   <div class="score">
     <div class="team" id="tA"><div><div class="nm" id="lA"></div><div class="coins" id="cA"></div></div><div class="ct" id="kA"></div></div>
     <div class="vs">vs</div>
@@ -198,7 +224,7 @@ input[type=text],input[type=number],textarea,select{width:100%;font:16px Rubik,s
 .win div{background:var(--felt);border-radius:24px;padding:36px;text-align:center;max-width:480px}
 .win h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
 </style>
-<div class="win hide" id="win"><div><h2 id="wT"></h2><p id="wS" style="color:var(--mute)"></p><button class="pri" id="again">Nieuw spel</button></div></div>
+<div class="win hide" id="win"><div><h2 id="wT"></h2><p id="wS" style="color:var(--mute)"></p><div class="wstats" id="wStats"></div><div class="btnrow"><button class="pri" id="again">Nieuw spel</button><button id="winLb">🏆 Leaderboard</button></div></div></div>
 
 <script>
 {
@@ -484,25 +510,73 @@ const sorted=l=>l.slice().sort((x,y)=>x.y-y.y);
 const fits=(line,i,y)=>(i===0||line[i-1].y<=y)&&(i===line.length||line[i].y>=y);
 const other=t=>t===0?1:0;
 
+// ---------- spelers & leaderboard ----------
+const blankSt=()=>({ok:0,bad:0,bonus:0,steal:0,stealTry:0,streak:0,best:0});
+const players=()=>{try{return JSON.parse(store.get('mt_players')||'[]')}catch(e){return[]}};
+const savePlayers=P=>store.set('mt_players',JSON.stringify(P));
+let SEL=(()=>{try{return JSON.parse(store.get('mt_sel')||'{}')}catch(e){return{}}})();
+const saveSel=()=>store.set('mt_sel',JSON.stringify(SEL));
+function show(id){['setup','game','lb'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function renderRoster(){const P=players();
+  $('roster').innerHTML=P.length?P.map(p=>{const t=SEL[p.id];return `<button class="pchip ${t===0?'ta':t===1?'tb':''}" data-p="${esc(p.id)}"><i></i>${esc(p.name)}</button>`}).join(''):'<span class="small">Nog geen spelers. Voeg ze hieronder toe.</span>'}
+function addPlayer(){const n=$('newP').value.trim().slice(0,20);if(!n)return;const P=players();
+  if(P.some(p=>p.name.toLowerCase()===n.toLowerCase())){$('newP').value='';return}
+  const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,games:0,wins:0,losses:0,draws:0,ok:0,bad:0,bonus:0,steals:0,stealTry:0,best:0};
+  P.push(p);savePlayers(P);const a=Object.values(SEL).filter(v=>v===0).length,b=Object.values(SEL).filter(v=>v===1).length;
+  SEL[p.id]=a<=b?0:1;saveSel();$('newP').value='';renderRoster()}
+$('addP').onclick=addPlayer;$('newP').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlayer()}});
+$('roster').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p,t=SEL[id];
+  if(t===0)SEL[id]=1;else if(t===1)delete SEL[id];else SEL[id]=0;saveSel();renderRoster()});
+renderRoster();
+const acc=p=>p.ok+p.bad?Math.round(p.ok/(p.ok+p.bad)*100):0;
+let lbSort='wins',lbOpen=null,delArm=null;
+function renderLB(){
+  const P=players(),key={wins:p=>p.wins*1e4+acc(p),acc:p=>acc(p)*1e4+p.ok,ok:p=>p.ok,steals:p=>p.steals}[lbSort];
+  P.sort((a,b)=>key(b)-key(a)||a.name.localeCompare(b.name));
+  document.querySelectorAll('#lbSort button').forEach(b=>b.classList.toggle('on',b.dataset.k===lbSort));
+  if(!P.length){$('lbList').innerHTML='<div class="empty">Nog geen spelers. Voeg ze toe op het startscherm en speel een potje.</div>';return}
+  $('lbList').innerHTML='<div class="lbh"><span>#</span><span>Speler</span><span>W</span><span>Raak</span><span>Kaart</span></div>'+P.map((p,i)=>{
+    const open=lbOpen===p.id;
+    return `<button class="lbr" data-o="${esc(p.id)}" aria-expanded="${open}"><span class="n">${i+1}</span><span class="nm">${esc(p.name)}</span><span class="c">${p.wins}</span><span class="c">${acc(p)}%</span><span class="c">${p.ok}</span></button>`+
+    (open?`<div class="lbd"><div>Gespeeld<b>${p.games}</b></div><div>Gewonnen · verloren<b>${p.wins} · ${p.losses}</b></div><div>Goed geplaatst<b>${p.ok}</b></div><div>Fout geplaatst<b>${p.bad}</b></div><div>Raak<b>${acc(p)}%</b></div><div>Beste reeks<b>${p.best} op rij</b></div><div>Bonus-coins<b>${p.bonus}</b></div><div>Steals<b>${p.steals} van ${p.stealTry}</b></div><button class="del" data-d="${esc(p.id)}">${delArm===p.id?'Zeker? Tik nogmaals':'Verwijder speler'}</button></div>`:'')}).join('')}
+$('lbSort').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){lbSort=b.dataset.k;renderLB()}});
+$('lbList').addEventListener('click',e=>{const d=e.target.closest('[data-d]');
+  if(d){const id=d.dataset.d;if(delArm!==id){delArm=id;renderLB();return}savePlayers(players().filter(p=>p.id!==id));delete SEL[id];saveSel();delArm=null;lbOpen=null;renderLB();renderRoster();return}
+  const o=e.target.closest('[data-o]');if(o){lbOpen=lbOpen===o.dataset.o?null:o.dataset.o;delArm=null;renderLB()}});
+const openLB=()=>{lbOpen=null;delArm=null;renderLB();show('lb')};
+$('lbBtn').onclick=openLB;$('winLb').onclick=()=>{$('win').classList.add('hide');openLB()};
+$('lbBack').onclick=()=>{show('setup');refreshResume&&refreshResume();renderRoster()};
+function commitStats(w){
+  if(!G||G.saved)return;G.saved=true;const P=players();
+  [0,1].forEach(i=>((G.teamP||[])[i]||[]).forEach(id=>{const p=P.find(x=>x.id===id);if(!p)return;const s=G.st[i];
+    p.games++;if(w===i)p.wins++;else if(w===other(i))p.losses++;else p.draws=(p.draws||0)+1;
+    p.ok+=s.ok;p.bad+=s.bad;p.bonus+=s.bonus;p.steals+=s.steal;p.stealTry+=s.stealTry;p.best=Math.max(p.best,s.best)}));
+  savePlayers(P)}
+$('homeBtn').onclick=()=>{stopAll();show('setup');refreshResume();renderRoster()};
+
 $('startBtn').onclick=()=>{
   store.set('mt_custom',$('custom').value);store.set('mt_nA',$('nA').value);store.set('mt_nB',$('nB').value);
   const deck=shuffle(pool().map(s=>({...s})));if(deck.length<6){$('poolInfo').textContent='Kies meer genres: minstens 6 nummers nodig.';return}
   const c0=Math.max(0,+$('coins0').value||0);
   G={deck,names:[$('nA').value.trim()||'Team 1',$('nB').value.trim()||'Team 2'],lines:[[deck.pop()],[deck.pop()]],coins:[c0,c0],
-     target:Math.max(3,+$('target').value||10),turn:Math.random()<.5?0:1,phase:'draw',cur:null,pick:null,foe:null};
-  $('setup').classList.add('hide');$('game').classList.remove('hide');
+     target:Math.max(3,+$('target').value||10),turn:Math.random()<.5?0:1,phase:'draw',cur:null,pick:null,foe:null,
+     st:[blankSt(),blankSt()],teamP:[0,1].map(t=>players().filter(p=>SEL[p.id]===t).map(p=>p.id))};
+  show('game');$('card').className='card empty';$('prog').style.width='0';$('status').textContent='';
+  if(spOn()){P.mode='sp';spHold().catch(()=>{})}   // Spotify alvast wakker maken voor de eerste kaart
   prefetch();render();
 };
-{const sv=(()=>{try{return JSON.parse(store.get('mt_game')||'null')}catch(e){return null}})();
-  if(sv&&sv.lines&&sv.names){const b=$('resumeBtn');b.classList.remove('hide');
-    b.textContent='Verder met vorig spel ('+sv.names[0]+' '+sv.lines[0].length+' – '+sv.lines[1].length+' '+sv.names[1]+')';
-    b.onclick=()=>{G=sv;$('setup').classList.add('hide');$('game').classList.remove('hide');
-      const c=$('card');c.className='card'+(G.cur&&G.phase!=='draw'?'':' empty');
-      if(G.cur&&G.phase==='reveal'){$('fY').textContent=G.cur.y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;c.classList.add('flip')}
-      P.mode=spOn()?'sp':'pre';P.dur=(G.cur&&G.cur.dur)||30000;P.set(0,false);
-      if(P.mode==='pre'&&G.cur&&G.cur.url)audio.src=G.cur.url;
-      $('status').textContent=G.cur&&G.phase!=='draw'&&G.phase!=='reveal'?'Spel hervat. Druk op ▶ Speel om het nummer opnieuw te starten.':'';
-      render()}}}
+function refreshResume(){const sv=(()=>{try{return JSON.parse(store.get('mt_game')||'null')}catch(e){return null}})();
+  const b=$('resumeBtn');if(!(sv&&sv.lines&&sv.names)){b.classList.add('hide');return}b.classList.remove('hide');
+  b.textContent='Verder met vorig spel ('+sv.names[0]+' '+sv.lines[0].length+' – '+sv.lines[1].length+' '+sv.names[1]+')';
+  b.onclick=()=>{G=sv;G.st=G.st||[blankSt(),blankSt()];show('game');
+    const c=$('card');c.className='card'+(G.cur&&G.phase!=='draw'?'':' empty');
+    if(G.cur&&G.phase==='reveal'){$('fY').textContent=G.cur.y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;c.classList.add('flip')}
+    P.mode=spOn()?'sp':'pre';P.dur=(G.cur&&G.cur.dur)||30000;P.set(0,false);
+    if(P.mode==='sp')spHold().catch(()=>{});
+    if(P.mode==='pre'&&G.cur&&G.cur.url)audio.src=G.cur.url;
+    $('status').textContent=G.cur&&G.phase!=='draw'&&G.phase!=='reveal'?'Spel hervat. Druk op ▶ Speel om het nummer opnieuw te starten.':'';
+    render()}}
+refreshResume();
 function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(spOn())spFind(n).catch(()=>{});else findPreview(n)}
 
 async function draw(){
@@ -511,10 +585,13 @@ async function draw(){
   const song=G.cur;
   if(spOn()){
     P.mode='sp';P.set(0,false);$('status').textContent='Zoeken op Spotify…';render();
-    try{const uri=await spFind(song);if(G.cur!==song)return;
-      if(!uri){$('status').textContent='Niet gevonden op Spotify. Trek een andere kaart.';render();return}
-      P.dur=song.dur||30000;await spPlay(uri,0);P.set(0,true);$('status').textContent='Speelt op Spotify… Ouder of nieuwer?'}
-    catch(e){$('status').textContent=e.message+' Druk daarna op ▶ Speel.'}
+    let err=null;
+    for(let k=0;k<2;k++){
+      try{const uri=await spFind(song);if(G.cur!==song)return;
+        if(!uri){$('status').textContent='Niet gevonden op Spotify. Trek een andere kaart.';render();return}
+        P.dur=song.dur||30000;await spPlay(uri,0);P.set(0,true);$('status').textContent='Speelt op Spotify… Ouder of nieuwer?';err=null;break}
+      catch(e){err=e;if(k===0){$('status').textContent='Spotify wakker maken…';await new Promise(z=>setTimeout(z,1500));if(G.cur!==song)return}}}
+    if(err)$('status').textContent=err.message+' Druk daarna op ▶ Speel.';
     render();prefetch();return}
   P.mode='pre';$('status').textContent='Nummer zoeken…';render();
   const url=await findPreview(song);if(G.cur!==song)return;
@@ -527,10 +604,13 @@ function reveal(){
   const t=G.turn,f=other(t),line=sorted(G.lines[t]),y=G.cur.y;
   G.okA=fits(line,G.pick,y);G.okF=G.foe!==null&&fits(line,G.foe,y);
   if(G.okA)G.lines[t].push(G.cur);else if(G.okF)G.lines[f].push(G.cur);
+  const st=G.st||(G.st=[blankSt(),blankSt()]);
+  if(G.okA){st[t].ok++;st[t].streak++;st[t].best=Math.max(st[t].best,st[t].streak)}else{st[t].bad++;st[t].streak=0}
+  if(G.foe!==null){st[f].stealTry++;if(G.okF)st[f].steal++}
   G.phase='reveal';$('status').textContent='';$('fY').textContent=y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;$('card').classList.add('flip');render();
 }
 function next(bonus){
-  if(bonus)G.coins[G.turn]++;
+  if(bonus){G.coins[G.turn]++;if(G.st)G.st[G.turn].bonus++}
   stopAll();
   const w=[0,1].find(i=>G.lines[i].length>=G.target);
   if(w!==undefined||!G.deck.length)return finish(w);
@@ -543,9 +623,12 @@ function finish(w){
   if(w===undefined){const a=G.lines[0].length,b=G.lines[1].length;w=a===b?-1:(a>b?0:1)}
   $('wT').textContent=w<0?'Gelijkspel!':G.names[w]+' wint!';
   $('wS').textContent=G.names[0]+': '+G.lines[0].length+' kaarten · '+G.names[1]+': '+G.lines[1].length+' kaarten';
+  commitStats(w);
+  $('wStats').innerHTML=[0,1].map(i=>{const s=G.st[i],nm=((G.teamP||[])[i]||[]).map(id=>(players().find(p=>p.id===id)||{}).name).filter(Boolean);
+    return `<div><b>${esc(G.names[i])}</b>${nm.length?' ('+esc(nm.join(', '))+')':''}: ${s.ok} goed, ${s.bad} fout, ${s.steal} steals, ${s.bonus} bonus-coins, beste reeks ${s.best}</div>`}).join('');
   $('win').classList.remove('hide');
 }
-$('again').onclick=()=>{stopAll();$('win').classList.add('hide');$('game').classList.add('hide');$('setup').classList.remove('hide');$('card').className='card empty'};
+$('again').onclick=()=>{stopAll();$('win').classList.add('hide');show('setup');refreshResume();renderRoster();$('card').className='card empty'};
 
 function trackHTML(i){
   const t=G.turn,line=sorted(G.lines[i]),isA=i===t;
