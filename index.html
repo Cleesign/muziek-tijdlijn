@@ -1785,6 +1785,7 @@ refreshResume();
 function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(useSp())spFind(n).catch(()=>{});else findPreview(n)}
 
 async function draw(){
+  G.skipFree=false;
   G.cur=G.deck.pop();G.pick=null;G.foe=null;G.phase='listen';
   const c=$('card');c.classList.remove('empty','flip');$('prog').style.width='0';
   const song=G.cur;
@@ -1793,7 +1794,7 @@ async function draw(){
     let err=null;
     for(let k=0;k<2;k++){
       try{const uri=await spFind(song);if(G.cur!==song)return;
-        if(!uri){$('status').textContent='Niet gevonden op Spotify. Trek een andere kaart.';render();return}
+        if(!uri){G.skipFree=true;$('status').textContent='Niet gevonden op Spotify. Trek een andere kaart.';render();return}
         P.dur=song.dur||30000;await spPlay(uri,0);P.set(0,true);$('status').textContent='Speelt op Spotify… Ouder of nieuwer?';err=null;break}
       catch(e){err=e;if(k===0){$('status').textContent='Spotify wakker maken…';await new Promise(z=>setTimeout(z,1500));if(G.cur!==song)return}}}
     if(err)$('status').textContent=err.message+' Druk daarna op Speel.';
@@ -1801,8 +1802,8 @@ async function draw(){
   P.mode='pre';$('status').textContent='Nummer zoeken…';render();
   const url=await findPreview(song);if(G.cur!==song)return;
   if(url){audio.src=url;audio.currentTime=0;audio.play().then(()=>$('status').textContent='Luister goed… Ouder of nieuwer?').catch(()=>$('status').textContent='Druk op Speel om te starten.')}
-  else if(!song.reached){audio.removeAttribute('src');$('status').textContent='Kan de muziekdienst niet bereiken ('+lastErr+'). Check internet of open het bestand direct in Chrome/Safari.'}
-  else{audio.removeAttribute('src');$('status').innerHTML='Geen preview gevonden. DJ: speel hem af via <a href="'+esc(spLink(song))+'" target="_blank" rel="noopener">Spotify</a> (scherm afdekken!) of trek een nieuwe kaart.'}
+  else if(!song.reached){G.skipFree=true;audio.removeAttribute('src');$('status').textContent='Kan de muziekdienst niet bereiken. Check je internet, of kies gratis een andere kaart.'}
+  else{G.skipFree=true;audio.removeAttribute('src');$('status').textContent='Geen preview gevonden voor dit nummer. Kies gratis een andere kaart.'}
   render();prefetch();
 }
 function reveal(){
@@ -1871,7 +1872,7 @@ function render(){
   $('prog').parentNode.classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
   if(G.phase==='draw'){m=`${A} is aan de beurt<small>Trek een kaart. De muziek start meteen.</small>${who}`;act=`<button class="pri" id="bDraw">${IC.disc}Trek kaart</button>`}
   else if(G.phase==='listen'){m=`${A}: ouder of nieuwer?<small>Kies een + in jullie tijdlijn. Roep titel + artiest voor een bonus-coin.</small>${who}`;
-    act=`<button class="pri" id="bPlace" ${G.pick===null?'disabled':''}>Plaats kaart</button><button id="bSkip">${IC.shuffle}Andere kaart</button>`}
+    act=`<button class="pri" id="bPlace" ${G.pick===null?'disabled':''}>Plaats kaart</button><button id="bSkip" ${G.skipFree||G.coins[t]>=2?'':'disabled'}>${IC.shuffle}${G.skipFree?'Andere kaart (gratis)':'Andere kaart · 2 coins'}</button>`}
   else if(G.phase==='challenge'){m=`${F}: coin inzetten?<small>Denk je dat ${A} fout zit? Zeg waar de kaart wél hoort. Klopt het, dan is de kaart voor jullie.</small>`;
     act=G.foe===null?`<button class="${f?'gb':'ga'}" id="bCoin" ${G.coins[f]?'':'disabled'}>${IC.coin}Coin inzetten (${G.coins[f]})</button><button class="pri" id="bRev">Kaart omdraaien</button>`:`<button class="pri" id="bRev">Kaart omdraaien</button>`}
   else if(G.phase==='foe'){m=`${F}: waar hoort de kaart?<small>Kies een gele + in de tijdlijn van ${A}.</small>`;act=`<button class="pri" id="bFoeOk" ${G.foe===null?'disabled':''}>Bevestig coin-plek</button><button id="bFoeX">Annuleer</button>`}
@@ -1888,7 +1889,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.f!==undefined){G.foe=+b.dataset.f;render()}
   else switch(b.id){
     case'bDraw':draw();break;
-    case'bSkip':G.deck.unshift(G.cur);stopAll();draw();break;
+    case'bSkip':if(!G.skipFree){if(G.coins[G.turn]<2)break;G.coins[G.turn]-=2}G.deck.unshift(G.cur);stopAll();draw();break;
     case'bPlace':G.phase='challenge';render();break;
     case'bCoin':G.phase='foe';G.foe=null;render();break;
     case'bFoeX':G.foe=null;G.phase='challenge';render();break;
