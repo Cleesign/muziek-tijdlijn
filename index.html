@@ -1498,16 +1498,19 @@ function score(song,t,a){const st=norm(song.t),sa=norm(song.a),rt=norm(t),ra=nor
   if(ra.includes(sa)||sa.includes(ra))s+=4;else if(sa.split(' ').some(w=>w.length>2&&ra.includes(w)))s+=2;
   if(/karaoke|tribute|cover|instrumental|made famous/i.test(t+' '+a))s-=6;return s}
 let lastErr='';
+let itDown=false;
 async function getJSON(url,param){
+  const isIt=/itunes\.apple\.com/.test(url);
+  if(isIt&&itDown)throw new Error('Apple Music onbereikbaar');
   try{const r=await fetch(url,{mode:'cors'});if(r.ok)return await r.json();lastErr='HTTP '+r.status}catch(e){lastErr='fetch geblokkeerd'}
-  try{return await jsonp(url,param)}catch(e){lastErr+=' / script '+e;throw e}}
+  try{return await jsonp(url,param)}catch(e){lastErr+=' / script '+e;if(isIt)itDown=true;throw e}}
 async function findPreview(song){
   if(song.url)return song.url;
   const q=encodeURIComponent(song.a+' '+song.t);let best=null,bs=4,reached=false;
-  try{const d=await getJSON('https://itunes.apple.com/search?media=music&entity=song&limit=15&country=NL&term='+q,'callback');reached=true;
-    for(const r of d.results||[]){if(!r.previewUrl)continue;const s=score(song,r.trackName,r.artistName);if(s>bs){bs=s;best=r.previewUrl}}}catch(e){}
-  if(!best){try{const d=await jsonp('https://api.deezer.com/search?output=jsonp&q='+q,'callback');reached=true;
-    for(const r of d.data||[]){if(!r.preview)continue;const s=score(song,r.title,r.artist.name);if(s>bs){bs=s;best=r.preview}}}catch(e){}}
+  try{const d=await jsonp('https://api.deezer.com/search?output=jsonp&q='+q,'callback');reached=true;
+    for(const r of d.data||[]){if(!r.preview)continue;const s=score(song,r.title,r.artist.name);if(s>bs){bs=s;best=r.preview}}}catch(e){}
+  if(!best){try{const d=await getJSON('https://itunes.apple.com/search?media=music&entity=song&limit=15&country=NL&term='+q,'callback');reached=true;
+    for(const r of d.results||[]){if(!r.previewUrl)continue;const s=score(song,r.trackName,r.artistName);if(s>bs){bs=s;best=r.previewUrl}}}catch(e){}}
   song.reached=reached;if(best)song.url=best;return best}
 const audio=new Audio();audio.preload='auto';audio.crossOrigin=null;
 // iPhone/Safari: geluid ontgrendelen tijdens een echte klik
@@ -1832,50 +1835,78 @@ renderSrc();
 
 // ---------- spelmodus: standaard of artiest ----------
 let MODE=store.get('mt_mode')||'std';
-let ART=(()=>{try{return JSON.parse(store.get('mt_art')||'null')}catch(e){return null}})();
+let ART=(()=>{try{const a=JSON.parse(store.get('mt_art')||'null');return a&&(a.dz||a.it)?a:null}catch(e){return null}})();
 function renderMode(){
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
   $('artistBox').classList.toggle('hide',MODE!=='artist');$('stdBox').classList.toggle('hide',MODE==='artist');
   $('modeInfo').textContent=MODE==='artist'?'Je speelt met de bekendste nummers van één artiest. Wie zet de hits in de juiste volgorde?':'Nummers uit de genres die je kiest, van 1960 tot nu.';
-  $('arSel').innerHTML=ART?`<div class="arsel"><div class="av">${esc((ART.name||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(ART.name)}</b><small>${esc(ART.genre||'Artiest')}</small></div><button id="arClr">Wijzig</button></div>`:'';
+  $('arSel').innerHTML=ART?`<div class="arsel"><div class="av">${ART.pic?`<img src="${esc(ART.pic)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((ART.name||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(ART.name)}</b><small>${esc(ART.genre||'Artiest')}</small></div><button id="arClr">Wijzig</button></div>`:'';
   if(MODE==='artist')$('poolInfo').textContent=ART?'De nummers worden bij de start opgehaald.':'Zoek en kies eerst een artiest.';else{window.__src=SRC;if(SRC==='spotify')renderSrc();else info()}}
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;store.set('mt_mode',MODE);renderMode()});
 async function arSearch(){const q=$('arQ').value.trim();if(!q)return;$('arRes').innerHTML='<p class="small">Zoeken…</p>';
-  try{const d=await getJSON('https://itunes.apple.com/search?media=music&entity=musicArtist&limit=8&country=NL&term='+encodeURIComponent(q),'callback');
-    const L=(d.results||[]).filter(r=>r.artistId);
-    $('arRes').innerHTML=L.length?L.map(r=>`<button class="plr" data-art="${esc(r.artistId)}" data-nm="${esc(r.artistName)}" data-gn="${esc(r.primaryGenreName||'')}"><span>${esc(r.artistName)}</span><small>${esc(r.primaryGenreName||'')}</small></button>`).join(''):'<p class="small">Geen artiest gevonden. Check de spelling.</p>'}
-  catch(e){$('arRes').innerHTML='<p class="small">Geen verbinding met Apple Music. Check je internet.</p>'}}
+  let L=[];
+  try{const d=await jsonp('https://api.deezer.com/search/artist?output=jsonp&limit=8&q='+encodeURIComponent(q),'callback');
+    L=(d.data||[]).map(r=>({dz:r.id,name:r.name,pic:r.picture_medium||r.picture||'',info:(r.nb_fan?Number(r.nb_fan).toLocaleString('nl-NL')+' fans':'')}))}catch(e){}
+  if(!L.length){try{const d=await getJSON('https://itunes.apple.com/search?media=music&entity=musicArtist&limit=8&country=NL&term='+encodeURIComponent(q),'callback');
+    L=(d.results||[]).filter(r=>r.artistId).map(r=>({it:r.artistId,name:r.artistName,info:r.primaryGenreName||''}))}catch(e){}}
+  window.__arL=L;
+  $('arRes').innerHTML=L.length?L.map((r,i)=>`<button class="plr" data-ai="${i}"><span style="display:flex;align-items:center;gap:10px">${r.pic?`<img src="${esc(r.pic)}" alt="" width="34" height="34" style="border-radius:50%;flex:none">`:''}${esc(r.name)}</span><small>${esc(r.info)}</small></button>`).join('')
+    :'<p class="small">Geen artiest gevonden, of geen verbinding. Check de spelling en je internet.</p>'}
 $('arGo').onclick=arSearch;$('arQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();arSearch()}});
-$('arRes').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(!b)return;ART={id:b.dataset.art,name:b.dataset.nm,genre:b.dataset.gn};store.set('mt_art',JSON.stringify(ART));$('arRes').innerHTML='';$('arQ').value='';renderMode()});
+$('arRes').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;const r=(window.__arL||[])[+b.dataset.ai];if(!r)return;ART={dz:r.dz,it:r.it,name:r.name,pic:r.pic,genre:r.info};store.set('mt_art',JSON.stringify(ART));$('arRes').innerHTML='';$('arQ').value='';renderMode()});
 $('arSel').addEventListener('click',e=>{if(e.target.closest('#arClr')){ART=null;store.del('mt_art');renderMode();$('arQ').focus()}});
 const SKIPV=/\b(live|remix|mix|acoustic|karaoke|instrumental|demo|sped up|slowed|a cappella|acapella|version|edit|reprise|interlude|intro|skit|commentary|session)\b/i;
 const baseT=t=>String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').replace(/\s+[-–]\s+.*$/,'').trim();
-async function buildArtistDeck(art){
+const COMPALB=/greatest|best of|hits|collection|essential|anthology|gold|platinum|deluxe|anniversary|remaster|live|edition|compilation|the very/i;
+async function mbYear(t,a){try{const q=`recording:"${t.replace(/"/g,'')}" AND artist:"${a.replace(/"/g,'')}"`;
+  const d=await fetch('https://musicbrainz.org/ws/2/recording?fmt=json&limit=20&query='+encodeURIComponent(q)).then(r=>r.json());
+  const ys=(d.recordings||[]).filter(x=>x.score>=90&&x['first-release-date']).map(x=>yOf(x['first-release-date'])).filter(Boolean);return ys.length?Math.min(...ys):null}catch(e){return null}}
+async function deezerArtistDeck(art){
+  let id=art.dz;
+  if(!id){const s=await jsonp('https://api.deezer.com/search/artist?output=jsonp&q='+encodeURIComponent(art.name),'callback');const d=(s.data||[]).find(x=>norm(x.name)===norm(art.name))||(s.data||[])[0];if(!d)return[];id=d.id}
+  const top=await jsonp(`https://api.deezer.com/artist/${id}/top?limit=100&output=jsonp`,'callback');
+  const alb=new Map(),single=new Map();
+  let url=`https://api.deezer.com/artist/${id}/albums?limit=100&output=jsonp`;
+  for(let p=0;p<3&&url;p++){let d;try{d=await jsonp(url,'callback')}catch(e){break}
+    for(const a of d.data||[]){const y=yOf(a.release_date);if(!y)continue;alb.set(String(a.id),{y,type:a.record_type,title:a.title});
+      if(a.record_type==='single'||a.record_type==='ep'){const k=norm(baseT(a.title));if(!single.has(k)||y<single.get(k))single.set(k,y)}}
+    url=d.next?(d.next.replace(/([?&])callback=[^&]*&?/,'$1').replace(/[?&]$/,'')+(/output=jsonp/.test(d.next)?'':'&output=jsonp')):null}
+  const groups=new Map(),todo=[];
+  for(const tr of top.data||[]){
+    const full=tr.title||'',bt=baseT(tr.title_short||full),extra=full.replace(bt,'');
+    if(SKIPV.test(extra)||/^(intro|outro|interlude|skit)\b/i.test(bt))continue;
+    const k=norm(bt);if(!k||groups.has(k))continue;
+    const al=tr.album||{},A=alb.get(String(al.id));
+    let y=A?A.y:null;const sy=single.get(k);if(sy&&(!y||sy<y))y=sy;
+    const g={t:bt,a:art.name,y,url:tr.preview||undefined,g:'a',comp:!A||A.type==='compile'||COMPALB.test(al.title||''),albId:al.id};
+    groups.set(k,g);if(!y||g.comp)todo.push(g)}
+  // ontbrekende albums los opvragen
+  for(const g of todo.filter(g=>!g.y).slice(0,15)){try{const a=await jsonp(`https://api.deezer.com/album/${g.albId}?output=jsonp`,'callback');g.y=yOf(a.release_date)}catch(e){}}
+  // verzamelalbums/remasters: oorspronkelijk jaar via MusicBrainz (max 10, rustig na elkaar)
+  for(const g of todo.filter(g=>g.comp).slice(0,10)){const m=await mbYear(g.t,art.name);if(m&&(!g.y||m<g.y))g.y=m;await new Promise(z=>setTimeout(z,1050))}
+  return[...groups.values()].filter(g=>g.y).map(({comp,albId,...c})=>c)}
+async function itunesArtistDeck(art){
   const groups=new Map();
   for(const c of['NL','US']){
-    let d;try{d=await getJSON(`https://itunes.apple.com/lookup?id=${encodeURIComponent(art.id)}&entity=song&limit=200&country=${c}`,'callback')}catch(e){continue}
+    let d;try{d=await getJSON(`https://itunes.apple.com/lookup?id=${encodeURIComponent(art.it)}&entity=song&limit=200&country=${c}`,'callback')}catch(e){break}
     for(const r of d.results||[]){
       if(r.wrapperType!=='track'||!r.trackName)continue;
-      const bt0=baseT(r.trackName),extra=r.trackName.slice(0).replace(bt0,'');
+      const bt0=baseT(r.trackName),extra=r.trackName.replace(bt0,'');
       if(SKIPV.test(extra)||/^(intro|outro|interlude|skit)\b/i.test(bt0)||/karaoke|tribute|made famous|live at|live in|unplugged/i.test(r.collectionName||''))continue;
-      const bt=bt0,k=norm(bt),y=+String(r.releaseDate||'').slice(0,4);if(!k||!(y>1900))continue;
-      const g=groups.get(k)||{t:bt,a:r.artistName||art.name,y,url:r.previewUrl,n:0,ord:groups.size};
-      g.n++;if(y<g.y)g.y=y;if(!g.url&&r.previewUrl)g.url=r.previewUrl;if(bt.length<g.t.length)g.t=bt;groups.set(k,g)}}
-  // bekendheid: de populairste nummers volgens Deezer eerst
-  let rank=new Map();
-  try{const s=await jsonp('https://api.deezer.com/search/artist?output=jsonp&q='+encodeURIComponent(art.name),'callback');
-    const da=(s.data||[]).find(x=>norm(x.name)===norm(art.name))||(s.data||[])[0];
-    if(da){const top=await jsonp(`https://api.deezer.com/artist/${da.id}/top?limit=100&output=jsonp`,'callback');
-      (top.data||[]).forEach((tr,i)=>{const k=norm(baseT(tr.title||''));if(k&&!rank.has(k))rank.set(k,i)})}}catch(e){}
-  const list=[...groups.entries()].map(([k,g])=>({t:g.t,a:art.name,y:g.y,url:g.url,g:'a',r:rank.has(k)?rank.get(k):1000+g.ord}));
-  list.sort((a,b)=>a.r-b.r);
-  return list.slice(0,rank.size>=15?Math.max(30,Math.min(70,rank.size)):60).map(({r,...c})=>c)}
+      const k=norm(bt0),y=yOf(r.releaseDate);if(!k||!y)continue;
+      const g=groups.get(k)||{t:bt0,a:art.name,y,url:r.previewUrl,g:'a'};if(y<g.y)g.y=y;if(!g.url&&r.previewUrl)g.url=r.previewUrl;groups.set(k,g)}}
+  return[...groups.values()].slice(0,60)}
+async function buildArtistDeck(art){
+  let deck=[];
+  try{deck=await deezerArtistDeck(art)}catch(e){}
+  if(deck.length<8&&art.it){try{deck=await itunesArtistDeck(art)}catch(e){}}
+  return deck.slice(0,70)}
 renderMode();
 $('startBtn').onclick=async()=>{
   if(![0,1].every(t=>players().some(p=>SEL[p.id]===t))){renderRoster();$('startHint').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(MODE==='artist'){
     if(!ART){$('poolInfo').textContent='Zoek en kies eerst een artiest.';$('arQ').focus();return}
-    const btn=$('startBtn');btn.disabled=true;btn.textContent='Nummers van '+ART.name+' ophalen…';
+    const btn=$('startBtn');btn.disabled=true;btn.textContent='Hits van '+ART.name+' ophalen… (kan 10 sec duren)';
     let deck=[];try{deck=await buildArtistDeck(ART)}catch(e){}
     btn.disabled=false;btn.textContent='Start het spel';
     if(deck.length<8){$('poolInfo').textContent=deck.length?'Te weinig nummers van '+ART.name+' gevonden. Kies een andere artiest.':'Kon de nummers niet ophalen. Check je internet.';return}
