@@ -124,6 +124,53 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 .hbtn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .hround{width:60px;height:60px;border-radius:50%;padding:0;background:var(--s2);border-color:var(--line)}.hround svg{width:24px;height:24px}
 .hfoot{display:grid;gap:3px;font-size:12px;color:#ffffff59;line-height:1.5;position:relative;margin-top:28px}
+/* teamkleur op de achtergrond */
+.tint{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .7s ease}
+#tintA{background:radial-gradient(140% 75% at 50% -10%,#ff6b7f66,#ff6b7f1f 45%,transparent 78%),linear-gradient(#ff6b7f0d,#ff6b7f0d)}
+#tintB{background:radial-gradient(140% 75% at 50% -10%,#3fd9c766,#3fd9c71f 45%,transparent 78%),linear-gradient(#3fd9c70d,#3fd9c70d)}
+body.ta #tintA,body.tb #tintB{opacity:1}
+/* plaat klein onderin tijdens het nummer */
+.card{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.game.docked{padding-bottom:250px}
+.game.docked .stage{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:stretch;gap:12px 14px;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#0c0c0eeb;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line2);border-radius:28px 28px 0 0;animation:dockIn .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 60px #0009}
+.game.docked .card{width:84px}
+.game.docked .face{border-radius:20px}
+.game.docked .vinyl{box-shadow:0 0 0 1px #ffffff1a,0 0 30px #ffffff30}
+.game.docked .ctrl{gap:10px;justify-items:stretch}
+.game.docked .btns{justify-content:flex-start;gap:12px}
+.game.docked #pp{width:56px;height:56px}.game.docked #pp svg{width:22px;height:22px}
+.game.docked #fwd,.game.docked #rst{width:46px;height:46px}
+.game.docked .bar{max-width:none}
+.game.docked .status{text-align:left;font-size:13px;min-height:0}
+.game.docked .act{grid-column:1/-1}.game.docked .act button{min-height:50px}
+.game.docked .badge{display:none}
+@keyframes dockIn{from{transform:translateY(45%);opacity:0}}
+.game.docked .lines{margin-top:6px}
+.game.docked .mini{width:112px}.game.docked .slot{min-height:112px;width:44px}
+/* uitslag: badge, flits, confetti, markering in de tijdlijn */
+.badge{min-height:0;display:flex;justify-content:center}
+.badge .bd{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 10px;border-radius:999px;font-weight:800;font-size:clamp(24px,7vw,32px);letter-spacing:-.02em;color:#000;animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 0 50px var(--bc)}
+.badge .bd i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#000;color:var(--bc)}.badge .bd i svg{width:26px;height:26px}
+.badge .bd small{display:block;font-size:13px;font-weight:600;letter-spacing:0;opacity:.75;margin-top:-2px}
+.badge .ok{--bc:#3ee08f;background:#3ee08f}.badge .bad{--bc:#ff5468;background:#ff5468}.badge .steal{--bc:#ffd34d;background:#ffd34d}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.card.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-10px) rotate(-3deg)}40%,80%{transform:translateX(10px) rotate(3deg)}}
+.card.bounce{animation:bounce .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bounce{40%{transform:scale(1.08)}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:15;opacity:0}
+.flash.go{animation:flash .7s ease-out}
+.flash.ok{background:radial-gradient(circle at 50% 40%,#3ee08f66,transparent 70%)}.flash.bad{background:radial-gradient(circle at 50% 40%,#ff546866,transparent 70%)}.flash.steal{background:radial-gradient(circle at 50% 40%,#ffd34d66,transparent 70%)}
+@keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:16;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));opacity:.9}}
+.mini.new{animation:land .7s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 3px var(--nc),0 0 30px var(--nc)}
+.mini.new.ok{--nc:#3ee08f}.mini.new.steal{--nc:#ffd34d}
+@keyframes land{0%{transform:translateY(-40px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.mini.ghost.bad{border-color:#ff5468;color:#ff5468;animation:shake .5s}
+.coinfly{position:fixed;z-index:17;pointer-events:none;font-weight:800;font-size:22px;color:#fff;text-shadow:0 0 20px #fff;animation:rise 1s ease-out forwards}
+@keyframes rise{to{transform:translateY(-80px);opacity:0}}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -323,6 +370,8 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
   <div class="seg" id="lbSort"><button data-k="wins">Winst</button><button data-k="rate">Win %</button><button data-k="games">Gespeeld</button></div>
   <div class="panel" id="lbList"></div>
 </section>
+<div class="tint" id="tintA"></div><div class="tint" id="tintB"></div>
+<div class="flash" id="flash"></div><div class="confetti" id="confetti"></div>
 <section class="game hide" id="game">
   <div class="gtop"><button id="homeBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></svg>Menu</button><div class="glogo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#hIcon"/></svg><span>hitstah</span></div></div>
   <div class="score">
@@ -333,6 +382,7 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
   <div class="msg" id="msg"></div>
 
   <div class="stage">
+    <div class="badge" id="badge" aria-live="polite"></div>
     <div class="card empty" id="card"><div class="inner">
       <div class="face back"><div class="vinyl"></div></div>
       <div class="face front"><div class="yr" id="fY"></div><div class="tt" id="fT"></div><div class="ar" id="fA"></div></div>
@@ -1392,6 +1442,27 @@ const IC={'play': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curre
  'coin': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>',
  'shuffle': '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h4v4M4 19 20 4M20 16v4h-4M14.5 14.5 20 20M4 5l5 5"/></svg>'};
 IC.x='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+// geluidjes met Web Audio
+let AC=null;const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+document.addEventListener('pointerdown',()=>ac(),{capture:true});
+function tone(f,t0,d,type='sine',v=.18,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(k){try{
+  if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.32,'triangle',.2))}
+  else if(k==='bad'){tone(220,0,.28,'sawtooth',.12,140);tone(160,.22,.45,'sawtooth',.12,90)}
+  else if(k==='steal'){tone(988,0,.12,'square',.08);tone(1319,.1,.35,'square',.08);tone(300,.0,.4,'sine',.1,900)}
+  else if(k==='coin'){tone(988,0,.1,'square',.07);tone(1319,.08,.3,'square',.07)}
+  else if(k==='draw'){tone(660,0,.08,'triangle',.12);tone(880,.07,.12,'triangle',.12)}
+  else if(k==='tap'){tone(520,0,.05,'triangle',.08)}
+}catch(e){}}
+function flash(k){const f=$('flash');f.className='flash '+k;void f.offsetWidth;f.classList.add('go')}
+function confetti(cols){const c=$('confetti');c.innerHTML='';const n=44;
+  for(let i=0;i<n;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];
+    e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');
+    e.style.animationDuration=(1.4+Math.random()*1.2)+'s';e.style.animationDelay=(Math.random()*.25)+'s';c.appendChild(e)}
+  setTimeout(()=>{c.innerHTML=''},3200)}
+function coinFly(el,txt){try{const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='coinfly';d.textContent=txt;d.style.left=(r.left+r.width/2-16)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}catch(e){}}
 const setPP=pl=>{const b=$('pp');b.innerHTML=pl?IC.pause:IC.play;b.setAttribute('aria-label',pl?'Pauze':'Speel')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1610,7 +1681,7 @@ const players=()=>{try{return JSON.parse(store.get('mt_players')||'[]')}catch(e)
 const savePlayers=P=>store.set('mt_players',JSON.stringify(P));
 let SEL=(()=>{try{return JSON.parse(store.get('mt_sel')||'{}')}catch(e){return{}}})();
 const saveSel=()=>store.set('mt_sel',JSON.stringify(SEL));
-function show(id){['home','setup','settings','game','lb','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function show(id){if(id!=='game')document.body.classList.remove('ta','tb');['home','setup','settings','game','lb','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 const newPlayer=n=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,games:0,wins:0,losses:0,draws:0,turns:0,ok:0,bad:0,bonus:0,steals:0,stealTry:0,best:0});
 function renderRoster(){const P=players();
   [0,1].forEach(t=>{const L=t?'B':'A',ids=P.filter(p=>SEL[p.id]===t);
@@ -1759,6 +1830,7 @@ $('startBtn').onclick=async()=>{
   startGame(shuffle(pool().map(s=>({...s}))));
 };
 function startGame(deck){
+  {const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true})}
   store.set('mt_nA',$('nA').value);store.set('mt_nB',$('nB').value);
   if(deck.length<6){$('poolInfo').textContent='Kies meer genres: minstens 6 nummers nodig.';return}
   const c0=Math.max(0,+$('coins0').value||0);
@@ -1785,7 +1857,7 @@ refreshResume();
 function prefetch(){const n=G.deck[G.deck.length-1];if(!n)return;if(useSp())spFind(n).catch(()=>{});else findPreview(n)}
 
 async function draw(){
-  G.skipFree=false;
+  G.skipFree=false;sfx('draw');$('badge').innerHTML='';
   G.cur=G.deck.pop();G.pick=null;G.foe=null;G.phase='listen';
   const c=$('card');c.classList.remove('empty','flip');$('prog').style.width='0';
   const song=G.cur;
@@ -1816,10 +1888,26 @@ function reveal(){
   const pa=curPid(t),pf=curPid(f);G.lastPid=pa;
   if(pa){const q=ps(pa);q.turns++;if(G.okA){q.ok++;q.streak++;q.best=Math.max(q.best,q.streak)}else{q.bad++;q.streak=0}}
   if(pf&&G.foe!==null){const q=ps(pf);q.stealTry++;if(G.okF)q.steal++}
-  G.phase='reveal';$('status').textContent='';$('fY').textContent=y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;$('card').classList.add('flip');render();
+  G.res=G.okA?'ok':G.okF?'steal':'bad';G.newKey=norm(G.cur.t)+'|'+norm(G.cur.a);
+  G.phase='reveal';$('status').textContent='';$('fY').textContent=y;$('fT').textContent=G.cur.t;$('fA').textContent=G.cur.a;
+  $('badge').innerHTML='';render();window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{$('card').classList.add('flip')},350);
+  setTimeout(()=>{showResult()},1050);
+}
+function showResult(){
+  if(!G||G.phase!=='reveal')return;
+  const t=G.turn,f=other(t),N=G.names,c=$('card');c.classList.remove('shake','bounce');void c.offsetWidth;
+  const ICOK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ICX='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',ICC='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>';
+  let h='';
+  if(G.res==='ok'){h=`<div class="bd ok"><i>${ICOK}</i><span>Goed!<small>Kaart voor ${esc(N[t])}</small></span></div>`;sfx('ok');flash('ok');c.classList.add('bounce');confetti(['#3ee08f','#ffffff',t?'#3fd9c7':'#ff6b7f'])}
+  else if(G.res==='steal'){h=`<div class="bd steal"><i>${ICC}</i><span>Gestolen!<small>${esc(N[f])} pakt de kaart</small></span></div>`;sfx('steal');flash('steal');c.classList.add('bounce');confetti(['#ffd34d','#ffffff',f?'#3fd9c7':'#ff6b7f'])}
+  else{h=`<div class="bd bad"><i>${ICX}</i><span>Fout!<small>${G.foe!==null?'Ook de coin zat ernaast':'De kaart gaat weg'}</small></span></div>`;sfx('bad');flash('bad');c.classList.add('shake')}
+  $('badge').innerHTML=h;
+  const nw=document.querySelector('.mini.new');if(nw)nw.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 }
 function next(bonus){
-  if(bonus){G.coins[G.turn]++;if(G.st)G.st[G.turn].bonus++;if(G.lastPid)ps(G.lastPid).bonus++}
+  $('badge').innerHTML='';$('card').classList.remove('shake','bounce');
+  if(bonus){sfx('coin');coinFly($(G.turn?'tB':'tA'),'+1');G.coins[G.turn]++;if(G.st)G.st[G.turn].bonus++;if(G.lastPid)ps(G.lastPid).bonus++}
   G.rot=G.rot||[0,0];G.rot[G.turn]++;
   stopAll();
   const w=[0,1].find(i=>G.lines[i].length>=G.target);
@@ -1857,12 +1945,15 @@ function trackHTML(i){
     else if(foeing)h+=G.pick===k?`<div class="mini ghost">${IC.disc}</div>`:`<button class="slot${G.foe===k?' pick':''}" data-f="${k}" style="--lc:var(--y)" aria-label="Coin-plek">${G.foe===k?IC.check:IC.plus}</button>`;
     else if(isA&&G.phase==='challenge'&&G.pick===k)h+=`<div class="mini ghost">${IC.disc}</div>`;
     else if(isA&&G.phase==='challenge'&&G.foe===k)h+=`<div class="mini ghost foe">${IC.coin}</div>`;
-    if(k<line.length){const s=line[k];h+=`<div class="mini"><b>${s.y}</b><div class="t">${esc(s.t)}</div><div class="a">${esc(s.a)}</div></div>`}
+    if(G.phase==='reveal'&&isA&&G.res!=='ok'&&G.pick===k)h+=`<div class="mini ghost bad">${IC.x}</div>`;
+    if(k<line.length){const s=line[k],isNew=G.phase==='reveal'&&G.newKey&&(norm(s.t)+'|'+norm(s.a))===G.newKey;h+=`<div class="mini${isNew?' new '+(G.res==='steal'?'steal':'ok'):''}"><b>${s.y}</b><div class="t">${esc(s.t)}</div><div class="a">${esc(s.a)}</div></div>`}
   }
   return h;
 }
 function render(){
   const t=G.turn,f=other(t),N=G.names;
+  document.body.classList.toggle('ta',t===0);document.body.classList.toggle('tb',t===1);
+  $('game').classList.toggle('docked',['listen','challenge','foe'].includes(G.phase));
   ['A','B'].forEach((L,i)=>{$('l'+L).textContent=N[i];$('h'+L).textContent=N[i]+' · tijdlijn';$('k'+L).textContent=G.lines[i].length+'/'+G.target;
     $('c'+L).innerHTML='<span class="coin"></span>'.repeat(G.coins[i])||'<span class="small">geen coins</span>';
     $('t'+L).classList.toggle('on',i===t);$('L'+L).classList.toggle('on',i===t);$('tr'+L).innerHTML=trackHTML(i)});
@@ -1877,23 +1968,22 @@ function render(){
     act=G.foe===null?`<button class="${f?'gb':'ga'}" id="bCoin" ${G.coins[f]?'':'disabled'}>${IC.coin}Coin inzetten (${G.coins[f]})</button><button class="pri" id="bRev">Kaart omdraaien</button>`:`<button class="pri" id="bRev">Kaart omdraaien</button>`}
   else if(G.phase==='foe'){m=`${F}: waar hoort de kaart?<small>Kies een gele + in de tijdlijn van ${A}.</small>`;act=`<button class="pri" id="bFoeOk" ${G.foe===null?'disabled':''}>Bevestig coin-plek</button><button id="bFoeX">Annuleer</button>`}
   else if(G.phase==='reveal'){
-    if(G.okA){m=`Goed! De kaart is voor ${A}.<small>Hadden jullie titel én artiest goed tijdens de muziek?</small>`;act=`<button class="pri" id="bBonus">Ja, +1 coin</button><button id="bNext">Nee, volgende beurt</button>`}
-    else{m=G.okF?`Fout… maar ${F} had gelijk en pakt de kaart!`:`Helaas, fout${G.foe!==null?' (de coin-plek ook)':''}. De kaart gaat weg.`;
-      m+=`<small><a href="${esc(spLink(G.cur))}" target="_blank" rel="noopener" style="color:var(--y)">Hele nummer op Spotify</a></small>`;act=`<button class="pri" id="bNext">Volgende beurt</button>`}}
+    if(G.okA){m=`Titel én artiest geraden?<small>Wie tijdens de muziek titel en artiest goed had, krijgt een bonus-coin.</small>`;act=`<button class="pri" id="bBonus">Ja, +1 coin</button><button id="bNext">Nee, volgende beurt</button>`}
+    else{m=G.okF?`${F} had het goed gezien`:`Volgende keer beter`;act=`<button class="pri" id="bNext">Volgende beurt</button>`}}
   $('msg').innerHTML=m;$('act').innerHTML=act;
   store.set('mt_game',JSON.stringify(G));
 }
 document.addEventListener('click',e=>{
   if(!G)return;const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.s!==undefined){G.pick=+b.dataset.s;render()}
-  else if(b.dataset.f!==undefined){G.foe=+b.dataset.f;render()}
+  if(b.dataset.s!==undefined){G.pick=+b.dataset.s;sfx('tap');render()}
+  else if(b.dataset.f!==undefined){G.foe=+b.dataset.f;sfx('tap');render()}
   else switch(b.id){
     case'bDraw':draw();break;
-    case'bSkip':if(!G.skipFree){if(G.coins[G.turn]<2)break;G.coins[G.turn]-=2}G.deck.unshift(G.cur);stopAll();draw();break;
+    case'bSkip':if(!G.skipFree){if(G.coins[G.turn]<2)break;G.coins[G.turn]-=2;sfx('coin')}stopAll();draw();break;
     case'bPlace':G.phase='challenge';render();break;
     case'bCoin':G.phase='foe';G.foe=null;render();break;
     case'bFoeX':G.foe=null;G.phase='challenge';render();break;
-    case'bFoeOk':G.coins[other(G.turn)]--;G.phase='challenge';render();break;
+    case'bFoeOk':G.coins[other(G.turn)]--;sfx('coin');coinFly($(G.turn?'tA':'tB'),'−1');G.phase='challenge';render();break;
     case'bRev':reveal();break;
     case'bBonus':next(true);break;
     case'bNext':next(false);break;
