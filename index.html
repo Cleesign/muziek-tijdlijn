@@ -107,6 +107,23 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 .who{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;border:1px solid var(--tc,var(--line2));font-size:14px;font-weight:500;color:var(--ink)}
 .crow{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.crow input{margin:0;padding:8px 10px;text-align:center}.crow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow small{color:var(--mute)}.crow button{width:40px;min-height:40px;padding:0}
 .tog{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink);cursor:pointer}.tog input{width:20px;height:20px;accent-color:#fff;margin:0}
+.nav{justify-content:flex-start;margin-bottom:6px}.nav .pt{font-size:clamp(28px,7vw,36px)}
+.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(28px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom));position:relative;overflow:hidden;text-align:center}
+.hglow{position:absolute;left:50%;top:34%;width:560px;height:560px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#ffffff1c,transparent);pointer-events:none}
+.hcenter{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;width:100%;max-width:420px}
+.hdisc svg{width:min(34vw,132px);height:auto;filter:drop-shadow(0 18px 50px #ffffff22)}
+.hdisc{animation:float 6s ease-in-out infinite;margin-bottom:6px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.home .wm{font-size:clamp(56px,16vw,76px)}
+.htag{color:var(--mute);margin:2px 0 30px;font-size:17px}
+.hplay{width:96px;height:96px;border-radius:50%;padding:0;background:#fff;color:#000;border-color:#fff;box-shadow:0 0 0 10px #ffffff12,0 0 70px #ffffff55}
+.hplay svg{width:38px;height:38px;margin-left:5px}
+.hlab{font-weight:600;margin-top:12px}
+.hres{margin-top:16px;max-width:100%;font-size:15px}
+.hrow{display:flex;gap:40px;margin-top:34px}
+.hbtn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.hround{width:60px;height:60px;border-radius:50%;padding:0;background:var(--s2);border-color:var(--line)}.hround svg{width:24px;height:24px}
+.hfoot{display:grid;gap:3px;font-size:12px;color:#ffffff59;line-height:1.5;position:relative;margin-top:28px}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -182,27 +199,57 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hIcon" viewBox="0 0 120 120"><defs><radialGradient id="hgG" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="30" fill="#0b0b0c"/><rect x=".75" y=".75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#ffffff22" stroke-width="1.5"/><circle cx="60" cy="50" r="46" fill="url(#hgG)"/><circle cx="60" cy="50" r="31" fill="#050506"/><circle cx="60" cy="50" r="31" fill="none" stroke="#ffffff30" stroke-width="1.2"/><circle cx="60" cy="50" r="25" fill="none" stroke="#ffffff14" stroke-width="1.2"/><circle cx="60" cy="50" r="19" fill="none" stroke="#ffffff10" stroke-width="1.2"/><circle cx="60" cy="50" r="12" fill="#ffffff"/><path d="M56.8 44.8v10.4l8.6-5.2z" fill="#0b0b0c"/><line x1="18" y1="99" x2="102" y2="99" stroke="#ffffff40" stroke-width="2.4" stroke-linecap="round"/><rect x="23" y="89" width="20" height="20" rx="6" fill="#ff6b7f"/><rect x="50" y="89" width="20" height="20" rx="6" fill="#ffffff"/><rect x="77" y="89" width="20" height="20" rx="6" fill="#3fd9c7"/></symbol></svg>
 
-<section class="setup" id="setup">
-  <div class="topnav"><h1 style="margin:0"><div class="logo"><svg viewBox="0 0 120 120" role="img" aria-label="Hitstah logo"><use href="#hIcon"/></svg><div><span class="wm">h<span class="i">ı<b></b></span>tstah</span><span class="wm tag">Raad het jaar. Bouw je tijdlijn.</span></div></div></h1><button id="lbBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>Leaderboard</button></div>
-  <p class="lead">Luister, gok of het nummer ouder of nieuwer is, en leg het op de juiste plek. Eerste team met 10 kaarten op volgorde wint.</p>
-  <div class="panel">
-    <h2>Teams</h2>
-    <section class="tcard" style="--tc:var(--a)">
-      <div class="thead"><i></i><input type="text" id="nA" class="tname" value="Team Koraal" maxlength="24" aria-label="Naam team 1"><span class="small" id="cntA"></span></div>
-      <div class="roster" id="rosA"></div>
-    </section>
-    <section class="tcard" style="--tc:var(--b)">
-      <div class="thead"><i></i><input type="text" id="nB" class="tname" value="Team Turquoise" maxlength="24" aria-label="Naam team 2"><span class="small" id="cntB"></span></div>
-      <div class="roster" id="rosB"></div>
-    </section>
-    <p class="small" style="margin:10px 0 0">De spelers in een team zijn om de beurt aan zet. Hun stats komen in het leaderboard.</p>
+<section class="home" id="home">
+  <div class="hglow" aria-hidden="true"></div>
+  <div class="hcenter">
+    <div class="hdisc"><svg viewBox="0 0 120 120" role="img" aria-label="Hitstah logo"><use href="#hIcon"/></svg></div>
+    <h1 class="wm">h<span class="i">ı<b></b></span>tstah</h1>
+    <p class="htag">Raad het jaar. Bouw je tijdlijn.</p>
+    <button class="hplay" id="hPlay" aria-label="Nieuw spel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z" fill="currentColor"/></svg></button>
+    <span class="hlab">Nieuw spel</span>
+    <button class="hres hide" id="resumeBtn"></button>
+    <div class="hrow">
+      <div class="hbtn"><button class="hround" id="hLb" aria-label="Leaderboard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg></button><span>Leaderboard</span></div>
+      <div class="hbtn"><button class="hround" id="hSet" aria-label="Instellingen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><span>Instellingen</span></div>
+    </div>
   </div>
-    <div class="roster" id="roster"></div>
-    <div class="addrow"><input type="text" id="newP" placeholder="Nieuwe speler" maxlength="20" autocomplete="off"><button id="addP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>Toevoegen</button></div>
-    <p class="small">Tik een speler om te wisselen: Team 1, dan Team 2, dan niet mee. Stats gaan naar het leaderboard.</p>
+  <footer class="hfoot">
+    <span>Concept, ontwerp &amp; ontwikkeling: Charlton Lee · Cleesign</span>
+    <span>Previews via Apple Music &amp; Deezer · Jaartallen via MusicBrainz</span>
+    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden.</span>
+  </footer>
+</section>
+<section class="setup hide" id="settings">
+  <div class="topnav nav"><button id="setBack" class="icbtn" aria-label="Terug"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 class="pt">Instellingen</h1></div>
+  <div class="panel">
+    <h2>Spotify koppelen</h2>
+    <p class="small hide" id="spFile" style="color:var(--y)">Spotify werkt niet als je het bestand los opent. Zet het spel eerst online (bijv. GitHub Pages) en open het via dat adres.</p>
+    <div id="spOffBox">
+      <label>Client ID van je Spotify-app<input type="text" id="spId" autocomplete="off" spellcheck="false"></label>
+      <p class="small">Redirect URI voor je Spotify-dashboard: <code id="spRedir" style="color:var(--ink);overflow-wrap:anywhere"></code></p>
+      <button class="pri" id="spLogin">Koppel Spotify</button>
+    </div>
+    <div id="spOnBox" class="hide">
+      <p style="margin:0 0 8px;display:flex;align-items:center;gap:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gekoppeld met Spotify</p>
+      <label class="tog"><input type="checkbox" id="spPlay"> Hele nummers via Spotify afspelen (anders previews)</label>
+      <label style="margin-top:10px">Speel af op<select id="spDev"></select></label>
+      <div class="chips" style="margin-top:10px"><button id="spRefresh">Apparaten verversen</button><button id="spLogout">Ontkoppel</button></div>
+    </div>
+    <div class="chips" style="margin-top:10px"><button id="testBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Test geluid</button></div>
+    <p class="small" id="testOut">Zonder koppeling speelt het spel previews van 30 sec.</p>
+    <details class="small"><summary style="cursor:pointer;color:var(--ink)">Eenmalig instellen (5 min, kan op je iPhone)</summary>
+      <ol>
+        <li>Open in Safari developer.spotify.com/dashboard, log in en tik Create app.</li>
+        <li>Vul een naam in, plak bij Redirect URI precies het adres hierboven, vink Web API aan en sla op.</li>
+        <li>Kopieer de Client ID, plak hem hierboven en tik Koppel Spotify.</li>
+        <li>Open de Spotify-app, speel kort iets af, kom terug en kies je apparaat. Tik Test geluid.</li>
+      </ol>
+      Spotify Premium is nodig. Speelt Spotify op dezelfde iPhone, dan zie je de titel niet zolang dit spel open staat. Een speaker, tv of tweede telefoon werkt het best. Lang op pauze? Dan kan iOS Spotify in slaap zetten: open Spotify even en ga terug.
+    </details>
   </div>
   <div class="panel">
-    <h2>Muziek</h2>
+    <h2>Stapel live uit Spotify</h2>
+    <p class="small" style="margin-top:-6px">Optioneel. Standaard speelt Hitstah met de vaste lijst en je eigen nummers.</p>
     <div class="seg" id="srcSeg" style="margin-top:0"><button data-src="builtin">Vaste lijst</button><button data-src="spotify">Live uit Spotify</button></div>
     <div id="srcSpotify" class="hide">
       <p class="small" id="spNeed" style="margin-top:0">Koppel eerst Spotify hieronder. Daarna haalt het spel tijdens het spelen steeds nieuwe nummers op.</p>
@@ -218,6 +265,24 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
       <div id="plRes"></div>
       <div class="roster" id="plSel"></div>
     </div>
+  </div>
+</section>
+<section class="setup hide" id="setup">
+  <div class="topnav nav"><button id="setupBack" class="icbtn" aria-label="Terug"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 class="pt">Nieuw spel</h1></div>
+  <div class="panel">
+    <h2>Teams</h2>
+    <section class="tcard" style="--tc:var(--a)">
+      <div class="thead"><i></i><input type="text" id="nA" class="tname" value="Team Koraal" maxlength="24" aria-label="Naam team 1"><span class="small" id="cntA"></span></div>
+      <div class="roster" id="rosA"></div>
+    </section>
+    <section class="tcard" style="--tc:var(--b)">
+      <div class="thead"><i></i><input type="text" id="nB" class="tname" value="Team Turquoise" maxlength="24" aria-label="Naam team 2"><span class="small" id="cntB"></span></div>
+      <div class="roster" id="rosB"></div>
+    </section>
+    <p class="small" style="margin:10px 0 0">De spelers in een team zijn om de beurt aan zet. Hun stats komen in het leaderboard.</p>
+  </div>
+  <div class="panel">
+    <h2>Muziek</h2>
     <div class="chips" id="genres">
       <label><input type="checkbox" value="p" checked>Pop</label>
       <label><input type="checkbox" value="k" checked>K-pop</label>
@@ -248,39 +313,12 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
     <p class="small" id="cMsg" style="text-align:center"></p>
     <div id="cList"></div>
   </div>
-  <div class="panel">
-    <h2>Spotify koppelen</h2>
-    <p class="small hide" id="spFile" style="color:var(--y)">Spotify werkt niet als je het bestand los opent. Zet het spel eerst online (bijv. GitHub Pages) en open het via dat adres.</p>
-    <div id="spOffBox">
-      <label>Client ID van je Spotify-app<input type="text" id="spId" autocomplete="off" spellcheck="false"></label>
-      <p class="small">Redirect URI voor je Spotify-dashboard: <code id="spRedir" style="color:var(--ink);overflow-wrap:anywhere"></code></p>
-      <button class="pri" id="spLogin">Koppel Spotify</button>
-    </div>
-    <div id="spOnBox" class="hide">
-      <p style="margin:0 0 8px;display:flex;align-items:center;gap:8px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gekoppeld met Spotify</p>
-      <label class="tog"><input type="checkbox" id="spPlay"> Hele nummers via Spotify afspelen (anders previews)</label>
-      <label style="margin-top:10px">Speel af op<select id="spDev"></select></label>
-      <div class="chips" style="margin-top:10px"><button id="spRefresh">Apparaten verversen</button><button id="spLogout">Ontkoppel</button></div>
-    </div>
-    <div class="chips" style="margin-top:10px"><button id="testBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Test geluid</button></div>
-    <p class="small" id="testOut">Zonder koppeling speelt het spel previews van 30 sec.</p>
-    <details class="small"><summary style="cursor:pointer;color:var(--ink)">Eenmalig instellen (5 min, kan op je iPhone)</summary>
-      <ol>
-        <li>Open in Safari developer.spotify.com/dashboard, log in en tik Create app.</li>
-        <li>Vul een naam in, plak bij Redirect URI precies het adres hierboven, vink Web API aan en sla op.</li>
-        <li>Kopieer de Client ID, plak hem hierboven en tik Koppel Spotify.</li>
-        <li>Open de Spotify-app, speel kort iets af, kom terug en kies je apparaat. Tik Test geluid.</li>
-      </ol>
-      Spotify Premium is nodig. Speelt Spotify op dezelfde iPhone, dan zie je de titel niet zolang dit spel open staat. Een speaker, tv of tweede telefoon werkt het best. Lang op pauze? Dan kan iOS Spotify in slaap zetten: open Spotify even en ga terug.
-    </details>
-  </div>
-  <button class="gb hide" id="resumeBtn" style="width:100%;font-size:18px;margin-bottom:10px"></button>
   <p class="small" id="startHint" style="text-align:center"></p>
   <button class="pri" id="startBtn" style="width:100%;font-size:18px">Start het spel</button>
 </section>
 
 <section class="setup hide" id="lb">
-  <div class="topnav"><h1>Leaderboard</h1><button id="lbBack"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Terug</button></div>
+  <div class="topnav nav"><button id="lbBack" class="icbtn" aria-label="Terug"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 class="pt">Leaderboard</h1></div>
   <div class="addrow" style="margin-top:18px"><input type="text" id="lbNew" placeholder="Naam nieuwe speler" maxlength="20" autocomplete="off"><button class="pri" id="lbAdd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>Toevoegen</button></div>
   <div class="seg" id="lbSort"><button data-k="wins">Winst</button><button data-k="acc">Raak %</button><button data-k="ok">Kaarten</button><button data-k="steals">Steals</button></div>
   <div class="panel" id="lbList"></div>
@@ -1572,7 +1610,7 @@ const players=()=>{try{return JSON.parse(store.get('mt_players')||'[]')}catch(e)
 const savePlayers=P=>store.set('mt_players',JSON.stringify(P));
 let SEL=(()=>{try{return JSON.parse(store.get('mt_sel')||'{}')}catch(e){return{}}})();
 const saveSel=()=>store.set('mt_sel',JSON.stringify(SEL));
-function show(id){['setup','game','lb','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function show(id){['home','setup','settings','game','lb','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 const newPlayer=n=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,games:0,wins:0,losses:0,draws:0,turns:0,ok:0,bad:0,bonus:0,steals:0,stealTry:0,best:0});
 function renderRoster(){const P=players();
   [0,1].forEach(t=>{const L=t?'B':'A',ids=P.filter(p=>SEL[p.id]===t);
@@ -1615,15 +1653,20 @@ $('lbList').addEventListener('click',e=>{const d=e.target.closest('[data-d]');
   if(d){const id=d.dataset.d;if(delArm!==id){delArm=id;renderLB();return}savePlayers(players().filter(p=>p.id!==id));delete SEL[id];saveSel();delArm=null;lbOpen=null;renderLB();renderRoster();return}
   const o=e.target.closest('[data-o]');if(o){lbOpen=lbOpen===o.dataset.o?null:o.dataset.o;delArm=null;renderLB()}});
 const openLB=()=>{lbOpen=null;delArm=null;renderLB();show('lb')};
-$('lbBtn').onclick=openLB;$('winLb').onclick=()=>{$('win').classList.add('hide');openLB()};
-$('lbBack').onclick=()=>{show('setup');refreshResume&&refreshResume();renderRoster()};
+$('winLb').onclick=()=>{$('win').classList.add('hide');openLB()};
+$('lbBack').onclick=()=>{goHome();renderRoster()};
 function commitStats(w){
   if(!G||G.saved)return;G.saved=true;const P=players();
   [0,1].forEach(i=>((G.teamP||[])[i]||[]).forEach(id=>{const p=P.find(x=>x.id===id);if(!p)return;const s=(G.ps||{})[id]||blankPs();
     p.games++;if(w===i)p.wins++;else if(w===other(i))p.losses++;else p.draws=(p.draws||0)+1;
     p.turns=(p.turns||0)+s.turns;p.ok+=s.ok;p.bad+=s.bad;p.bonus+=s.bonus;p.steals+=s.steal;p.stealTry+=s.stealTry;p.best=Math.max(p.best,s.best)}));
   savePlayers(P)}
-$('homeBtn').onclick=()=>{stopAll();show('setup');refreshResume();renderRoster()};
+$('homeBtn').onclick=()=>{stopAll();goHome()};
+function goHome(){show('home');refreshResume()}
+$('hPlay').onclick=()=>{show('setup');renderRoster();renderSrc&&renderSrc()};
+$('hLb').onclick=()=>openLB();$('hSet').onclick=()=>{show('settings');try{spUI()}catch(e){}};
+$('setupBack').onclick=goHome;$('setBack').onclick=goHome;
+try{$('cYear').textContent=new Date().getFullYear()}catch(e){}
 
 // ---------- bron: vaste lijst of live uit Spotify ----------
 const SPG={'Pop':['pop','dance pop'],'K-pop':['k-pop','k-pop girl group','k-pop boy group'],'Hiphop':['hip hop','rap'],'R&B':['r&b','contemporary r&b'],
@@ -1815,10 +1858,10 @@ function finish(w){
   $('ePlayers').innerHTML=list.map((p,i)=>`<div class="pe"><span class="n">${i+1}</span><span class="nm">${esc(p.name)} <span>· ${esc(p.team)}</span></span><span class="v">${p.ok} goed</span><span class="nick"><b>${esc(p.nick)}</b></span><span class="stat">${esc(p.stat)}</span></div>`).join('')||'<p class="small" style="padding:12px 2px">Geen spelers in dit potje.</p>';
   show('end');
 }
-$('eHome').onclick=()=>{show('setup');refreshResume();renderRoster();$('card').className='card empty'};
+$('eHome').onclick=()=>{goHome();renderRoster();$('card').className='card empty'};
 $('eLb').onclick=()=>openLB();
 $('eRematch').onclick=()=>{$('card').className='card empty';show('setup');$('startBtn').click()};
-$('again').onclick=()=>{stopAll();$('win').classList.add('hide');show('setup');refreshResume();renderRoster();$('card').className='card empty'};
+$('again').onclick=()=>{stopAll();$('win').classList.add('hide');goHome();$('card').className='card empty'};
 
 function trackHTML(i){
   const t=G.turn,line=sorted(G.lines[i]),isA=i===t;
