@@ -171,6 +171,10 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 .mini.ghost.bad{border-color:#ff5468;color:#ff5468;animation:shake .5s}
 .coinfly{position:fixed;z-index:17;pointer-events:none;font-weight:800;font-size:22px;color:#fff;text-shadow:0 0 20px #fff;animation:rise 1s ease-out forwards}
 @keyframes rise{to{transform:translateY(-80px);opacity:0}}
+.arsel{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:20px;border:1px solid #fff;background:#ffffff0a;box-shadow:0 0 40px #ffffff14}
+.arsel .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:#000;font-weight:800;font-size:22px}
+.arsel b{display:block;font-size:19px;line-height:1.2}.arsel small{color:var(--mute)}
+.arsel button{margin-left:auto;flex:none;min-height:40px;padding:6px 14px;font-size:14px}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -329,7 +333,16 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     <p class="small" style="margin:10px 0 0">Een team overlegt samen. Wint het team, dan krijgt elke speler een winst in het leaderboard.</p>
   </div>
   <div class="panel">
-    <h2>Muziek</h2>
+    <h2>Spelmodus</h2>
+    <div class="seg" id="modeSeg" style="margin-top:0"><button data-mode="std">Standaard</button><button data-mode="artist">Artiest</button></div>
+    <p class="small" id="modeInfo" style="margin:-4px 0 16px"></p>
+    <div id="artistBox" class="hide">
+      <label>Kies een artiest</label>
+      <div class="addrow"><input type="text" id="arQ" placeholder="Bijv. Queen, BLACKPINK, Marco Borsato" autocomplete="off"><button id="arGo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Zoek</button></div>
+      <div id="arRes"></div>
+      <div id="arSel"></div>
+    </div>
+    <div id="stdBox"><h2 style="margin-top:6px">Muziek</h2>
     <div class="chips" id="genres">
       <label><input type="checkbox" value="p" checked>Pop</label>
       <label><input type="checkbox" value="k" checked>K-pop</label>
@@ -341,7 +354,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
       <label><input type="checkbox" value="o" checked>One-hit wonders</label>
       <label><input type="checkbox" value="c" checked>Billboard-hits 1960–2025</label>
       <label><input type="checkbox" value="x" checked>Eigen nummers</label>
-    </div>
+    </div></div>
     <div id="srcBuiltinEnd"></div>
     <div class="row" style="margin-top:14px">
       <label>Kaarten om te winnen (incl. startkaart)<input type="number" id="target" value="10" min="3" max="30"></label>
@@ -1473,7 +1486,7 @@ const saveCust=()=>store.set('mt_customs',JSON.stringify(CUST));
 function parseCustom(){return CUST.map(c=>({...c,g:'x'}))}
 function genres(){return[...document.querySelectorAll('#genres input:checked')].map(i=>i.value)}
 function pool(){const g=genres();return BASE.concat(parseCustom()).filter(s=>s.g.split('').some(c=>g.includes(c)))}
-function info(){if(window.__src==='spotify')return;$('poolInfo').textContent=pool().length+' nummers in de stapel.'}
+function info(){if(window.__src==='spotify'||store.get('mt_mode')==='artist')return;$('poolInfo').textContent=pool().length+' nummers in de stapel.'}
 ['nA','nB'].forEach(id=>{const v=store.get('mt_'+id);if(v)$(id).value=v});
 $('setup').addEventListener('input',info);info();
 
@@ -1750,7 +1763,7 @@ $('y1').value=store.get('mt_y1')||1980;$('y2').value=store.get('mt_y2')||2026;
 function renderSrc(){
   window.__src=SRC;
   document.querySelectorAll('#srcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.src===SRC));
-  $('srcSpotify').classList.toggle('hide',SRC!=='spotify');$('genres').classList.toggle('hide',SRC==='spotify');
+  $('srcSpotify').classList.toggle('hide',SRC!=='spotify');$('genres').classList.toggle('hide',SRC==='spotify');if(store.get('mt_mode')==='artist'){$('poolInfo').textContent=store.get('mt_art')?'De nummers worden bij de start opgehaald.':'Zoek en kies eerst een artiest.';return}
   $('spNeed').classList.toggle('hide',spOn());
   $('spGenres').innerHTML=Object.keys(SPG).map(g=>`<button class="pchip${SPSEL.includes(g)?' on':''}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
   $('plSel').innerHTML=PLS.map(p=>`<button class="pchip on" data-rm="${esc(p.id)}">${esc(p.name)} <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`).join('');
@@ -1817,8 +1830,57 @@ async function fillDeck(game,cfg,seen){
     game.deck.unshift(...more);store.set('mt_game',JSON.stringify(game))}}
 renderSrc();
 
+// ---------- spelmodus: standaard of artiest ----------
+let MODE=store.get('mt_mode')||'std';
+let ART=(()=>{try{return JSON.parse(store.get('mt_art')||'null')}catch(e){return null}})();
+function renderMode(){
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
+  $('artistBox').classList.toggle('hide',MODE!=='artist');$('stdBox').classList.toggle('hide',MODE==='artist');
+  $('modeInfo').textContent=MODE==='artist'?'Je speelt met de bekendste nummers van één artiest. Wie zet de hits in de juiste volgorde?':'Nummers uit de genres die je kiest, van 1960 tot nu.';
+  $('arSel').innerHTML=ART?`<div class="arsel"><div class="av">${esc((ART.name||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(ART.name)}</b><small>${esc(ART.genre||'Artiest')}</small></div><button id="arClr">Wijzig</button></div>`:'';
+  if(MODE==='artist')$('poolInfo').textContent=ART?'De nummers worden bij de start opgehaald.':'Zoek en kies eerst een artiest.';else{window.__src=SRC;if(SRC==='spotify')renderSrc();else info()}}
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;store.set('mt_mode',MODE);renderMode()});
+async function arSearch(){const q=$('arQ').value.trim();if(!q)return;$('arRes').innerHTML='<p class="small">Zoeken…</p>';
+  try{const d=await getJSON('https://itunes.apple.com/search?media=music&entity=musicArtist&limit=8&country=NL&term='+encodeURIComponent(q),'callback');
+    const L=(d.results||[]).filter(r=>r.artistId);
+    $('arRes').innerHTML=L.length?L.map(r=>`<button class="plr" data-art="${esc(r.artistId)}" data-nm="${esc(r.artistName)}" data-gn="${esc(r.primaryGenreName||'')}"><span>${esc(r.artistName)}</span><small>${esc(r.primaryGenreName||'')}</small></button>`).join(''):'<p class="small">Geen artiest gevonden. Check de spelling.</p>'}
+  catch(e){$('arRes').innerHTML='<p class="small">Geen verbinding met Apple Music. Check je internet.</p>'}}
+$('arGo').onclick=arSearch;$('arQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();arSearch()}});
+$('arRes').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(!b)return;ART={id:b.dataset.art,name:b.dataset.nm,genre:b.dataset.gn};store.set('mt_art',JSON.stringify(ART));$('arRes').innerHTML='';$('arQ').value='';renderMode()});
+$('arSel').addEventListener('click',e=>{if(e.target.closest('#arClr')){ART=null;store.del('mt_art');renderMode();$('arQ').focus()}});
+const SKIPV=/\b(live|remix|mix|acoustic|karaoke|instrumental|demo|sped up|slowed|a cappella|acapella|version|edit|reprise|interlude|intro|skit|commentary|session)\b/i;
+const baseT=t=>String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').replace(/\s+[-–]\s+.*$/,'').trim();
+async function buildArtistDeck(art){
+  const groups=new Map();
+  for(const c of['NL','US']){
+    let d;try{d=await getJSON(`https://itunes.apple.com/lookup?id=${encodeURIComponent(art.id)}&entity=song&limit=200&country=${c}`,'callback')}catch(e){continue}
+    for(const r of d.results||[]){
+      if(r.wrapperType!=='track'||!r.trackName)continue;
+      const bt0=baseT(r.trackName),extra=r.trackName.slice(0).replace(bt0,'');
+      if(SKIPV.test(extra)||/^(intro|outro|interlude|skit)\b/i.test(bt0)||/karaoke|tribute|made famous|live at|live in|unplugged/i.test(r.collectionName||''))continue;
+      const bt=bt0,k=norm(bt),y=+String(r.releaseDate||'').slice(0,4);if(!k||!(y>1900))continue;
+      const g=groups.get(k)||{t:bt,a:r.artistName||art.name,y,url:r.previewUrl,n:0,ord:groups.size};
+      g.n++;if(y<g.y)g.y=y;if(!g.url&&r.previewUrl)g.url=r.previewUrl;if(bt.length<g.t.length)g.t=bt;groups.set(k,g)}}
+  // bekendheid: de populairste nummers volgens Deezer eerst
+  let rank=new Map();
+  try{const s=await jsonp('https://api.deezer.com/search/artist?output=jsonp&q='+encodeURIComponent(art.name),'callback');
+    const da=(s.data||[]).find(x=>norm(x.name)===norm(art.name))||(s.data||[])[0];
+    if(da){const top=await jsonp(`https://api.deezer.com/artist/${da.id}/top?limit=100&output=jsonp`,'callback');
+      (top.data||[]).forEach((tr,i)=>{const k=norm(baseT(tr.title||''));if(k&&!rank.has(k))rank.set(k,i)})}}catch(e){}
+  const list=[...groups.entries()].map(([k,g])=>({t:g.t,a:art.name,y:g.y,url:g.url,g:'a',r:rank.has(k)?rank.get(k):1000+g.ord}));
+  list.sort((a,b)=>a.r-b.r);
+  return list.slice(0,rank.size>=15?Math.max(30,Math.min(70,rank.size)):60).map(({r,...c})=>c)}
+renderMode();
 $('startBtn').onclick=async()=>{
   if(![0,1].every(t=>players().some(p=>SEL[p.id]===t))){renderRoster();$('startHint').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(MODE==='artist'){
+    if(!ART){$('poolInfo').textContent='Zoek en kies eerst een artiest.';$('arQ').focus();return}
+    const btn=$('startBtn');btn.disabled=true;btn.textContent='Nummers van '+ART.name+' ophalen…';
+    let deck=[];try{deck=await buildArtistDeck(ART)}catch(e){}
+    btn.disabled=false;btn.textContent='Start het spel';
+    if(deck.length<8){$('poolInfo').textContent=deck.length?'Te weinig nummers van '+ART.name+' gevonden. Kies een andere artiest.':'Kon de nummers niet ophalen. Check je internet.';return}
+    if(new Set(deck.map(c=>c.y)).size<4){$('poolInfo').textContent='De nummers van '+ART.name+' komen bijna allemaal uit hetzelfde jaar. Kies een artiest met een langere carrière.';return}
+    startGame(shuffle(deck));G.artist=ART.name;render();return}
   if(SRC==='spotify'){
     if(!spOn()){$('poolInfo').textContent='Koppel eerst Spotify (zie hieronder).';return}
     if(!SPSEL.length&&!PLS.length){$('poolInfo').textContent='Kies minstens één genre of playlist.';return}
@@ -1958,17 +2020,17 @@ function render(){
     $('c'+L).innerHTML='<span class="coin"></span>'.repeat(G.coins[i])||'<span class="small">geen coins</span>';
     $('t'+L).classList.toggle('on',i===t);$('L'+L).classList.toggle('on',i===t);$('tr'+L).innerHTML=trackHTML(i)});
   const A=esc(N[t]),F=esc(N[f]);let m='',act='';
-  const who='';
+  const who=G.artist?`<span class="who" style="--tc:#fff">Artiest: ${esc(G.artist)}</span>`:'';
   $('player').classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
   $('prog').parentNode.classList.toggle('hide',!(G.phase!=='draw'&&(P.mode==='sp'?!!(G.cur&&G.cur.uri):!!(audio.src&&!audio.src.startsWith('data:')))));
   if(G.phase==='draw'){m=`${A} is aan de beurt<small>Trek een kaart. De muziek start meteen.</small>${who}`;act=`<button class="pri" id="bDraw">${IC.disc}Trek kaart</button>`}
-  else if(G.phase==='listen'){m=`${A}: ouder of nieuwer?<small>Kies een + in jullie tijdlijn. Roep titel + artiest voor een bonus-coin.</small>${who}`;
+  else if(G.phase==='listen'){m=`${A}: ouder of nieuwer?<small>Kies een + in jullie tijdlijn. Roep ${G.artist?'de titel':'titel + artiest'} voor een bonus-coin.</small>${who}`;
     act=`<button class="pri" id="bPlace" ${G.pick===null?'disabled':''}>Plaats kaart</button><button id="bSkip" ${G.skipFree||G.coins[t]>=2?'':'disabled'}>${IC.shuffle}${G.skipFree?'Andere kaart (gratis)':'Andere kaart · 2 coins'}</button>`}
   else if(G.phase==='challenge'){m=`${F}: coin inzetten?<small>Denk je dat ${A} fout zit? Zeg waar de kaart wél hoort. Klopt het, dan is de kaart voor jullie.</small>`;
     act=G.foe===null?`<button class="${f?'gb':'ga'}" id="bCoin" ${G.coins[f]?'':'disabled'}>${IC.coin}Coin inzetten (${G.coins[f]})</button><button class="pri" id="bRev">Kaart omdraaien</button>`:`<button class="pri" id="bRev">Kaart omdraaien</button>`}
   else if(G.phase==='foe'){m=`${F}: waar hoort de kaart?<small>Kies een gele + in de tijdlijn van ${A}.</small>`;act=`<button class="pri" id="bFoeOk" ${G.foe===null?'disabled':''}>Bevestig coin-plek</button><button id="bFoeX">Annuleer</button>`}
   else if(G.phase==='reveal'){
-    if(G.okA){m=`Titel én artiest geraden?<small>Wie tijdens de muziek titel en artiest goed had, krijgt een bonus-coin.</small>`;act=`<button class="pri" id="bBonus">Ja, +1 coin</button><button id="bNext">Nee, volgende beurt</button>`}
+    if(G.okA){m=G.artist?`Titel geraden?<small>Had je team de titel goed tijdens de muziek? Dan krijg je een bonus-coin.</small>`:`Titel én artiest geraden?<small>Wie tijdens de muziek titel en artiest goed had, krijgt een bonus-coin.</small>`;act=`<button class="pri" id="bBonus">Ja, +1 coin</button><button id="bNext">Nee, volgende beurt</button>`}
     else{m=G.okF?`${F} had het goed gezien`:`Volgende keer beter`;act=`<button class="pri" id="bNext">Volgende beurt</button>`}}
   $('msg').innerHTML=m;$('act').innerHTML=act;
   store.set('mt_game',JSON.stringify(G));
