@@ -1402,19 +1402,40 @@ async function testSound(){
   audio.src=url;audio.play().then(()=>{out.textContent='Werkt! Je hoort Wannabe.';setTimeout(()=>audio.pause(),5000)}).catch(e=>out.textContent='Preview gevonden, maar de browser blokkeert geluid ('+e.name+'). Klik nog eens op Test geluid.')}
 $('testBtn').onclick=testSound;
 // eigen nummer opzoeken: juiste titel, jaar en preview
+// eigen nummer opzoeken op meerdere plekken: Apple Music, Deezer, MusicBrainz en (indien gekoppeld) Spotify
+const yOf=d=>{const y=+String(d||'').slice(0,4);return y>1900&&y<2100?y:null};
+const stripT=t=>String(t).replace(/\s*[-–]\s*(\d{4}\s*)?(digital(ly)?\s*)?remaster(ed)?.*$/i,'').replace(/\s*\((\d{4}\s*)?(digital(ly)?\s*)?remaster(ed)?[^)]*\)/i,'').trim();
 async function lookupSong(t,a){
-  const song={t,a},q=encodeURIComponent(a+' '+t);
-  const d=await getJSON('https://itunes.apple.com/search?media=music&entity=song&limit=25&country=NL&term='+q,'callback');
-  const c=(d.results||[]).map(r=>({r,s:score(song,r.trackName||'',r.artistName||'')})).filter(x=>x.s>=5);
-  if(!c.length)return null;
-  const top=Math.max(...c.map(x=>x.s)),best=c.filter(x=>x.s>=top-1);
-  const main=best.slice().sort((x,y)=>y.s-x.s||(!!y.r.previewUrl-!!x.r.previewUrl))[0].r;
-  let y=Math.min(...best.map(x=>+String(x.r.releaseDate||'').slice(0,4)).filter(v=>v>1900));
-  try{const mb=await fetch('https://musicbrainz.org/ws/2/recording?fmt=json&limit=15&query='+encodeURIComponent(`recording:"${main.trackName.replace(/\s*[\(\[].*$/,'')}" AND artist:"${main.artistName}"`)).then(r=>r.json());
-    const ys=(mb.recordings||[]).filter(x=>x.score>=90&&x['first-release-date']).map(x=>+x['first-release-date'].slice(0,4)).filter(v=>v>1900);
-    if(ys.length){const m=Math.min(...ys);if(!isFinite(y)||(m<y&&y-m<=45))y=m}}catch(e){}
-  if(!isFinite(y))return null;
-  return{t:main.trackName.replace(/\s*[-–]\s*(\d{4}\s*)?remaster(ed)?.*$/i,'').replace(/\s*\((\d{4}\s*)?remaster(ed)?[^)]*\)/i,'').trim(),a:main.artistName,y,url:main.previewUrl||undefined,g:'x'}}
+  const song={t,a:a||''},hits=[];let reached=0;
+  const add=(src,title,artist,date,url)=>{if(!title)return;const sc=score(song,title,artist||'')-(a?0:4);if(sc<(a?5:3))return;hits.push({src,t:title,a:artist,y:yOf(date),url,sc})};
+  if(!a){song.a='';}
+  const terms=[a?a+' '+t:t,t].filter((x,i,arr)=>arr.indexOf(x)===i);
+  // 1. Apple Music (NL en US)
+  for(const c of['NL','US'])for(const term of terms){
+    try{const d=await getJSON(`https://itunes.apple.com/search?media=music&entity=song&limit=25&country=${c}&term=`+encodeURIComponent(term),'callback');reached++;
+      for(const r of d.results||[])add('Apple Music',r.trackName,r.artistName,r.releaseDate,r.previewUrl)}catch(e){}
+    if(hits.some(h=>h.sc>=7))break}
+  // 2. Deezer (titel, preview en releasedatum van het album)
+  try{const d=await jsonp('https://api.deezer.com/search?output=jsonp&q='+encodeURIComponent(terms[0]),'callback');reached++;
+    const list=(d.data||[]).map(r=>({r,sc:score(song,r.title||'',(r.artist&&r.artist.name)||'')})).filter(x=>x.sc>=(a?5:3)).slice(0,4);
+    for(const{r}of list){let date=null;try{const al=await jsonp('https://api.deezer.com/album/'+r.album.id+'?output=jsonp','callback');date=al.release_date}catch(e){}
+      add('Deezer',r.title,r.artist&&r.artist.name,date,r.preview)}}catch(e){}
+  // 3. MusicBrainz (oorspronkelijke releasedatum)
+  try{const q=`recording:"${t.replace(/"/g,'')}"`+(a?` AND artist:"${a.replace(/"/g,'')}"`:'');
+    const mb=await fetch('https://musicbrainz.org/ws/2/recording?fmt=json&limit=20&query='+encodeURIComponent(q)).then(r=>r.json());reached++;
+    for(const x of mb.recordings||[]){if(x.score<85)continue;add('MusicBrainz',x.title,(x['artist-credit']||[]).map(c=>c.name).join(' & '),x['first-release-date'],null)}}catch(e){}
+  // 4. Spotify, als die gekoppeld is
+  if(spOn()){try{const d=await api('/search?type=track&limit=10&q='+encodeURIComponent(terms[0]));reached++;
+    for(const it of(d.tracks&&d.tracks.items)||[])add('Spotify',it.name,(it.artists||[]).map(x=>x.name).join(' & '),it.album&&it.album.release_date,null)}catch(e){}}
+  if(!hits.length)return reached?null:{offline:true};
+  const top=Math.max(...hits.map(h=>h.sc)),best=hits.filter(h=>h.sc>=top-1);
+  const name=best.slice().sort((x,y)=>y.sc-x.sc||(!!y.url-!!x.url))[0];
+  const ys=best.map(h=>h.y).filter(Boolean);
+  const url=(best.find(h=>h.url)||{}).url;
+  let y=ys.length?Math.min(...ys):null;
+  // vroegste jaar, maar negeer een uitschieter die veel vroeger is dan de rest (bv. een ander nummer met dezelfde titel)
+  if(ys.length>2){const sorted=ys.slice().sort((p,q)=>p-q),med=sorted[Math.floor(sorted.length/2)];if(med-y>45)y=sorted.find(v=>med-v<=45)}
+  return{t:stripT(name.t),a:name.a||a,y,url:url||undefined,g:'x',src:[...new Set(best.map(h=>h.src))].join(', ')}}
 function renderCust(){
   $('cList').innerHTML=CUST.map((c,i)=>`<div class="crow"><input type="number" inputmode="numeric" min="1900" max="2026" value="${esc(c.y)}" data-cy="${i}" aria-label="Jaar"><span><b>${esc(c.t)}</b> <small>· ${esc(c.a)}</small></span><button data-cx="${i}" aria-label="Verwijder">${IC.x}</button></div>`).join('');info()}
 async function custAdd(){
@@ -1422,10 +1443,12 @@ async function custAdd(){
   $('cGo').disabled=true;$('cMsg').textContent='Zoeken…';
   let r=null;try{r=await lookupSong(t,a)}catch(e){}
   $('cGo').disabled=false;
-  if(!r){$('cMsg').textContent='Niet gevonden. Check de spelling of vul de artiest in.';return}
+  if(r&&r.offline){$('cMsg').textContent='Geen verbinding met de muziekdiensten. Check je internet en probeer opnieuw.';return}
+  if(!r){$('cMsg').textContent='Nergens gevonden (Apple Music, Deezer, MusicBrainz). Check de spelling, of laat de artiest leeg.';return}
+  if(!r.y){r.y=new Date().getFullYear();r.noYear=true}
   if(CUST.some(c=>norm(c.t)===norm(r.t)&&norm(c.a)===norm(r.a))){$('cMsg').textContent='Staat al in je lijst.';return}
   CUST.unshift(r);saveCust();$('cT').value='';$('cA').value='';
-  $('cMsg').textContent=`Toegevoegd: ${r.t} – ${r.a} (${r.y}). Klopt het jaar niet? Pas het hieronder aan.`;renderCust()}
+  $('cMsg').textContent=r.noYear?`Toegevoegd: ${r.t} – ${r.a}. Geen jaar gevonden: vul het jaar hieronder zelf in.`:`Toegevoegd: ${r.t} – ${r.a} (${r.y}), gevonden via ${r.src}. Klopt het jaar niet? Pas het hieronder aan.`;delete r.noYear;delete r.src;saveCust();renderCust()}
 $('cGo').onclick=custAdd;['cT','cA'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();custAdd()}}));
 $('cList').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){CUST.splice(+b.dataset.cx,1);saveCust();renderCust()}});
 $('cList').addEventListener('change',e=>{const i=e.target.dataset.cy;if(i==null)return;const v=+e.target.value;if(v>1900&&v<2100){CUST[+i].y=v;saveCust()}});
