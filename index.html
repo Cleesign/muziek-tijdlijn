@@ -314,7 +314,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
   <footer class="hfoot">
     <span>Concept, ontwerp &amp; ontwikkeling: Charlton Lee · Cleesign</span>
     <span>Previews via Apple Music &amp; Deezer · Jaartallen via MusicBrainz</span>
-    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden.</span>
+    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 8 dec, 01:30</span>
   </footer>
 </section>
 <section class="setup hide" id="settings">
@@ -371,12 +371,12 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     <h2>Spelers</h2>
     <p class="small" style="margin-top:-6px">2 tot 4 spelers. Iedereen krijgt een eigen stuk van het scherm met een buzzer.</p>
     <div class="roster" id="rosBz"></div>
-    <div id="seatBox" class="hide">
-      <h2 style="margin:20px 0 6px;font-size:17px">Zitplaatsen</h2>
+  </div>
+  <div class="panel hide" id="seatBox">
+      <h2>Zitplaatsen</h2>
       <p class="small" style="margin:0 0 10px">Leg de telefoon midden op tafel. Tik twee plekken aan om spelers te wisselen, zodat iedereen zijn buzzer aan zijn eigen kant heeft.</p>
       <div class="seg hide" id="laySeg" style="margin:0 0 10px"><button data-lay="opp">Tegenover elkaar</button><button data-lay="side">Naast elkaar</button></div>
       <div class="seats" id="seats"></div>
-    </div>
   </div>
   <div class="panel" id="teamsPanel">
     <h2>Teams</h2>
@@ -2038,9 +2038,10 @@ function renderBz(){const P=players();BSEL=BSEL.filter(id=>P.some(p=>p.id===id))
   if(MODE==='buzz')$('startHint').textContent=BSEL.length>=2?'':'Kies minstens 2 spelers.';renderSeats()}
 let BLAY=store.get('mt_blay')||'opp',SEATSEL=null;
 const isTop=(i,n,lay)=>n===2?(lay!=='side'&&i===0):(i<2);
-function renderSeats(){const n=BSEL.length;$('seatBox').classList.toggle('hide',n<2);$('laySeg').classList.toggle('hide',n!==2);
+function renderSeats(){const n=BSEL.length;$('seatBox').classList.toggle('hide',store.get('mt_mode')!=='buzz');$('laySeg').classList.toggle('hide',n!==2);
   document.querySelectorAll('#laySeg button').forEach(b=>b.classList.toggle('on',b.dataset.lay===BLAY));
   $('seats').className='seats n'+n+(n===2&&BLAY==='side'?' side':'');
+  if(n<2){$('seats').className='seats n2';$('seats').innerHTML='<p class="small" style="margin:auto;padding:20px;text-align:center;grid-row:1/-1">Voeg minstens 2 spelers toe om de plekken in te delen.</p>';return}
   $('seats').innerHTML=BSEL.map((id,i)=>`<button class="seat${isTop(i,n,BLAY)?' top':''}${SEATSEL===i?' sel':''}" data-seat="${i}" style="--pc:${BCOL[i]}"><i></i><span>${esc(pName(id))}</span></button>`).join('')}
 $('seats').addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(!b)return;const i=+b.dataset.seat;
   if(SEATSEL===null){SEATSEL=i}else{if(SEATSEL!==i){const t=BSEL[SEATSEL];BSEL[SEATSEL]=BSEL[i];BSEL[i]=t;saveB()}SEATSEL=null;renderBz();return}renderSeats()});
@@ -2051,7 +2052,7 @@ let MODE=store.get('mt_mode')||'std';
 let ART=(()=>{try{const a=JSON.parse(store.get('mt_art')||'null');return a&&(a.dz||a.it)?a:null}catch(e){return null}})();
 function renderMode(){
   const bz=MODE==='buzz';$('modeTitle').textContent=MODE_T[MODE]||'Spelmodus';$('setup').querySelector('.pt').textContent=MODE_T[MODE]||'Nieuw spel';
-  $('teamsPanel').classList.toggle('hide',bz);$('buzzPanel').classList.toggle('hide',!bz);$('coinsLab').classList.toggle('hide',bz);
+  $('teamsPanel').classList.toggle('hide',bz);$('buzzPanel').classList.toggle('hide',!bz);$('seatBox').classList.toggle('hide',!bz);$('coinsLab').classList.toggle('hide',bz);
   $('targetLab').textContent=bz?'Punten om te winnen':'Kaarten om te winnen (incl. startkaart)';
   if(bz){if(!$('target').dataset.bz){$('target').dataset.bz=1;$('target').value=10}renderBz()}else renderRoster();
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
@@ -2127,7 +2128,7 @@ function bzStartTimer(){clearInterval(bzTimer);B.tEnd=Date.now()+7000;let last=8
     const left=Math.max(0,Math.ceil((B.tEnd-Date.now())/1000)),el=$('bzT');if(el)el.textContent=left;
     if(left!==last){last=left;if(left>0)tone(left<=3?1050:820,0,.06,'square',.06)}
     if(left===0){clearInterval(bzTimer);const w=document.querySelector('.hgw');if(w){w.classList.add('done');w.querySelector('.hg').classList.add('done')}
-      const p=$('bzTp');if(p)p.textContent='Tijd is om! Was het antwoord op tijd en goed?';tone(320,0,.55,'sawtooth',.15,180);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},100)}
+      const p=$('bzTp');if(p){p.textContent='Tijd is om! Klopte het antwoord?';const c=B.cur;p.insertAdjacentHTML('afterend',`<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span></div>`)}tone(320,0,.55,'sawtooth',.15,180);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},100)}
 function startBuzz(deck){
   const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true});
   const tgt=Math.max(1,+$('target').value||10);
