@@ -184,7 +184,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 /* buzzer */
 .buzz{position:fixed;inset:0;z-index:5;background:var(--bg)}
 .bzgrid{position:absolute;inset:0;display:grid;gap:2px;background:#000}
-.bzgrid.n2{grid-template-rows:1fr 1fr}.bzgrid.n3,.bzgrid.n4{grid-template:1fr 1fr/1fr 1fr}.bzgrid.n3 .q:nth-child(3){grid-column:1/-1}
+.bzgrid.n2{grid-template-rows:1fr 1fr}.bzgrid.n2.side{grid-template-rows:none;grid-template-columns:1fr 1fr}.bzgrid.n3,.bzgrid.n4{grid-template:1fr 1fr/1fr 1fr}.bzgrid.n3 .q:nth-child(3){grid-column:1/-1}
 .q{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:22px 12px calc(22px + env(safe-area-inset-bottom,0px));border:0;border-radius:0;margin:0;min-height:0;color:#fff;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--pc) 45%,transparent),#0b0b0d 75%);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:opacity .25s,filter .25s}
 .q.top{transform:rotate(180deg);padding-bottom:22px}
 .q .pn{font-size:18px;font-weight:600}.q .ps{font-size:clamp(40px,11vw,72px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -202,6 +202,13 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 .bzc .mini-v::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#fff}
 .bzc .goed{background:#3ee08f;border-color:#3ee08f;color:#000}.bzc .fout{background:#ff5468;border-color:#ff5468;color:#000}
 .bzc .tiny{min-height:36px;font-size:13px;padding:6px 12px;color:var(--mute);border-color:transparent}
+.seats{position:relative;margin:0 auto;width:min(100%,260px);aspect-ratio:9/14;border-radius:30px;border:2px solid var(--line2);display:grid;gap:4px;padding:8px;background:#000}
+.seats.n2{grid-template-rows:1fr 1fr}.seats.n2.side{grid-template-rows:none;grid-template-columns:1fr 1fr}.seats.n3,.seats.n4{grid-template:1fr 1fr/1fr 1fr}.seats.n3 .seat:nth-child(3){grid-column:1/-1}
+.seat{border-radius:20px;padding:8px;min-height:0;flex-direction:column;gap:4px;font-size:14px;background:color-mix(in srgb,var(--pc) 22%,#0b0b0d);border:2px solid transparent;color:#fff}
+.seat i{width:14px;height:14px;border-radius:50%;background:var(--pc)}
+.seat.top span{transform:rotate(180deg)}.seat.top{flex-direction:column-reverse}
+.seat.sel{border-color:#fff;box-shadow:0 0 30px #ffffff55}
+.q.dq{opacity:.25;filter:grayscale(1)}.q.dq .bz{background:#2a2a2e;color:#888;box-shadow:none;font-size:12px}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -354,6 +361,12 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     <h2>Spelers</h2>
     <p class="small" style="margin-top:-6px">2 tot 4 spelers. Iedereen krijgt een eigen stuk van het scherm met een buzzer.</p>
     <div class="roster" id="rosBz"></div>
+    <div id="seatBox" class="hide">
+      <h2 style="margin:20px 0 6px;font-size:17px">Zitplaatsen</h2>
+      <p class="small" style="margin:0 0 10px">Leg de telefoon midden op tafel. Tik twee plekken aan om spelers te wisselen, zodat iedereen zijn buzzer aan zijn eigen kant heeft.</p>
+      <div class="seg hide" id="laySeg" style="margin:0 0 10px"><button data-lay="opp">Tegenover elkaar</button><button data-lay="side">Naast elkaar</button></div>
+      <div class="seats" id="seats"></div>
+    </div>
   </div>
   <div class="panel" id="teamsPanel">
     <h2>Teams</h2>
@@ -2012,7 +2025,16 @@ const saveB=()=>store.set('mt_bsel',JSON.stringify(BSEL));
 const BCOL=['#ff6b7f','#3fd9c7','#ffd34d','#a78bfa'];
 function renderBz(){const P=players();BSEL=BSEL.filter(id=>P.some(p=>p.id===id));
   $('rosBz').innerHTML=BSEL.map((id,i)=>`<span class="pchip pl" style="border-color:${BCOL[i]}"><i style="background:${BCOL[i]};border-color:${BCOL[i]}"></i>${esc(pName(id))}<button class="x" data-unb="${esc(id)}" aria-label="Verwijder">${IC.x}</button></span>`).join('')+(BSEL.length<4?`<button class="addp" data-addto="bz">${IC.plus}Speler toevoegen</button>`:'');
-  if(MODE==='buzz')$('startHint').textContent=BSEL.length>=2?'':'Kies minstens 2 spelers.'}
+  if(MODE==='buzz')$('startHint').textContent=BSEL.length>=2?'':'Kies minstens 2 spelers.';renderSeats()}
+let BLAY=store.get('mt_blay')||'opp',SEATSEL=null;
+const isTop=(i,n,lay)=>n===2?(lay!=='side'&&i===0):(i<2);
+function renderSeats(){const n=BSEL.length;$('seatBox').classList.toggle('hide',n<2);$('laySeg').classList.toggle('hide',n!==2);
+  document.querySelectorAll('#laySeg button').forEach(b=>b.classList.toggle('on',b.dataset.lay===BLAY));
+  $('seats').className='seats n'+n+(n===2&&BLAY==='side'?' side':'');
+  $('seats').innerHTML=BSEL.map((id,i)=>`<button class="seat${isTop(i,n,BLAY)?' top':''}${SEATSEL===i?' sel':''}" data-seat="${i}" style="--pc:${BCOL[i]}"><i></i><span>${esc(pName(id))}</span></button>`).join('')}
+$('seats').addEventListener('click',e=>{const b=e.target.closest('[data-seat]');if(!b)return;const i=+b.dataset.seat;
+  if(SEATSEL===null){SEATSEL=i}else{if(SEATSEL!==i){const t=BSEL[SEATSEL];BSEL[SEATSEL]=BSEL[i];BSEL[i]=t;saveB()}SEATSEL=null;renderBz();return}renderSeats()});
+$('laySeg').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(!b)return;BLAY=b.dataset.lay;store.set('mt_blay',BLAY);renderSeats()});
 $('rosBz').addEventListener('click',e=>{const u=e.target.closest('[data-unb]');if(u){BSEL=BSEL.filter(x=>x!==u.dataset.unb);saveB();renderBz()}});
 // ---------- spelmodus: standaard of artiest ----------
 let MODE=store.get('mt_mode')||'std';
@@ -2093,22 +2115,22 @@ let B=null;
 function startBuzz(deck){
   const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true});
   const tgt=Math.max(1,+$('target').value||10);
-  B={ids:BSEL.slice(0,4),scores:BSEL.slice(0,4).map(()=>0),target:tgt,deck,cur:null,state:'ready',locked:[],who:null,n:0,done:false};
+  B={ids:BSEL.slice(0,4),scores:BSEL.slice(0,4).map(()=>0),target:tgt,deck,cur:null,state:'ready',locked:[],dq:[],who:null,n:0,done:false,lay:BLAY};
   stopAll();show('buzz');renderBzGame()}
-function bzQuad(i){const n=B.ids.length,top=(n===2&&i===0)||(n>2&&i<2);
-  const st=B.state,locked=B.locked.includes(i),off=st!=='listen'||locked;
-  const cls=['q',top?'top':'',locked?'locked':'',off?'off':'',B.who===i&&st==='answer'?'hot':'',B.who!==null&&B.who!==i&&st==='answer'?'dim':''].join(' ');
-  return `<button class="${cls}" data-q="${i}" style="--pc:${BCOL[i]}" aria-label="Buzzer ${esc(pName(B.ids[i]))}"><span class="pn">${esc(pName(B.ids[i]))}</span><span class="ps">${B.scores[i]}</span><span class="bz">${locked?'':'BUZZ'}</span></button>`}
+function bzQuad(i){const n=B.ids.length,top=isTop(i,n,B.lay);
+  const st=B.state,dq=B.dq.includes(i),locked=B.locked.includes(i)&&!dq,off=st!=='listen'||locked||dq;
+  const cls=['q',top?'top':'',dq?'dq':'',locked?'locked':'',off?'off':'',B.who===i&&st==='answer'?'hot':'',B.who!==null&&B.who!==i&&st==='answer'?'dim':''].join(' ');
+  return `<button class="${cls}" data-q="${i}" style="--pc:${BCOL[i]}" aria-label="Buzzer ${esc(pName(B.ids[i]))}"><span class="pn">${esc(pName(B.ids[i]))}</span><span class="ps">${B.scores[i]}</span><span class="bz">${dq?'ERUIT':locked?'':'BUZZ'}</span></button>`}
 function renderBzGame(){
-  if(!B)return;const n=B.ids.length;$('bzGrid').className='bzgrid n'+n;$('bzGrid').innerHTML=B.ids.map((_,i)=>bzQuad(i)).join('');
+  if(!B)return;const n=B.ids.length;$('bzGrid').className='bzgrid n'+n+(n===2&&B.lay==='side'?' side':'');$('bzGrid').innerHTML=B.ids.map((_,i)=>bzQuad(i)).join('');
   const c=B.cur,nm=i=>esc(pName(B.ids[i]));let h='';
-  if(B.state==='ready')h=`<h3>${B.n?'Klaar voor het volgende nummer?':'Eerste tot '+B.target+' punten wint'}</h3><p>Druk op je buzzer zodra je titel én artiest weet.</p><button class="pri" id="bzStart">${IC.play}Start nummer</button><button class="tiny" id="bzHome">${IC.home}Menu</button>`;
+  if(B.state==='ready')h=`<h3>${B.n?'Klaar voor het volgende nummer?':'Eerste tot '+B.target+' punten wint'}</h3><p>Weet je titel én artiest? Buzz! Goed is +1, fout is −1. Onder de −3 lig je eruit.</p><button class="pri" id="bzStart">${IC.play}Start nummer</button><button class="tiny" id="bzHome">${IC.home}Menu</button>`;
   else if(B.state==='loading')h=`<div class="mini-v"></div><h3>Nummer laden…</h3>`;
-  else if(B.state==='listen')h=`<div class="mini-v"></div><h3>Druk op je buzzer!</h3><p>${B.locked.length?B.locked.map(nm).join(', ')+' mag niet meer':'Titel én artiest noemen'}</p><div class="r2"><button id="bzRst">${IC.restart}Opnieuw</button><button id="bzNone">Niemand weet het</button></div>`;
+  else if(B.state==='listen')h=`<div class="mini-v"></div><h3>Druk op je buzzer!</h3><p>${B.locked.filter(i=>!B.dq.includes(i)).length?B.locked.filter(i=>!B.dq.includes(i)).map(nm).join(', ')+' mag niet meer bij dit nummer':'Titel én artiest noemen'}</p><div class="r2"><button id="bzRst">${IC.restart}Opnieuw</button><button id="bzNone">Niemand weet het</button></div>`;
   else if(B.state==='answer')h=`<h3 style="color:${BCOL[B.who]}">${nm(B.who)} mag het zeggen</h3><p>Noemt ${nm(B.who)} de titel én de artiest goed?</p><div class="r2"><button class="goed" id="bzOk">${IC.check}Goed</button><button class="fout" id="bzBad">${IC.x}Fout</button></div>`;
   else if(B.state==='reveal')h=`${B.who!==null&&B.last==='ok'?`<h3 style="color:${BCOL[B.who]}">+1 voor ${nm(B.who)}!</h3>`:'<h3>Het antwoord was…</h3>'}<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span><em>${c.y}</em></div><button class="pri" id="bzNext">Volgend nummer</button>`;
-  else if(B.state==='win'){const order=B.ids.map((id,i)=>i).sort((a,b)=>B.scores[b]-B.scores[a]);
-    h=`<h3 style="color:${BCOL[B.who]};font-size:28px">${nm(B.who)} wint!</h3><div style="text-align:left">${order.map((i,k)=>`<div class="rk" style="--tc:${BCOL[i]}"><span class="n">${k+1}</span><span class="nm"><i></i>${nm(i)}</span><span class="v">${B.scores[i]} punten</span></div>`).join('')}</div><div class="r2"><button id="bzHome2">${IC.home}Home</button><button class="pri" id="bzAgain">Nog een keer</button></div>`}
+  else if(B.state==='win'){const order=B.ids.map((id,i)=>i).sort((a,b)=>(B.dq.includes(a)-B.dq.includes(b))||B.scores[b]-B.scores[a]);
+    h=`<h3 style="color:${BCOL[B.who]};font-size:28px">${nm(B.who)} wint!</h3>${B.winner!=null?'<p>De rest is gediskwalificeerd.</p>':''}<div style="text-align:left">${order.map((i,k)=>`<div class="rk" style="--tc:${BCOL[i]}"><span class="n">${k+1}</span><span class="nm"><i></i>${nm(i)}</span><span class="v">${B.dq.includes(i)?'eruit':B.scores[i]+' punten'}</span></div>`).join('')}</div><div class="r2"><button id="bzHome2">${IC.home}Home</button><button class="pri" id="bzAgain">Nog een keer</button></div>`}
   $('bzC').innerHTML=h}
 async function bzPlay(){
   B.state='loading';B.locked=[];B.who=null;B.last=null;renderBzGame();
@@ -2118,10 +2140,10 @@ async function bzPlay(){
     if(url){audio.src=url;audio.currentTime=0;try{await audio.play()}catch(e){}B.n++;B.state='listen';sfx('draw');renderBzGame();return}}
   B.state='ready';renderBzGame();$('bzC').querySelector('p').textContent='Geen previews gevonden. Check je internet en probeer opnieuw.'}
 function bzReveal(res){B.last=res;B.state='reveal';audio.pause();renderBzGame()}
-function bzEnd(){const best=B.scores.indexOf(Math.max(...B.scores));B.who=best;B.state='win';audio.pause();
+function bzEnd(){const alive=B.ids.map((_,i)=>i).filter(i=>!B.dq.includes(i));const best=B.winner!=null?B.winner:alive.reduce((a,i)=>B.scores[i]>B.scores[a]?i:a,alive[0]);B.who=best;B.state='win';audio.pause();
   if(!B.done){B.done=true;const P=players();B.ids.forEach((id,i)=>{const p=P.find(x=>x.id===id);if(!p)return;p.bgames=(p.bgames||0)+1;if(i===best)p.bwins=(p.bwins||0)+1});savePlayers(P)}
   sfx('ok');confetti([BCOL[best],'#ffffff']);renderBzGame()}
-$('bzGrid').addEventListener('pointerdown',e=>{const q=e.target.closest('[data-q]');if(!q||!B||B.state!=='listen')return;const i=+q.dataset.q;if(B.locked.includes(i))return;
+$('bzGrid').addEventListener('pointerdown',e=>{const q=e.target.closest('[data-q]');if(!q||!B||B.state!=='listen')return;const i=+q.dataset.q;if(B.locked.includes(i)||B.dq.includes(i))return;
   e.preventDefault();B.who=i;B.state='answer';audio.pause();tone(180,0,.35,'sawtooth',.16,120);tone(240,0,.35,'square',.08);try{navigator.vibrate&&navigator.vibrate(120)}catch(x){}renderBzGame()});
 $('bzC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;
   switch(b.id){
@@ -2129,8 +2151,12 @@ $('bzC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
     case'bzRst':audio.currentTime=0;audio.play().catch(()=>{});break;
     case'bzNone':bzReveal('none');break;
     case'bzOk':B.scores[B.who]++;sfx('ok');flash('ok');confetti([BCOL[B.who],'#ffffff']);if(B.scores[B.who]>=B.target){bzReveal('ok');setTimeout(()=>{if(B&&B.state==='reveal')bzEnd()},1800)}else bzReveal('ok');break;
-    case'bzBad':sfx('bad');flash('bad');B.locked.push(B.who);B.who=null;
-      if(B.locked.length>=B.ids.length){bzReveal('none');break}B.state='listen';audio.play().catch(()=>{});renderBzGame();break;
+    case'bzBad':{sfx('bad');flash('bad');const w=B.who;B.scores[w]--;B.locked.push(w);B.who=null;
+      if(B.scores[w]<-3&&!B.dq.includes(w)){B.dq.push(w);setTimeout(()=>sfx('bad'),350)}
+      const alive=B.ids.map((_,i)=>i).filter(i=>!B.dq.includes(i));
+      if(alive.length===1){B.winner=alive[0];bzEnd();break}
+      if(alive.every(i=>B.locked.includes(i))){bzReveal('none');break}
+      B.state='listen';audio.play().catch(()=>{});renderBzGame();break}
     case'bzHome':case'bzHome2':audio.pause();B=null;goHome();break;
     case'bzAgain':audio.pause();B=null;$('startBtn').click();break}});
 $('startBtn').onclick=async()=>{
