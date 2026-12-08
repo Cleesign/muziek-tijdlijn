@@ -314,7 +314,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
   <footer class="hfoot">
     <span>Concept, ontwerp &amp; ontwikkeling: Charlton Lee · Cleesign</span>
     <span>Previews via Apple Music &amp; Deezer · Jaartallen via MusicBrainz</span>
-    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 8 dec, 01:30</span>
+    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 8 dec, 01:40</span>
   </footer>
 </section>
 <section class="setup hide" id="settings">
@@ -2057,7 +2057,7 @@ function renderMode(){
   if(bz){if(!$('target').dataset.bz){$('target').dataset.bz=1;$('target').value=10}renderBz()}else renderRoster();
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
   $('artistBox').classList.toggle('hide',MODE!=='artist');$('stdBox').classList.toggle('hide',MODE==='artist');
-  $('modeInfo').textContent=MODE==='buzz'?'Het nummer start. Wie titel én artiest weet, drukt als eerste op zijn buzzer en zegt het antwoord. Goed is 1 punt.':MODE==='artist'?'Je speelt met de bekendste nummers van één artiest. Wie zet de hits in de juiste volgorde?':'Nummers uit de genres die je kiest, van 1960 tot nu.';
+  $('modeInfo').textContent=MODE==='buzz'?'Wie titel én artiest weet, buzzt als eerste en heeft 7 seconden om het te zeggen. Daarna zie je het antwoord. Goed is +1, fout is −1.':MODE==='artist'?'Je speelt met de bekendste nummers van één artiest. Wie zet de hits in de juiste volgorde?':'Nummers uit de genres die je kiest, van 1960 tot nu.';
   $('arSel').innerHTML=ART?`<div class="arsel"><div class="av">${ART.pic?`<img src="${esc(ART.pic)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((ART.name||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(ART.name)}</b><small>${esc(ART.genre||'Artiest')}</small></div><button id="arClr">Wijzig</button></div>`:'';
   if(MODE==='artist')$('poolInfo').textContent=ART?'De nummers worden bij de start opgehaald.':'Zoek en kies eerst een artiest.';else{window.__src=SRC;if(SRC==='spotify')renderSrc();else info()}}
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;store.set('mt_mode',MODE);renderMode()});
@@ -2127,8 +2127,7 @@ function bzStartTimer(){clearInterval(bzTimer);B.tEnd=Date.now()+7000;let last=8
   bzTimer=setInterval(()=>{if(!B||B.state!=='answer'){clearInterval(bzTimer);return}
     const left=Math.max(0,Math.ceil((B.tEnd-Date.now())/1000)),el=$('bzT');if(el)el.textContent=left;
     if(left!==last){last=left;if(left>0)tone(left<=3?1050:820,0,.06,'square',.06)}
-    if(left===0){clearInterval(bzTimer);const w=document.querySelector('.hgw');if(w){w.classList.add('done');w.querySelector('.hg').classList.add('done')}
-      const p=$('bzTp');if(p){p.textContent='Tijd is om! Klopte het antwoord?';const c=B.cur;p.insertAdjacentHTML('afterend',`<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span></div>`)}tone(320,0,.55,'sawtooth',.15,180);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},100)}
+    if(left===0){clearInterval(bzTimer);tone(320,0,.55,'sawtooth',.15,180);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}B.timeUp=true;renderBzGame()}},100)}
 function startBuzz(deck){
   const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true});
   const tgt=Math.max(1,+$('target').value||10);
@@ -2141,11 +2140,11 @@ function bzQuad(i){const n=B.ids.length,top=isTop(i,n,B.lay);
 function renderBzGame(){
   if(!B)return;const n=B.ids.length;$('bzGrid').className='bzgrid n'+n+(n===2&&B.lay==='side'?' side':'');$('bzGrid').innerHTML=B.ids.map((_,i)=>bzQuad(i)).join('');
   const c=B.cur,nm=i=>esc(pName(B.ids[i]));let h='';
-  if(B.state==='ready')h=`<h3>${B.n?'Klaar voor het volgende nummer?':'Eerste tot '+B.target+' punten wint'}</h3><p>Weet je titel én artiest? Buzz! Goed is +1, fout is −1. Onder de −3 lig je eruit.</p><button class="pri" id="bzStart">${IC.play}Start nummer</button><button class="tiny" id="bzHome">${IC.home}Menu</button>`;
+  if(B.state==='ready')h=`<h3>${B.n?'Klaar voor het volgende nummer?':'Eerste tot '+B.target+' punten wint'}</h3><p>Weet je titel én artiest? Buzz! Je hebt 7 seconden. Eén kans per nummer: goed +1, fout −1. Onder de −3 lig je eruit.</p><button class="pri" id="bzStart">${IC.play}Start nummer</button><button class="tiny" id="bzHome">${IC.home}Menu</button>`;
   else if(B.state==='loading')h=`<div class="mini-v"></div><h3>Nummer laden…</h3>`;
-  else if(B.state==='listen')h=`<div class="mini-v"></div><h3>Druk op je buzzer!</h3><p>${B.locked.filter(i=>!B.dq.includes(i)).length?B.locked.filter(i=>!B.dq.includes(i)).map(nm).join(', ')+' mag niet meer bij dit nummer':'Titel én artiest noemen'}</p><div class="r2"><button id="bzRst">${IC.restart}Opnieuw</button><button id="bzNone">Niemand weet het</button></div>`;
-  else if(B.state==='answer')h=`<h3 style="color:${BCOL[B.who]}">${nm(B.who)} mag het zeggen</h3><div class="hgw" style="--pc:${BCOL[B.who]}"><svg class="hg" viewBox="0 0 60 92" aria-hidden="true"><defs><clipPath id="hgT"><path d="M14 9H46C46 29 33 36 30 44C27 36 14 29 14 9Z"/></clipPath><clipPath id="hgB"><path d="M30 47C33 55 46 62 46 82H14C14 62 27 55 30 47Z"/></clipPath></defs><g clip-path="url(#hgT)"><rect class="st" x="10" y="9" width="40" height="36"/></g><g clip-path="url(#hgB)"><rect class="sb" x="10" y="46" width="40" height="37"/></g><line class="stream" x1="30" y1="44" x2="30" y2="81"/><path d="M11 6H49M11 86H49" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M13 7H47C47 30 34 37 31.5 46C34 55 47 62 47 85H13C13 62 26 55 28.5 46C26 37 13 30 13 7Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg><b id="bzT">7</b></div><p id="bzTp">Je hebt 7 seconden om het te zeggen</p><div class="r2"><button class="goed" id="bzOk">${IC.check}Goed</button><button class="fout" id="bzBad">${IC.x}Fout</button></div>`;
-  else if(B.state==='reveal')h=`${B.who!==null&&B.last==='ok'?`<h3 style="color:${BCOL[B.who]}">+1 voor ${nm(B.who)}!</h3>`:'<h3>Het antwoord was…</h3>'}<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span><em>${c.y}</em></div><button class="pri" id="bzNext">Volgend nummer</button>`;
+  else if(B.state==='listen')h=`<div class="mini-v"></div><h3>Druk op je buzzer!</h3><p>Wie het eerst buzzt, mag het zeggen</p><div class="r2"><button id="bzRst">${IC.restart}Opnieuw</button><button id="bzNone">Niemand weet het</button></div>`;
+  else if(B.state==='answer')h=`<h3 style="color:${BCOL[B.who]}">${nm(B.who)} mag het zeggen</h3>`+(!B.timeUp?`<div class="hgw" style="--pc:${BCOL[B.who]}"><svg class="hg" viewBox="0 0 60 92" aria-hidden="true"><defs><clipPath id="hgT"><path d="M14 9H46C46 29 33 36 30 44C27 36 14 29 14 9Z"/></clipPath><clipPath id="hgB"><path d="M30 47C33 55 46 62 46 82H14C14 62 27 55 30 47Z"/></clipPath></defs><g clip-path="url(#hgT)"><rect class="st" x="10" y="9" width="40" height="36"/></g><g clip-path="url(#hgB)"><rect class="sb" x="10" y="46" width="40" height="37"/></g><line class="stream" x1="30" y1="44" x2="30" y2="81"/><path d="M11 6H49M11 86H49" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M13 7H47C47 30 34 37 31.5 46C34 55 47 62 47 85H13C13 62 26 55 28.5 46C26 37 13 30 13 7Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg><b id="bzT">7</b></div><p id="bzTp">Zeg titel en artiest binnen 7 seconden</p>`:`<p>Tijd is om! Dit was het antwoord:</p><div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span></div><p>Had ${nm(B.who)} het goed?</p><div class="r2"><button class="goed" id="bzOk">${IC.check}Goed</button><button class="fout" id="bzBad">${IC.x}Fout</button></div>`);
+  else if(B.state==='reveal')h=`${B.who!==null&&B.last==='ok'?`<h3 style="color:${BCOL[B.who]}">+1 voor ${nm(B.who)}!</h3>`:B.who!==null&&B.last==='bad'?`<h3 style="color:#ff5468">−1 voor ${nm(B.who)}${B.dq.includes(B.who)?' · eruit!':''}</h3>`:'<h3>Het antwoord was…</h3>'}<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span><em>${c.y}</em></div><button class="pri" id="bzNext">Volgend nummer</button>`;
   else if(B.state==='win'){const order=B.ids.map((id,i)=>i).sort((a,b)=>(B.dq.includes(a)-B.dq.includes(b))||B.scores[b]-B.scores[a]);
     h=`<h3 style="color:${BCOL[B.who]};font-size:28px">${nm(B.who)} wint!</h3>${B.winner!=null?'<p>De rest is gediskwalificeerd.</p>':''}<div style="text-align:left">${order.map((i,k)=>`<div class="rk" style="--tc:${BCOL[i]}"><span class="n">${k+1}</span><span class="nm"><i></i>${nm(i)}</span><span class="v">${B.dq.includes(i)?'eruit':B.scores[i]+' punten'}</span></div>`).join('')}</div><div class="r2"><button id="bzHome2">${IC.home}Home</button><button class="pri" id="bzAgain">Nog een keer</button></div>`}
   $('bzC').innerHTML=h}
@@ -2161,19 +2160,18 @@ function bzEnd(){const alive=B.ids.map((_,i)=>i).filter(i=>!B.dq.includes(i));co
   if(!B.done){B.done=true;const P=players();B.ids.forEach((id,i)=>{const p=P.find(x=>x.id===id);if(!p)return;p.bgames=(p.bgames||0)+1;if(i===best)p.bwins=(p.bwins||0)+1});savePlayers(P)}
   sfx('ok');confetti([BCOL[best],'#ffffff']);renderBzGame()}
 $('bzGrid').addEventListener('pointerdown',e=>{const q=e.target.closest('[data-q]');if(!q||!B||B.state!=='listen')return;const i=+q.dataset.q;if(B.locked.includes(i)||B.dq.includes(i))return;
-  e.preventDefault();B.who=i;B.state='answer';audio.pause();setTimeout(bzStartTimer,0);tone(180,0,.35,'sawtooth',.16,120);tone(240,0,.35,'square',.08);try{navigator.vibrate&&navigator.vibrate(120)}catch(x){}renderBzGame()});
+  e.preventDefault();B.who=i;B.timeUp=false;B.state='answer';audio.pause();setTimeout(bzStartTimer,0);tone(180,0,.35,'sawtooth',.16,120);tone(240,0,.35,'square',.08);try{navigator.vibrate&&navigator.vibrate(120)}catch(x){}renderBzGame()});
 $('bzC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;if(['bzOk','bzBad','bzHome','bzHome2'].includes(b.id))clearInterval(bzTimer);
   switch(b.id){
     case'bzStart':case'bzNext':if(B.scores.some(v=>v>=B.target)){bzEnd();break}bzPlay();break;
     case'bzRst':audio.currentTime=0;audio.play().catch(()=>{});break;
     case'bzNone':bzReveal('none');break;
     case'bzOk':B.scores[B.who]++;sfx('ok');flash('ok');confetti([BCOL[B.who],'#ffffff']);if(B.scores[B.who]>=B.target){bzReveal('ok');setTimeout(()=>{if(B&&B.state==='reveal')bzEnd()},1800)}else bzReveal('ok');break;
-    case'bzBad':{sfx('bad');flash('bad');const w=B.who;B.scores[w]--;B.locked.push(w);B.who=null;
+    case'bzBad':{sfx('bad');flash('bad');const w=B.who;B.scores[w]--;
       if(B.scores[w]<-3&&!B.dq.includes(w)){B.dq.push(w);setTimeout(()=>sfx('bad'),350)}
       const alive=B.ids.map((_,i)=>i).filter(i=>!B.dq.includes(i));
       if(alive.length===1){B.winner=alive[0];bzEnd();break}
-      if(alive.every(i=>B.locked.includes(i))){bzReveal('none');break}
-      B.state='listen';audio.play().catch(()=>{});renderBzGame();break}
+      bzReveal('bad');break}
     case'bzHome':case'bzHome2':audio.pause();B=null;goHome();break;
     case'bzAgain':audio.pause();B=null;$('startBtn').click();break}});
 $('startBtn').onclick=async()=>{
