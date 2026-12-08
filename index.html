@@ -200,6 +200,16 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 .bzc .ans{background:#fff;color:#000;border-radius:20px;padding:14px}.bzc .ans b{display:block;font-size:20px;line-height:1.2}.bzc .ans span{display:block;color:#555}.bzc .ans em{display:block;font-style:normal;font-weight:800;font-size:34px;letter-spacing:-.03em}
 .bzc .mini-v{width:54px;height:54px;margin:0 auto;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0b 0 2px,#161618 2px 4px);box-shadow:0 0 0 1px #ffffff22,0 0 30px #ffffff30;position:relative;animation:spin 2.4s linear infinite}
 .bzc .mini-v::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#fff}
+.hgw{display:flex;align-items:center;justify-content:center;gap:14px}
+.hg{width:54px;height:84px;animation:hgflip .45s cubic-bezier(.2,1.4,.4,1)}
+.hg .st,.hg .sb,.hg .stream{fill:var(--pc);stroke:var(--pc)}
+.hg .st{animation:sandT 7s linear forwards}@keyframes sandT{to{transform:translateY(36px)}}
+.hg .sb{transform:translateY(37px);animation:sandB 7s linear forwards}@keyframes sandB{to{transform:translateY(0)}}
+.hg .stream{stroke-width:2.2;stroke-dasharray:3 3;animation:flow .35s linear infinite}@keyframes flow{to{stroke-dashoffset:-6}}
+.hg.done .stream{display:none}.hgw.done{animation:shake .5s}
+@keyframes hgflip{from{transform:rotate(180deg) scale(.6);opacity:0}}
+#bzT{font-size:54px;font-weight:800;letter-spacing:-.04em;min-width:44px;font-variant-numeric:tabular-nums;line-height:1}
+.hgw.done #bzT{color:#ff5468}
 .bzc .goed{background:#3ee08f;border-color:#3ee08f;color:#000}.bzc .fout{background:#ff5468;border-color:#ff5468;color:#000}
 .bzc .tiny{min-height:36px;font-size:13px;padding:6px 12px;color:var(--mute);border-color:transparent}
 .seats{position:relative;margin:0 auto;width:min(100%,260px);aspect-ratio:9/14;border-radius:30px;border:2px solid var(--line2);display:grid;gap:4px;padding:8px;background:#000}
@@ -2111,7 +2121,13 @@ async function buildArtistDeck(art){
 renderMode();
 
 // ---------- BUZZER-spel ----------
-let B=null;
+let B=null,bzTimer=null;
+function bzStartTimer(){clearInterval(bzTimer);B.tEnd=Date.now()+7000;let last=8;
+  bzTimer=setInterval(()=>{if(!B||B.state!=='answer'){clearInterval(bzTimer);return}
+    const left=Math.max(0,Math.ceil((B.tEnd-Date.now())/1000)),el=$('bzT');if(el)el.textContent=left;
+    if(left!==last){last=left;if(left>0)tone(left<=3?1050:820,0,.06,'square',.06)}
+    if(left===0){clearInterval(bzTimer);const w=document.querySelector('.hgw');if(w){w.classList.add('done');w.querySelector('.hg').classList.add('done')}
+      const p=$('bzTp');if(p)p.textContent='Tijd is om! Was het antwoord op tijd en goed?';tone(320,0,.55,'sawtooth',.15,180);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},100)}
 function startBuzz(deck){
   const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true});
   const tgt=Math.max(1,+$('target').value||10);
@@ -2127,7 +2143,7 @@ function renderBzGame(){
   if(B.state==='ready')h=`<h3>${B.n?'Klaar voor het volgende nummer?':'Eerste tot '+B.target+' punten wint'}</h3><p>Weet je titel én artiest? Buzz! Goed is +1, fout is −1. Onder de −3 lig je eruit.</p><button class="pri" id="bzStart">${IC.play}Start nummer</button><button class="tiny" id="bzHome">${IC.home}Menu</button>`;
   else if(B.state==='loading')h=`<div class="mini-v"></div><h3>Nummer laden…</h3>`;
   else if(B.state==='listen')h=`<div class="mini-v"></div><h3>Druk op je buzzer!</h3><p>${B.locked.filter(i=>!B.dq.includes(i)).length?B.locked.filter(i=>!B.dq.includes(i)).map(nm).join(', ')+' mag niet meer bij dit nummer':'Titel én artiest noemen'}</p><div class="r2"><button id="bzRst">${IC.restart}Opnieuw</button><button id="bzNone">Niemand weet het</button></div>`;
-  else if(B.state==='answer')h=`<h3 style="color:${BCOL[B.who]}">${nm(B.who)} mag het zeggen</h3><p>Noemt ${nm(B.who)} de titel én de artiest goed?</p><div class="r2"><button class="goed" id="bzOk">${IC.check}Goed</button><button class="fout" id="bzBad">${IC.x}Fout</button></div>`;
+  else if(B.state==='answer')h=`<h3 style="color:${BCOL[B.who]}">${nm(B.who)} mag het zeggen</h3><div class="hgw" style="--pc:${BCOL[B.who]}"><svg class="hg" viewBox="0 0 60 92" aria-hidden="true"><defs><clipPath id="hgT"><path d="M14 9H46C46 29 33 36 30 44C27 36 14 29 14 9Z"/></clipPath><clipPath id="hgB"><path d="M30 47C33 55 46 62 46 82H14C14 62 27 55 30 47Z"/></clipPath></defs><g clip-path="url(#hgT)"><rect class="st" x="10" y="9" width="40" height="36"/></g><g clip-path="url(#hgB)"><rect class="sb" x="10" y="46" width="40" height="37"/></g><line class="stream" x1="30" y1="44" x2="30" y2="81"/><path d="M11 6H49M11 86H49" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M13 7H47C47 30 34 37 31.5 46C34 55 47 62 47 85H13C13 62 26 55 28.5 46C26 37 13 30 13 7Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg><b id="bzT">7</b></div><p id="bzTp">Je hebt 7 seconden om het te zeggen</p><div class="r2"><button class="goed" id="bzOk">${IC.check}Goed</button><button class="fout" id="bzBad">${IC.x}Fout</button></div>`;
   else if(B.state==='reveal')h=`${B.who!==null&&B.last==='ok'?`<h3 style="color:${BCOL[B.who]}">+1 voor ${nm(B.who)}!</h3>`:'<h3>Het antwoord was…</h3>'}<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span><em>${c.y}</em></div><button class="pri" id="bzNext">Volgend nummer</button>`;
   else if(B.state==='win'){const order=B.ids.map((id,i)=>i).sort((a,b)=>(B.dq.includes(a)-B.dq.includes(b))||B.scores[b]-B.scores[a]);
     h=`<h3 style="color:${BCOL[B.who]};font-size:28px">${nm(B.who)} wint!</h3>${B.winner!=null?'<p>De rest is gediskwalificeerd.</p>':''}<div style="text-align:left">${order.map((i,k)=>`<div class="rk" style="--tc:${BCOL[i]}"><span class="n">${k+1}</span><span class="nm"><i></i>${nm(i)}</span><span class="v">${B.dq.includes(i)?'eruit':B.scores[i]+' punten'}</span></div>`).join('')}</div><div class="r2"><button id="bzHome2">${IC.home}Home</button><button class="pri" id="bzAgain">Nog een keer</button></div>`}
@@ -2144,8 +2160,8 @@ function bzEnd(){const alive=B.ids.map((_,i)=>i).filter(i=>!B.dq.includes(i));co
   if(!B.done){B.done=true;const P=players();B.ids.forEach((id,i)=>{const p=P.find(x=>x.id===id);if(!p)return;p.bgames=(p.bgames||0)+1;if(i===best)p.bwins=(p.bwins||0)+1});savePlayers(P)}
   sfx('ok');confetti([BCOL[best],'#ffffff']);renderBzGame()}
 $('bzGrid').addEventListener('pointerdown',e=>{const q=e.target.closest('[data-q]');if(!q||!B||B.state!=='listen')return;const i=+q.dataset.q;if(B.locked.includes(i)||B.dq.includes(i))return;
-  e.preventDefault();B.who=i;B.state='answer';audio.pause();tone(180,0,.35,'sawtooth',.16,120);tone(240,0,.35,'square',.08);try{navigator.vibrate&&navigator.vibrate(120)}catch(x){}renderBzGame()});
-$('bzC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;
+  e.preventDefault();B.who=i;B.state='answer';audio.pause();setTimeout(bzStartTimer,0);tone(180,0,.35,'sawtooth',.16,120);tone(240,0,.35,'square',.08);try{navigator.vibrate&&navigator.vibrate(120)}catch(x){}renderBzGame()});
+$('bzC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;if(['bzOk','bzBad','bzHome','bzHome2'].includes(b.id))clearInterval(bzTimer);
   switch(b.id){
     case'bzStart':case'bzNext':if(B.scores.some(v=>v>=B.target)){bzEnd();break}bzPlay();break;
     case'bzRst':audio.currentTime=0;audio.play().catch(()=>{});break;
