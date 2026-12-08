@@ -115,7 +115,13 @@ ol{padding-left:20px}li{margin:4px 0}code{overflow-wrap:anywhere;color:var(--ink
 .hdisc{animation:float 6s ease-in-out infinite;margin-bottom:6px}
 @keyframes float{50%{transform:translateY(-8px)}}
 .home .wm{font-size:clamp(56px,16vw,76px)}
-.htag{color:var(--mute);margin:2px 0 30px;font-size:17px}
+.htag{color:var(--mute);margin:2px 0 26px;font-size:17px}
+.modes{display:grid;gap:10px;width:100%}
+.mode{justify-content:flex-start;gap:14px;text-align:left;border-radius:22px;padding:14px 16px;min-height:76px;background:var(--s1);border-color:var(--line2)}
+.mode:first-child{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 50px #ffffff30}.mode:first-child small{color:#555}.mode:first-child i{background:#000;color:#fff}
+.mode i{width:46px;height:46px;border-radius:14px;background:var(--s2);display:grid;place-items:center;flex:none}.mode i svg{width:24px;height:24px}
+.mode span{flex:1;min-width:0}.mode b{display:block;font-size:18px}.mode small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.mode>svg{width:20px;height:20px;opacity:.6}
 .hplay{width:96px;height:96px;border-radius:50%;padding:0;background:#fff;color:#000;border-color:#fff;box-shadow:0 0 0 10px #ffffff12,0 0 70px #ffffff55}
 .hplay svg{width:38px;height:38px;margin-left:5px}
 .hlab{font-weight:600;margin-top:12px}
@@ -175,6 +181,27 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 .arsel .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:#000;font-weight:800;font-size:22px}
 .arsel b{display:block;font-size:19px;line-height:1.2}.arsel small{color:var(--mute)}
 .arsel button{margin-left:auto;flex:none;min-height:40px;padding:6px 14px;font-size:14px}
+/* buzzer */
+.buzz{position:fixed;inset:0;z-index:5;background:var(--bg)}
+.bzgrid{position:absolute;inset:0;display:grid;gap:2px;background:#000}
+.bzgrid.n2{grid-template-rows:1fr 1fr}.bzgrid.n3,.bzgrid.n4{grid-template:1fr 1fr/1fr 1fr}.bzgrid.n3 .q:nth-child(3){grid-column:1/-1}
+.q{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:22px 12px calc(22px + env(safe-area-inset-bottom,0px));border:0;border-radius:0;margin:0;min-height:0;color:#fff;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--pc) 45%,transparent),#0b0b0d 75%);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:opacity .25s,filter .25s}
+.q.top{transform:rotate(180deg);padding-bottom:22px}
+.q .pn{font-size:18px;font-weight:600}.q .ps{font-size:clamp(40px,11vw,72px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.q .bz{width:min(34vw,26vh,150px);aspect-ratio:1;border-radius:50%;background:var(--pc);color:#000;display:grid;place-items:center;font-weight:800;font-size:clamp(16px,4.5vw,22px);letter-spacing:.04em;box-shadow:0 0 0 8px color-mix(in srgb,var(--pc) 25%,transparent),0 0 50px var(--pc);transition:transform .1s}
+.q:active .bz{transform:scale(.94)}
+.q.off .bz{background:#2a2a2e;color:#777;box-shadow:none}.q.locked{opacity:.35}.q.locked .bz::after{content:"✕"}
+.q.dim{opacity:.3;filter:saturate(.3)}
+.q.hot{animation:hot .8s ease-in-out infinite alternate;z-index:1}
+@keyframes hot{to{box-shadow:inset 0 0 0 8px var(--pc),inset 0 0 120px color-mix(in srgb,var(--pc) 50%,transparent)}}
+.bzc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(84vw,340px);background:#0c0c0ef5;border:1px solid var(--line2);border-radius:28px;padding:16px;text-align:center;display:grid;gap:10px;box-shadow:0 0 0 6px #000,0 0 80px #000}
+.bzc h3{margin:0;font-size:20px;line-height:1.2}.bzc p{margin:0;color:var(--mute);font-size:14px}
+.bzc .r2{display:flex;gap:8px}.bzc .r2 button{flex:1}
+.bzc .ans{background:#fff;color:#000;border-radius:20px;padding:14px}.bzc .ans b{display:block;font-size:20px;line-height:1.2}.bzc .ans span{display:block;color:#555}.bzc .ans em{display:block;font-style:normal;font-weight:800;font-size:34px;letter-spacing:-.03em}
+.bzc .mini-v{width:54px;height:54px;margin:0 auto;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0b 0 2px,#161618 2px 4px);box-shadow:0 0 0 1px #ffffff22,0 0 30px #ffffff30;position:relative;animation:spin 2.4s linear infinite}
+.bzc .mini-v::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#fff}
+.bzc .goed{background:#3ee08f;border-color:#3ee08f;color:#000}.bzc .fout{background:#ff5468;border-color:#ff5468;color:#000}
+.bzc .tiny{min-height:36px;font-size:13px;padding:6px 12px;color:var(--mute);border-color:transparent}
 .empty{border:1px dashed var(--line2);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
 
 /* spel */
@@ -256,8 +283,11 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     <div class="hdisc"><svg viewBox="0 0 120 120" role="img" aria-label="Hitstah logo"><use href="#hIcon"/></svg></div>
     <h1 class="wm">h<span class="i">ı<b></b></span>tstah</h1>
     <p class="htag">Raad het jaar. Bouw je tijdlijn.</p>
-    <button class="hplay" id="hPlay" aria-label="Nieuw spel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z" fill="currentColor"/></svg></button>
-    <span class="hlab">Nieuw spel</span>
+    <div class="modes">
+      <button class="mode" data-go="std"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5"/><rect x="16" y="8" width="5" height="8" rx="1.5"/></svg></i><span><b>Tijdlijn</b><small>Teams leggen de hits in de juiste volgorde</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="mode" data-go="artist"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span><b>Artiest</b><small>Tijdlijn met de hits van één artiest</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="mode" data-go="buzz"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>Buzzer</b><small>Wie raadt als eerste titel en artiest?</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
     <button class="hres hide" id="resumeBtn"></button>
     <div class="hrow">
       <div class="hbtn"><button class="hround" id="hLb" aria-label="Leaderboard"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg></button><span>Leaderboard</span></div>
@@ -320,7 +350,12 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 </section>
 <section class="setup hide" id="setup">
   <div class="topnav nav"><button id="setupBack" class="icbtn" aria-label="Terug"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 class="pt">Nieuw spel</h1></div>
-  <div class="panel">
+  <div class="panel hide" id="buzzPanel">
+    <h2>Spelers</h2>
+    <p class="small" style="margin-top:-6px">2 tot 4 spelers. Iedereen krijgt een eigen stuk van het scherm met een buzzer.</p>
+    <div class="roster" id="rosBz"></div>
+  </div>
+  <div class="panel" id="teamsPanel">
     <h2>Teams</h2>
     <section class="tcard" style="--tc:var(--a)">
       <div class="thead"><i></i><input type="text" id="nA" class="tname" value="Team Koraal" maxlength="24" aria-label="Naam team 1"><span class="small" id="cntA"></span></div>
@@ -333,8 +368,8 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     <p class="small" style="margin:10px 0 0">Een team overlegt samen. Wint het team, dan krijgt elke speler een winst in het leaderboard.</p>
   </div>
   <div class="panel">
-    <h2>Spelmodus</h2>
-    <div class="seg" id="modeSeg" style="margin-top:0"><button data-mode="std">Standaard</button><button data-mode="artist">Artiest</button></div>
+    <h2 id="modeTitle">Spelmodus</h2>
+    <div class="seg hide" id="modeSeg" style="margin-top:0"><button data-mode="std">Standaard</button><button data-mode="artist">Artiest</button></div>
     <p class="small" id="modeInfo" style="margin:-4px 0 16px"></p>
     <div id="artistBox" class="hide">
       <label>Kies een artiest</label>
@@ -358,8 +393,8 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     </div></div>
     <div id="srcBuiltinEnd"></div>
     <div class="row" style="margin-top:14px">
-      <label>Kaarten om te winnen (incl. startkaart)<input type="number" id="target" value="10" min="3" max="30"></label>
-      <label>Coins per team bij start<input type="number" id="coins0" value="3" min="0" max="10"></label>
+      <label><span id="targetLab">Kaarten om te winnen (incl. startkaart)</span><input type="number" id="target" value="10" min="3" max="30"></label>
+      <label id="coinsLab">Coins per team bij start<input type="number" id="coins0" value="3" min="0" max="10"></label>
     </div>
     <p class="small" id="poolInfo"></p>
   </div>
@@ -386,6 +421,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 </section>
 <div class="tint" id="tintA"></div><div class="tint" id="tintB"></div>
 <div class="flash" id="flash"></div><div class="confetti" id="confetti"></div>
+<section class="buzz hide" id="buzz"><div class="bzgrid" id="bzGrid"></div><div class="bzc" id="bzC"></div></section>
 <section class="game hide" id="game">
   <div class="gtop"><button id="homeBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></svg>Menu</button><div class="glogo"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#hIcon"/></svg><span>hitstah</span></div></div>
   <div class="score">
@@ -1608,6 +1644,7 @@ function confetti(cols){const c=$('confetti');c.innerHTML='';const n=44;
     e.style.animationDuration=(1.4+Math.random()*1.2)+'s';e.style.animationDelay=(Math.random()*.25)+'s';c.appendChild(e)}
   setTimeout(()=>{c.innerHTML=''},3200)}
 function coinFly(el,txt){try{const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='coinfly';d.textContent=txt;d.style.left=(r.left+r.width/2-16)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}catch(e){}}
+IC.play='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z" fill="currentColor" stroke="none"/></svg>';
 const setPP=pl=>{const b=$('pp');b.innerHTML=pl?IC.pause:IC.play;b.setAttribute('aria-label',pl?'Pauze':'Speel')};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1829,27 +1866,27 @@ const players=()=>{try{return JSON.parse(store.get('mt_players')||'[]')}catch(e)
 const savePlayers=P=>store.set('mt_players',JSON.stringify(P));
 let SEL=(()=>{try{return JSON.parse(store.get('mt_sel')||'{}')}catch(e){return{}}})();
 const saveSel=()=>store.set('mt_sel',JSON.stringify(SEL));
-function show(id){if(id!=='game')document.body.classList.remove('ta','tb');['home','setup','settings','game','lb','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function show(id){if(id!=='game')document.body.classList.remove('ta','tb');['home','setup','settings','game','lb','end','buzz'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 const newPlayer=n=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,games:0,wins:0,losses:0,draws:0,turns:0,ok:0,bad:0,bonus:0,steals:0,stealTry:0,best:0});
 function renderRoster(){const P=players();
   [0,1].forEach(t=>{const L=t?'B':'A',ids=P.filter(p=>SEL[p.id]===t);
     $('ros'+L).innerHTML=ids.map(p=>`<span class="pchip pl">${esc(p.name)}<button class="x" data-un="${esc(p.id)}" aria-label="${esc(p.name)} verwijderen">${IC.x}</button></span>`).join('')+`<button class="addp" data-addto="${t}">${IC.plus}Speler toevoegen</button>`;
     $('cnt'+L).textContent=ids.length+(ids.length===1?' speler':' spelers')});
-  const ok=[0,1].every(t=>P.some(p=>SEL[p.id]===t));$('startHint').textContent=ok?'':'Elk team heeft minstens één speler nodig.'}
+  const ok=[0,1].every(t=>P.some(p=>SEL[p.id]===t));if(store.get('mt_mode')!=='buzz')$('startHint').textContent=ok?'':'Elk team heeft minstens één speler nodig.'}
 let SH=null;
-function openSheet(t){SH=t;$('shT').textContent='Toevoegen aan '+($(t?'nB':'nA').value.trim()||'Team '+(t+1));$('shQ').value='';renderSheet();$('sheet').classList.remove('hide');setTimeout(()=>$('shQ').focus(),50)}
+function openSheet(t){SH=t;$('shT').textContent=t==='bz'?'Speler toevoegen':'Toevoegen aan '+($(t?'nB':'nA').value.trim()||'Team '+(t+1));$('shQ').value='';renderSheet();$('sheet').classList.remove('hide');setTimeout(()=>$('shQ').focus(),50)}
 function closeSheet(){SH=null;$('sheet').classList.add('hide')}
 function renderSheet(){const q=$('shQ').value.trim().toLowerCase(),P=players();
-  const av=P.filter(p=>SEL[p.id]===undefined&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+  const av=P.filter(p=>(SH==='bz'?!BSEL.includes(p.id):SEL[p.id]===undefined)&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
   $('shAdd').disabled=!q||P.some(p=>p.name.toLowerCase()===q);
   $('shList').innerHTML=av.length?av.map(p=>`<button class="shrow" data-pick="${esc(p.id)}"><span>${esc(p.name)}</span><small>${p.wins} ${p.wins===1?'winst':'wins'} · ${p.games} ${p.games===1?'spel':'spellen'}</small></button>`).join('')
     :`<p class="small" style="padding:14px 2px">${P.length?(q?'Geen opgeslagen speler gevonden. Tik op Aanmaken.':'Alle opgeslagen spelers zitten al in een team.'):'Nog geen spelers. Typ een naam en tik op Aanmaken.'}</p>`}
 function sheetCreate(){const n=$('shQ').value.trim().slice(0,20);if(!n||SH===null)return;const P=players();if(P.some(p=>p.name.toLowerCase()===n.toLowerCase()))return;
-  const p=newPlayer(n);P.push(p);savePlayers(P);SEL[p.id]=SH;saveSel();renderRoster();closeSheet()}
+  const p=newPlayer(n);P.push(p);savePlayers(P);if(SH==='bz'){BSEL.push(p.id);saveB();renderBz()}else{SEL[p.id]=SH;saveSel();renderRoster()}closeSheet()}
 $('shQ').addEventListener('input',renderSheet);$('shQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sheetCreate()}});
 $('shAdd').onclick=sheetCreate;$('shX').onclick=closeSheet;
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){closeSheet();return}const b=e.target.closest('[data-pick]');if(b&&SH!==null){SEL[b.dataset.pick]=SH;saveSel();renderRoster();closeSheet()}});
-$('setup').addEventListener('click',e=>{const a=e.target.closest('[data-addto]');if(a){openSheet(+a.dataset.addto);return}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){closeSheet();return}const b=e.target.closest('[data-pick]');if(b&&SH!==null){if(SH==='bz'){if(BSEL.length<4)BSEL.push(b.dataset.pick);saveB();renderBz()}else{SEL[b.dataset.pick]=SH;saveSel();renderRoster()}closeSheet()}});
+$('setup').addEventListener('click',e=>{const a=e.target.closest('[data-addto]');if(a){openSheet(a.dataset.addto==='bz'?'bz':+a.dataset.addto);return}
   const u=e.target.closest('[data-un]');if(u){delete SEL[u.dataset.un];saveSel();renderRoster()}});
 ['nA','nB'].forEach(id=>$(id).addEventListener('input',()=>store.set('mt_'+id,$(id).value)));
 renderRoster();
@@ -1867,7 +1904,7 @@ function renderLB(){
   $('lbList').innerHTML='<div class="lbh"><span>#</span><span>Speler</span><span>W</span><span>V</span><span>Win %</span></div>'+P.map((p,i)=>{
     const open=lbOpen===p.id;
     return `<button class="lbr" data-o="${esc(p.id)}" aria-expanded="${open}"><span class="n">${i+1}</span><span class="nm">${esc(p.name)}</span><span class="c">${p.wins}</span><span class="c">${p.losses}</span><span class="c">${p.games?rate(p)+'%':'–'}</span></button>`+
-    (open?`<div class="lbd"><div>Gespeeld<b>${p.games}</b></div><div>Gewonnen<b>${p.wins}</b></div><div>Verloren<b>${p.losses}</b></div><div>Gelijk<b>${p.draws||0}</b></div><button class="del" data-d="${esc(p.id)}">${delArm===p.id?'Zeker? Tik nogmaals':'Verwijder speler'}</button></div>`:'')}).join('')}
+    (open?`<div class="lbd"><div>Gespeeld<b>${p.games}</b></div><div>Gewonnen<b>${p.wins}</b></div><div>Verloren<b>${p.losses}</b></div><div>Gelijk<b>${p.draws||0}</b></div><div>Buzzer gewonnen<b>${p.bwins||0} van ${p.bgames||0}</b></div><button class="del" data-d="${esc(p.id)}">${delArm===p.id?'Zeker? Tik nogmaals':'Verwijder speler'}</button></div>`:'')}).join('')}
 $('lbSort').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){lbSort=b.dataset.k;renderLB()}});
 $('lbList').addEventListener('click',e=>{const d=e.target.closest('[data-d]');
   if(d){const id=d.dataset.d;if(delArm!==id){delArm=id;renderLB();return}savePlayers(players().filter(p=>p.id!==id));delete SEL[id];saveSel();delArm=null;lbOpen=null;renderLB();renderRoster();return}
@@ -1882,7 +1919,7 @@ function commitStats(w){
   savePlayers(P)}
 $('homeBtn').onclick=()=>{stopAll();goHome()};
 function goHome(){show('home');refreshResume()}
-$('hPlay').onclick=()=>{show('setup');renderRoster();renderSrc&&renderSrc()};
+
 $('hLb').onclick=()=>openLB();$('hSet').onclick=()=>{show('settings');try{spUI()}catch(e){}};
 $('setupBack').onclick=goHome;$('setBack').onclick=goHome;
 try{$('cYear').textContent=new Date().getFullYear()}catch(e){}
@@ -1965,13 +2002,29 @@ async function fillDeck(game,cfg,seen){
     game.deck.unshift(...more);store.set('mt_game',JSON.stringify(game))}}
 renderSrc();
 
+
+// ---------- spelkeuze vanaf het startscherm ----------
+const MODE_T={std:'Tijdlijn',artist:'Artiest',buzz:'Buzzer'};
+$('home').addEventListener('click',e=>{const m=e.target.closest('[data-go]');if(!m)return;MODE=m.dataset.go;store.set('mt_mode',MODE);show('setup');renderRoster();renderMode()});
+// ---------- buzzer: spelers kiezen ----------
+let BSEL=(()=>{try{return JSON.parse(store.get('mt_bsel')||'[]')}catch(e){return[]}})();
+const saveB=()=>store.set('mt_bsel',JSON.stringify(BSEL));
+const BCOL=['#ff6b7f','#3fd9c7','#ffd34d','#a78bfa'];
+function renderBz(){const P=players();BSEL=BSEL.filter(id=>P.some(p=>p.id===id));
+  $('rosBz').innerHTML=BSEL.map((id,i)=>`<span class="pchip pl" style="border-color:${BCOL[i]}"><i style="background:${BCOL[i]};border-color:${BCOL[i]}"></i>${esc(pName(id))}<button class="x" data-unb="${esc(id)}" aria-label="Verwijder">${IC.x}</button></span>`).join('')+(BSEL.length<4?`<button class="addp" data-addto="bz">${IC.plus}Speler toevoegen</button>`:'');
+  if(MODE==='buzz')$('startHint').textContent=BSEL.length>=2?'':'Kies minstens 2 spelers.'}
+$('rosBz').addEventListener('click',e=>{const u=e.target.closest('[data-unb]');if(u){BSEL=BSEL.filter(x=>x!==u.dataset.unb);saveB();renderBz()}});
 // ---------- spelmodus: standaard of artiest ----------
 let MODE=store.get('mt_mode')||'std';
 let ART=(()=>{try{const a=JSON.parse(store.get('mt_art')||'null');return a&&(a.dz||a.it)?a:null}catch(e){return null}})();
 function renderMode(){
+  const bz=MODE==='buzz';$('modeTitle').textContent=MODE_T[MODE]||'Spelmodus';$('setup').querySelector('.pt').textContent=MODE_T[MODE]||'Nieuw spel';
+  $('teamsPanel').classList.toggle('hide',bz);$('buzzPanel').classList.toggle('hide',!bz);$('coinsLab').classList.toggle('hide',bz);
+  $('targetLab').textContent=bz?'Punten om te winnen':'Kaarten om te winnen (incl. startkaart)';
+  if(bz){if(!$('target').dataset.bz){$('target').dataset.bz=1;$('target').value=10}renderBz()}else renderRoster();
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
   $('artistBox').classList.toggle('hide',MODE!=='artist');$('stdBox').classList.toggle('hide',MODE==='artist');
-  $('modeInfo').textContent=MODE==='artist'?'Je speelt met de bekendste nummers van één artiest. Wie zet de hits in de juiste volgorde?':'Nummers uit de genres die je kiest, van 1960 tot nu.';
+  $('modeInfo').textContent=MODE==='buzz'?'Het nummer start. Wie titel én artiest weet, drukt als eerste op zijn buzzer en zegt het antwoord. Goed is 1 punt.':MODE==='artist'?'Je speelt met de bekendste nummers van één artiest. Wie zet de hits in de juiste volgorde?':'Nummers uit de genres die je kiest, van 1960 tot nu.';
   $('arSel').innerHTML=ART?`<div class="arsel"><div class="av">${ART.pic?`<img src="${esc(ART.pic)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((ART.name||'?').trim().charAt(0).toUpperCase())}</div><div><b>${esc(ART.name)}</b><small>${esc(ART.genre||'Artiest')}</small></div><button id="arClr">Wijzig</button></div>`:'';
   if(MODE==='artist')$('poolInfo').textContent=ART?'De nummers worden bij de start opgehaald.':'Zoek en kies eerst een artiest.';else{window.__src=SRC;if(SRC==='spotify')renderSrc();else info()}}
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;store.set('mt_mode',MODE);renderMode()});
@@ -2034,7 +2087,55 @@ async function buildArtistDeck(art){
   if(deck.length<8&&art.it){try{deck=await itunesArtistDeck(art)}catch(e){}}
   return deck.slice(0,70)}
 renderMode();
+
+// ---------- BUZZER-spel ----------
+let B=null;
+function startBuzz(deck){
+  const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true});
+  const tgt=Math.max(1,+$('target').value||10);
+  B={ids:BSEL.slice(0,4),scores:BSEL.slice(0,4).map(()=>0),target:tgt,deck,cur:null,state:'ready',locked:[],who:null,n:0,done:false};
+  stopAll();show('buzz');renderBzGame()}
+function bzQuad(i){const n=B.ids.length,top=(n===2&&i===0)||(n>2&&i<2);
+  const st=B.state,locked=B.locked.includes(i),off=st!=='listen'||locked;
+  const cls=['q',top?'top':'',locked?'locked':'',off?'off':'',B.who===i&&st==='answer'?'hot':'',B.who!==null&&B.who!==i&&st==='answer'?'dim':''].join(' ');
+  return `<button class="${cls}" data-q="${i}" style="--pc:${BCOL[i]}" aria-label="Buzzer ${esc(pName(B.ids[i]))}"><span class="pn">${esc(pName(B.ids[i]))}</span><span class="ps">${B.scores[i]}</span><span class="bz">${locked?'':'BUZZ'}</span></button>`}
+function renderBzGame(){
+  if(!B)return;const n=B.ids.length;$('bzGrid').className='bzgrid n'+n;$('bzGrid').innerHTML=B.ids.map((_,i)=>bzQuad(i)).join('');
+  const c=B.cur,nm=i=>esc(pName(B.ids[i]));let h='';
+  if(B.state==='ready')h=`<h3>${B.n?'Klaar voor het volgende nummer?':'Eerste tot '+B.target+' punten wint'}</h3><p>Druk op je buzzer zodra je titel én artiest weet.</p><button class="pri" id="bzStart">${IC.play}Start nummer</button><button class="tiny" id="bzHome">${IC.home}Menu</button>`;
+  else if(B.state==='loading')h=`<div class="mini-v"></div><h3>Nummer laden…</h3>`;
+  else if(B.state==='listen')h=`<div class="mini-v"></div><h3>Druk op je buzzer!</h3><p>${B.locked.length?B.locked.map(nm).join(', ')+' mag niet meer':'Titel én artiest noemen'}</p><div class="r2"><button id="bzRst">${IC.restart}Opnieuw</button><button id="bzNone">Niemand weet het</button></div>`;
+  else if(B.state==='answer')h=`<h3 style="color:${BCOL[B.who]}">${nm(B.who)} mag het zeggen</h3><p>Noemt ${nm(B.who)} de titel én de artiest goed?</p><div class="r2"><button class="goed" id="bzOk">${IC.check}Goed</button><button class="fout" id="bzBad">${IC.x}Fout</button></div>`;
+  else if(B.state==='reveal')h=`${B.who!==null&&B.last==='ok'?`<h3 style="color:${BCOL[B.who]}">+1 voor ${nm(B.who)}!</h3>`:'<h3>Het antwoord was…</h3>'}<div class="ans"><b>${esc(c.t)}</b><span>${esc(c.a)}</span><em>${c.y}</em></div><button class="pri" id="bzNext">Volgend nummer</button>`;
+  else if(B.state==='win'){const order=B.ids.map((id,i)=>i).sort((a,b)=>B.scores[b]-B.scores[a]);
+    h=`<h3 style="color:${BCOL[B.who]};font-size:28px">${nm(B.who)} wint!</h3><div style="text-align:left">${order.map((i,k)=>`<div class="rk" style="--tc:${BCOL[i]}"><span class="n">${k+1}</span><span class="nm"><i></i>${nm(i)}</span><span class="v">${B.scores[i]} punten</span></div>`).join('')}</div><div class="r2"><button id="bzHome2">${IC.home}Home</button><button class="pri" id="bzAgain">Nog een keer</button></div>`}
+  $('bzC').innerHTML=h}
+async function bzPlay(){
+  B.state='loading';B.locked=[];B.who=null;B.last=null;renderBzGame();
+  for(let tries=0;tries<5;tries++){
+    B.cur=B.deck.pop();if(!B.cur){bzEnd();return}
+    const url=await findPreview(B.cur);if(!B||B.state!=='loading')return;
+    if(url){audio.src=url;audio.currentTime=0;try{await audio.play()}catch(e){}B.n++;B.state='listen';sfx('draw');renderBzGame();return}}
+  B.state='ready';renderBzGame();$('bzC').querySelector('p').textContent='Geen previews gevonden. Check je internet en probeer opnieuw.'}
+function bzReveal(res){B.last=res;B.state='reveal';audio.pause();renderBzGame()}
+function bzEnd(){const best=B.scores.indexOf(Math.max(...B.scores));B.who=best;B.state='win';audio.pause();
+  if(!B.done){B.done=true;const P=players();B.ids.forEach((id,i)=>{const p=P.find(x=>x.id===id);if(!p)return;p.bgames=(p.bgames||0)+1;if(i===best)p.bwins=(p.bwins||0)+1});savePlayers(P)}
+  sfx('ok');confetti([BCOL[best],'#ffffff']);renderBzGame()}
+$('bzGrid').addEventListener('pointerdown',e=>{const q=e.target.closest('[data-q]');if(!q||!B||B.state!=='listen')return;const i=+q.dataset.q;if(B.locked.includes(i))return;
+  e.preventDefault();B.who=i;B.state='answer';audio.pause();tone(180,0,.35,'sawtooth',.16,120);tone(240,0,.35,'square',.08);try{navigator.vibrate&&navigator.vibrate(120)}catch(x){}renderBzGame()});
+$('bzC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B)return;
+  switch(b.id){
+    case'bzStart':case'bzNext':if(B.scores.some(v=>v>=B.target)){bzEnd();break}bzPlay();break;
+    case'bzRst':audio.currentTime=0;audio.play().catch(()=>{});break;
+    case'bzNone':bzReveal('none');break;
+    case'bzOk':B.scores[B.who]++;sfx('ok');flash('ok');confetti([BCOL[B.who],'#ffffff']);if(B.scores[B.who]>=B.target){bzReveal('ok');setTimeout(()=>{if(B&&B.state==='reveal')bzEnd()},1800)}else bzReveal('ok');break;
+    case'bzBad':sfx('bad');flash('bad');B.locked.push(B.who);B.who=null;
+      if(B.locked.length>=B.ids.length){bzReveal('none');break}B.state='listen';audio.play().catch(()=>{});renderBzGame();break;
+    case'bzHome':case'bzHome2':audio.pause();B=null;goHome();break;
+    case'bzAgain':audio.pause();B=null;$('startBtn').click();break}});
 $('startBtn').onclick=async()=>{
+  if(MODE==='buzz'){if(BSEL.length<2){renderBz();$('startHint').scrollIntoView({block:'center',behavior:'smooth'});return}
+    const deck=shuffle(pool().map(x=>({...x})));if(deck.length<6){$('poolInfo').textContent='Kies meer genres.';return}startBuzz(deck);return}
   if(![0,1].every(t=>players().some(p=>SEL[p.id]===t))){renderRoster();$('startHint').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(MODE==='artist'){
     if(!ART){$('poolInfo').textContent='Zoek en kies eerst een artiest.';$('arQ').focus();return}
