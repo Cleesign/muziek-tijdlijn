@@ -194,10 +194,13 @@ body.ta #tintA,body.tb #tintB{opacity:1}
 .q.dim{opacity:.3;filter:saturate(.3)}
 .q.hot{animation:hot .8s ease-in-out infinite alternate;z-index:1}
 @keyframes hot{to{box-shadow:inset 0 0 0 8px var(--pc),inset 0 0 120px color-mix(in srgb,var(--pc) 50%,transparent)}}
-.q .pass{min-height:40px;padding:6px 16px;font-size:14px;font-weight:600;border-radius:999px;background:#0008;border:1px solid #ffffff40;color:#fff;margin-top:6px;pointer-events:auto}
-.q .pass svg{width:16px;height:16px}
-.q .pass.on{background:#fff;color:#000;border-color:#fff}
-.q .pass.ghost{visibility:hidden;display:block;height:40px}
+.q .brow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.q .brow .bz{width:min(46%,24vh,150px)}
+.q .pass{width:min(46%,24vh,150px);aspect-ratio:1;min-height:0;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#1c1c20;border:2px solid #ffffff55;color:#fff;font-size:clamp(13px,3.6vw,17px);font-weight:700;line-height:1.15;text-align:center;pointer-events:auto;transition:transform .1s,background .2s}
+.q .pass:active{transform:scale(.94)}
+.q .pass svg{width:22px;height:22px}
+.q .pass.on{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 30px #ffffff66}
+.q .pass.ghost{visibility:hidden;display:block}
 .q.passed .bz{opacity:.45;box-shadow:none}
 .bzc .cnt{display:flex;justify-content:center;gap:6px}.bzc .cnt i{width:12px;height:12px;border-radius:50%;background:#ffffff26}.bzc .cnt i.on{background:var(--pc)}
 .bzc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(84vw,340px);background:#0c0c0ef5;border:1px solid var(--line2);border-radius:28px;padding:16px;text-align:center;display:grid;gap:10px;box-shadow:0 0 0 6px #000,0 0 80px #000}
@@ -320,7 +323,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
   <footer class="hfoot">
     <span>Concept, ontwerp &amp; ontwikkeling: Charlton Lee · Cleesign</span>
     <span>Previews via Apple Music &amp; Deezer · Jaartallen via MusicBrainz</span>
-    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 18 dec, 19:30</span>
+    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 18 dec, 19:40</span>
   </footer>
 </section>
 <section class="setup hide" id="settings">
@@ -2156,7 +2159,7 @@ function bzQuad(i){const n=B.ids.length,top=isTop(i,n,B.lay);
   const st=B.state,dq=B.dq.includes(i),locked=B.locked.includes(i)&&!dq,off=st!=='listen'||locked||dq;
   const cls=['q',top?'top':'',dq?'dq':'',locked?'locked':'',off?'off':'',B.who===i&&st==='answer'?'hot':'',B.who!==null&&B.who!==i&&st==='answer'?'dim':''].join(' ');
   const passed=(B.pass||[]).includes(i),canPass=st==='listen'&&!dq;
-  return `<div class="${cls}${passed?' passed':''}" data-q="${i}" style="--pc:${BCOL[i]}" role="button" aria-label="Buzzer ${esc(pName(B.ids[i]))}"><span class="pn">${esc(pName(B.ids[i]))}</span><span class="ps">${B.scores[i]}</span><span class="bz">${dq?'ERUIT':locked?'':'BUZZ'}</span>${canPass?`<button class="pass${passed?' on':''}" data-pass="${i}">${passed?IC.check+'Weet ik niet':'Weet ik niet'}</button>`:'<span class="pass ghost"></span>'}</div>`}
+  return `<div class="${cls}${passed?' passed':''}" data-q="${i}" style="--pc:${BCOL[i]}" role="button" aria-label="Buzzer ${esc(pName(B.ids[i]))}"><span class="pn">${esc(pName(B.ids[i]))}</span><span class="ps">${B.scores[i]}</span><div class="brow"><span class="bz">${dq?'ERUIT':locked?'':'BUZZ'}</span>${canPass?`<button class="pass${passed?' on':''}" data-pass="${i}" aria-pressed="${passed}">${passed?IC.check:''}<span>Weet ik<br>niet</span></button>`:dq?'':'<span class="pass ghost"></span>'}</div></div>`}
 function renderBzGame(){
   if(!B)return;const n=B.ids.length;$('bzGrid').className='bzgrid n'+n+(n===2&&B.lay==='side'?' side':'');$('bzGrid').innerHTML=B.ids.map((_,i)=>bzQuad(i)).join('');
   const c=B.cur,nm=i=>esc(pName(B.ids[i]));let h='';
