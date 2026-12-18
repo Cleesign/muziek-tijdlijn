@@ -320,7 +320,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
   <footer class="hfoot">
     <span>Concept, ontwerp &amp; ontwikkeling: Charlton Lee · Cleesign</span>
     <span>Previews via Apple Music &amp; Deezer · Jaartallen via MusicBrainz</span>
-    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 18 dec, 19:15</span>
+    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 18 dec, 19:30</span>
   </footer>
 </section>
 <section class="setup hide" id="settings">
@@ -400,6 +400,12 @@ body.ta #tintA,body.tb #tintB{opacity:1}
     <h2 id="modeTitle">Spelmodus</h2>
     <div class="seg hide" id="modeSeg" style="margin-top:0"><button data-mode="std">Standaard</button><button data-mode="artist">Artiest</button></div>
     <p class="small" id="modeInfo" style="margin:-4px 0 16px"></p>
+    <label style="margin-bottom:6px">Jaartallen</label>
+    <div class="chips" id="yrPre"><button class="pchip" data-yr="1950-2026">Alles</button><button class="pchip" data-yr="1960-1989">60s–80s</button><button class="pchip" data-yr="1990-1999">90s</button><button class="pchip" data-yr="2000-2009">00s</button><button class="pchip" data-yr="2010-2026">10s–nu</button></div>
+    <div class="row" style="margin:10px 0 18px">
+      <label>Vanaf<input type="number" id="yrA" inputmode="numeric" min="1950" max="2026" value="1950"></label>
+      <label>Tot en met<input type="number" id="yrB" inputmode="numeric" min="1950" max="2026" value="2026"></label>
+    </div>
     <div id="artistBox" class="hide">
       <label>Kies een artiest</label>
       <div class="addrow"><input type="text" id="arQ" placeholder="Bijv. Queen, BLACKPINK, Marco Borsato" autocomplete="off"><button id="arGo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Zoek</button></div>
@@ -1683,7 +1689,8 @@ if(!CUST){CUST=(store.get('mt_custom')||'').split('\n').map(l=>l.split(';').map(
 const saveCust=()=>store.set('mt_customs',JSON.stringify(CUST));
 function parseCustom(){return CUST.map(c=>({...c,g:'x'}))}
 function genres(){return[...document.querySelectorAll('#genres input:checked')].map(i=>i.value)}
-function pool(){const g=genres();return BASE.concat(parseCustom()).filter(s=>s.g.split('').some(c=>g.includes(c)))}
+function yrRange(){let a=parseInt($('yrA').value)||1950,b=parseInt($('yrB').value)||2026;if(a>b)[a,b]=[b,a];return[a,b]}
+function pool(){const g=genres(),[a,b]=yrRange();return BASE.concat(parseCustom()).filter(s=>s.g.split('').some(c=>g.includes(c))&&s.y>=a&&s.y<=b)}
 function info(){if(window.__src==='spotify'||store.get('mt_mode')==='artist')return;$('poolInfo').textContent=pool().length+' nummers in de stapel.'}
 ['nA','nB'].forEach(id=>{const v=store.get('mt_'+id);if(v)$(id).value=v});
 $('setup').addEventListener('input',info);info();
@@ -2056,7 +2063,13 @@ $('rosBz').addEventListener('click',e=>{const u=e.target.closest('[data-unb]');i
 // ---------- spelmodus: standaard of artiest ----------
 let MODE=store.get('mt_mode')||'std';
 let ART=(()=>{try{const a=JSON.parse(store.get('mt_art')||'null');return a&&(a.dz||a.it)?a:null}catch(e){return null}})();
+function loadYr(){const v=(store.get('mt_yr_'+MODE)||'1950-2026').split('-');$('yrA').value=v[0];$('yrB').value=v[1];markYr()}
+function markYr(){const k=$('yrA').value+'-'+$('yrB').value;document.querySelectorAll('#yrPre [data-yr]').forEach(b=>b.classList.toggle('on',b.dataset.yr===k))}
+function saveYr(){const[a,b]=yrRange();store.set('mt_yr_'+MODE,a+'-'+b);markYr();if(MODE!=='artist')info()}
+$('yrPre').addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(!b)return;const[a,c]=b.dataset.yr.split('-');$('yrA').value=a;$('yrB').value=c;saveYr()});
+['yrA','yrB'].forEach(id=>$(id).addEventListener('change',saveYr));
 function renderMode(){
+  loadYr();
   const bz=MODE==='buzz';$('modeTitle').textContent=MODE_T[MODE]||'Spelmodus';$('setup').querySelector('.pt').textContent=MODE_T[MODE]||'Nieuw spel';
   $('teamsPanel').classList.toggle('hide',bz);$('buzzPanel').classList.toggle('hide',!bz);$('seatBox').classList.toggle('hide',!bz);$('coinsLab').classList.toggle('hide',bz);
   $('targetLab').textContent=bz?'Punten om te winnen':'Kaarten om te winnen (incl. startkaart)';
@@ -2197,6 +2210,8 @@ $('startBtn').onclick=async()=>{
     if(!ART){$('poolInfo').textContent='Zoek en kies eerst een artiest.';$('arQ').focus();return}
     const btn=$('startBtn');btn.disabled=true;btn.textContent='Hits van '+ART.name+' ophalen… (kan 10 sec duren)';
     let deck=[];try{deck=await buildArtistDeck(ART)}catch(e){}
+    const all=deck.length,[ya,yb]=yrRange();deck=deck.filter(c=>c.y>=ya&&c.y<=yb);
+    if(all>=8&&deck.length<8){btn.disabled=false;btn.textContent='Start het spel';$('poolInfo').textContent='Maar '+deck.length+' nummers van '+ART.name+' tussen '+ya+' en '+yb+'. Kies een ruimer jaarbereik.';return}
     btn.disabled=false;btn.textContent='Start het spel';
     if(deck.length<8){$('poolInfo').textContent=deck.length?'Te weinig nummers van '+ART.name+' gevonden. Kies een andere artiest.':'Kon de nummers niet ophalen. Check je internet.';return}
     if(new Set(deck.map(c=>c.y)).size<4){$('poolInfo').textContent='De nummers van '+ART.name+' komen bijna allemaal uit hetzelfde jaar. Kies een artiest met een langere carrière.';return}
