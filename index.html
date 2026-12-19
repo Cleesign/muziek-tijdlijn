@@ -323,7 +323,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
   <footer class="hfoot">
     <span>Concept, ontwerp &amp; ontwikkeling: Charlton Lee · Cleesign</span>
     <span>Previews via Apple Music &amp; Deezer · Jaartallen via MusicBrainz</span>
-    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 18 dec, 19:40</span>
+    <span>© <span id="cYear">2026</span> Hitstah. Alle rechten voorbehouden. · versie 19 dec, 10:50</span>
   </footer>
 </section>
 <section class="setup hide" id="settings">
@@ -362,7 +362,7 @@ body.ta #tintA,body.tb #tintB{opacity:1}
       <p class="small" id="spNeed" style="margin-top:0">Koppel eerst Spotify hieronder. Daarna haalt het spel tijdens het spelen steeds nieuwe nummers op.</p>
       <label>Genres</label>
       <div class="chips" id="spGenres" style="margin-top:8px"></div>
-      <div class="row" style="margin-top:14px">
+      <div class="row hide" style="margin-top:14px">
         <label>Genres vanaf jaar<input type="number" id="y1" min="1950" max="2026" value="1980" inputmode="numeric"></label>
         <label>Tot en met jaar<input type="number" id="y2" min="1950" max="2026" value="2026" inputmode="numeric"></label>
       </div>
@@ -2017,7 +2017,8 @@ async function playlistCards(id){
     if(!d.next)break;off+=50}
   return out}
 const rnd=a=>a[Math.random()*a.length|0];
-function yRange(){let a=+$('y1').value||1960,b=+$('y2').value||2026;if(a>b)[a,b]=[b,a];return[Math.max(1950,a),Math.min(2026,b)]}
+const inR=c=>{const[a,b]=yrRange();return c&&c.y>=a&&c.y<=b};
+function yRange(){return yrRange()}
 async function genreBatch(n,seen,cfg){
   const out=[];let tries=0;
   while(out.length<n&&tries<n*4){tries++;
@@ -2029,15 +2030,15 @@ async function genreBatch(n,seen,cfg){
   return out}
 async function buildSpDeck(){
   const[y1,y2]=yRange(),cfg={genres:SPSEL.filter(g=>SPG[g]),y1,y2,pls:PLS.slice()},seen=new Set();let deck=[];
-  for(const p of cfg.pls){try{for(const c of await playlistCards(p.id)){const k=nk(c);if(seen.has(k))continue;seen.add(k);deck.push(c)}}catch(e){}}
-  if(document.querySelector('#genres input[value="x"]').checked)for(const c of parseCustom()){const k=nk(c);if(!seen.has(k)){seen.add(k);deck.push(c)}}
+  for(const p of cfg.pls){try{for(const c of await playlistCards(p.id)){if(!inR(c))continue;const k=nk(c);if(seen.has(k))continue;seen.add(k);deck.push(c)}}catch(e){}}
+  if(document.querySelector('#genres input[value="x"]').checked)for(const c of parseCustom()){if(!inR(c))continue;const k=nk(c);if(!seen.has(k)){seen.add(k);deck.push(c)}}
   if(cfg.genres.length)deck=deck.concat(await genreBatch(Math.max(0,24-deck.length),seen,cfg));
   return{deck:shuffle(deck),cfg,seen}}
 async function fillDeck(game,cfg,seen){
   if(!cfg.genres.length)return;
   while(G===game&&!game.saved&&game.deck.length<90){
     await new Promise(z=>setTimeout(z,2500));if(G!==game)return;
-    const more=await genreBatch(4,seen,cfg);if(G!==game)return;if(!more.length)break;
+    const more=(await genreBatch(4,seen,cfg)).filter(c=>c.y>=cfg.y1&&c.y<=cfg.y2);if(G!==game)return;if(!more.length)break;
     game.deck.unshift(...more);store.set('mt_game',JSON.stringify(game))}}
 renderSrc();
 
@@ -2070,7 +2071,7 @@ function loadYr(){const v=(store.get('mt_yr_'+MODE)||'1950-2026').split('-');$('
 function markYr(){const k=$('yrA').value+'-'+$('yrB').value;document.querySelectorAll('#yrPre [data-yr]').forEach(b=>b.classList.toggle('on',b.dataset.yr===k))}
 function saveYr(){const[a,b]=yrRange();store.set('mt_yr_'+MODE,a+'-'+b);markYr();if(MODE!=='artist')info()}
 $('yrPre').addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(!b)return;const[a,c]=b.dataset.yr.split('-');$('yrA').value=a;$('yrB').value=c;saveYr()});
-['yrA','yrB'].forEach(id=>$(id).addEventListener('change',saveYr));
+['yrA','yrB'].forEach(id=>{$(id).addEventListener('change',saveYr);$(id).addEventListener('input',()=>{if(/^\d{4}$/.test($(id).value))saveYr()})});
 function renderMode(){
   loadYr();
   const bz=MODE==='buzz';$('modeTitle').textContent=MODE_T[MODE]||'Spelmodus';$('setup').querySelector('.pt').textContent=MODE_T[MODE]||'Nieuw spel';
@@ -2151,6 +2152,7 @@ function bzStartTimer(){clearInterval(bzTimer);B.tEnd=Date.now()+7000;let last=8
     if(left!==last){last=left;if(left>0)tone(left<=3?1050:820,0,.06,'square',.06)}
     if(left===0){clearInterval(bzTimer);tone(320,0,.55,'sawtooth',.15,180);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}B.timeUp=true;renderBzGame()}},100)}
 function startBuzz(deck){
+  deck=deck.filter(inR);
   const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true});
   const tgt=Math.max(1,+$('target').value||10);
   B={ids:BSEL.slice(0,4),scores:BSEL.slice(0,4).map(()=>0),target:tgt,deck,cur:null,state:'ready',locked:[],dq:[],who:null,n:0,done:false,lay:BLAY};
@@ -2230,9 +2232,11 @@ $('startBtn').onclick=async()=>{
   startGame(shuffle(pool().map(s=>({...s}))));
 };
 function startGame(deck){
+  deck=deck.filter(inR);
   {const seen=new Set();deck=deck.filter(c=>{const k=norm(c.t)+'|'+norm(c.a);if(seen.has(k))return false;seen.add(k);return true})}
   store.set('mt_nA',$('nA').value);store.set('mt_nB',$('nB').value);
-  if(deck.length<6){$('poolInfo').textContent='Kies meer genres: minstens 6 nummers nodig.';return}
+  if(deck.length<6){$('poolInfo').textContent='Te weinig nummers binnen deze jaren en genres: minstens 6 nodig. Kies een ruimer jaarbereik of meer genres.';return}
+  const YR=yrRange();
   const c0=Math.max(0,+$('coins0').value||0);
   G={deck,names:[$('nA').value.trim()||'Team 1',$('nB').value.trim()||'Team 2'],lines:[[deck.pop()],[deck.pop()]],coins:[c0,c0],
      target:Math.max(3,+$('target').value||10),turn:Math.random()<.5?0:1,phase:'draw',cur:null,pick:null,foe:null,
